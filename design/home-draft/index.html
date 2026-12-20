@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AART homepage draft</title>
+<meta name="claude:search" content="Design draft of a new homepage for AART, maker of Remora speed controllers for brushless slot cars. British racing green with a yellow stripe, slot cars running on an illustrated track, products, a guide to starting racing, sponsorship, services and a sign-up preview. A website mock-up for review, not the live shop.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Hammersmith+One&display=swap">
+<style>
+:root{color-scheme:light dark;--green:#0b4030;--deep:light-dark(#072c21,#051c15);--bg:light-dark(#fff,#0a1612);--ink:light-dark(#10231c,#eef3ea);--soft:light-dark(#4a5f56,#a9bbb1);--line:light-dark(#cfd9d3,#2a4138);--yellow:#ffd21f;--paper:#f7f6ee;--link:light-dark(#0b4030,#ffd21f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,:before,:after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Cabin,"Gill Sans",Calibri,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:"Hammersmith One","Gill Sans",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:14px}h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:62ch}a{color:var(--link)}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px,(100vw - 1240px)/2)}
+.green{background:var(--green);color:var(--paper)}.green a:not(.btn){color:var(--yellow)}
+.yellow{background:var(--yellow);color:#10231c}.yellow a:not(.btn){color:#10231c}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--yellow);color:#10231c;font-weight:700;text-decoration:none;border-radius:4px}
+.btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #10231c}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.note{background:#10231c;color:#fff;font-size:15px;padding:8px max(5vw,16px,(100vw - 1240px)/2)}
+header{background:var(--green);color:var(--paper);display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:16px max(5vw,16px,(100vw - 1240px)/2)}
+header svg{width:150px;height:auto}header nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-left:auto}
+header a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}header nav a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:6px}
+.hero{position:relative;background:var(--green);color:var(--paper);min-height:620px;padding:34px max(5vw,16px,(100vw - 1240px)/2)}
+.hero div{position:relative;z-index:1;max-width:640px}.hero p{font-size:19px;margin:18px 0 24px;max-width:48ch}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.weigh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.big{font:clamp(72px,11vw,132px)/1.05 "Hammersmith One","Gill Sans",sans-serif;margin:0 0 .16em}
+.bar{display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:center;margin:8px 0}.bar i{display:block;height:30px;background:#10231c38}.bar b{display:flex;align-items:center;gap:10px}.bar:first-child i{background:#10231c}
+.goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:30px}
+.goods img{width:100%;aspect-ratio:4/3;object-fit:cover}.goods h3{margin-top:14px}.goods p{color:var(--soft);font-size:16px}.goods strong{font-size:22px}
+.steps{list-style:none;margin:34px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.steps li{padding:44px 22px 0 0;position:relative;border:0}.steps li:before{content:"";position:absolute;left:0;right:0;top:12px;height:7px;background:var(--yellow)}.steps li:after{content:"";position:absolute;left:0;top:1px;width:29px;height:29px;border-radius:50%;border:8px solid var(--yellow);background:var(--green)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px}
+dl{margin:0}dt{font:22px/1.2 "Hammersmith One","Gill Sans",sans-serif}dd{margin:4px 0 0;color:var(--soft)}dl div{padding:16px 0;border-top:1px solid var(--line)}
+.green dd{color:#cfdcd2}.green dl div{border-color:#ffffff33}
+ul.t{list-style:none;padding:0;margin:0 0 22px}ul.t li{padding:10px 0 10px 34px;position:relative}ul.t li:before{content:"";position:absolute;left:2px;top:14px;width:17px;height:17px;border-radius:50%;border:5px solid currentColor}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{font-weight:600}
+input,select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 12px;font:16px Cabin,"Gill Sans",sans-serif;border:2px solid #10231c;border-radius:4px;background:#fff;color:#10231c;opacity:1}
+footer{background:var(--deep);color:#dfe8df;font-size:16px}footer a{color:inherit}footer svg{width:210px;margin-bottom:18px;color:var(--yellow)}
+@media(max-width:860px){.goods,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{padding-bottom:26px}.weigh,.two{grid-template-columns:minmax(0,1fr)}header nav{margin-left:0}
+.hero{padding-bottom:290px;min-height:0}.hero>svg{top:auto;bottom:0;height:290px}.hero:after{content:"";position:absolute;left:0;right:0;bottom:200px;height:91px;background:linear-gradient(var(--green),#0b403000)}}
+@media(max-width:480px){.steps,fieldset{grid-template-columns:minmax(0,1fr)}.goods{gap:26px 14px}.bar{grid-template-columns:104px 1fr;font-size:15px}header nav{gap:0 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="112 34 804 304"><g fill="none" stroke="currentColor" stroke-width="13.5" stroke-miterlimit="8"><circle cx="292.5" cy="60" r="16.3"/><path d="M275 72 127.500 314H566"/><circle cx="577.7" cy="317" r="11.8" stroke-width="10.5"/><path d="M856 143H826L796 290 775 309Q769 314 759 313"/><circle cx="743" cy="311.5" r="16.3"/><path d="M727 312H710L694 297Q690 293 682 293H662Q653 293 648 284L615 222H566L554 283H503L490 245H414L393 283H345L332.500 245H249L224 283H185L292 108H320L372.500 252 453 108H480L518 224"/><path d="M508 283 544 108H675C717 112 722 208 655 221L677 259H757Q768 259 771 246L790 143H728L735 108H897L904 70H480"/><circle cx="465" cy="62.800" r="16.300"/><path d="M449 64H441Q438 64 436 66L373 127Q368.500 131 368.500 138V180Q368.500 188 365 193L358 205"/><path d="M300.600 163 268 212.500H319ZM462.500 166.500 435 212.500H478ZM579 143H650Q671 143 667 162 663 188 642 188H571Z"/></g></symbol></svg>
+<div class="note">Design draft for review. The photos, prices and test figures are from the current site. The forms are previews and send nothing.</div>
+<header>
+<a href="#top" aria-label="AART home"><svg viewBox="112 34 804 304" aria-hidden="true"><use href="#logo" x="112" y="34" width="804" height="304"/></svg></a>
+<nav aria-label="Main"><a href="#products">Products</a><a href="#start">Start racing</a><a href="#sponsor">Sponsorship</a><a href="#services">Services</a><a href="#us">About us</a><a href="#touch">Stay in touch</a></nav>
+</header>
+<main id="top">
+<section class="hero">
+<svg viewBox="0 0 1400 620" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Three slot cars racing round a bend on a three-lane track">
+<g fill="none"><path d="M-80 490H950A260 260 0 0 0 1210 230V-80" stroke="#062a1f" stroke-width="224" transform="translate(0 12)"/><path d="M-80 490H950A260 260 0 0 0 1210 230V-80" stroke="#f7f6ee" stroke-width="206"/><path d="M-80 490H950A260 260 0 0 0 1210 230V-80" stroke="#1b2623" stroke-width="194"/>
+<g id="lanes"></g></g><g id="cars"></g></svg>
+<div><h1>Electronics for the thinking slot racer</h1>
+<p>We make the Remora: small, quick speed controllers that let a slot car run a brushless motor. Founded by Brits with soldering irons and firm opinions about tea.</p>
+<div class="row"><a class="btn" href="#products">See the boards</a><a class="btn alt" href="#start">New to racing? Start here</a></div></div>
+</section>
+
+<section class="band yellow weigh">
+<div><p class="big">1.51g</p><h2>Lightest of the five we tested</h2><p>Remora 1 also starts from just 1.5 volts and reaches proper rotation in 30 milliseconds.</p></div>
+<div id="bars" role="img" aria-label="Weights: Remora 1 1.51 grams, Raivis Edition A 1.90, Do Slot 2.00, Latvian V2.8 2.31, Latvian V2.10 2.35"></div>
+</section>
+
+<section class="band" id="products"><h2>On the bench and ready to race</h2><p>Remora boards run ESCape32 firmware, and one small WiFi programmer sets up all of them.</p>
+<div class="goods">
+<article><img src="r1.jpg" alt="Remora 1.2, a blue double-sided circuit board"><h3>Remora 1.2</h3><p>Double-sided and open source. For motors from 2,000 to 22,500Kv.</p><strong>£30.00</strong></article>
+<article><img src="r2.jpg" alt="Remora 2, a green single-sided circuit board"><h3>Remora 2</h3><p>Single-sided, and developed from Remora 1. Same motor range.</p><strong>£39.95</strong></article>
+<article><img style="object-position:50% 0" src="link.jpg" alt="WiFi Link programmer with its red lead"><h3>WiFi Link</h3><p>Set up your Remora wirelessly. Comes with adapter, cable, box and clip.</p><strong>£27.50</strong></article>
+<article><img src="motor.jpg" alt="Black AART brushless motor with copper windings"><h3>22,000Kv motor</h3><p>Proven in eurosport racing. 13.68mm across, on a 1.5mm shaft.</p><strong>£22.00</strong></article>
+</div></section>
+
+<section class="band green" id="start"><h2>Slot car racing, explained properly</h2><p>It looks like a closed shop. It isn't. Most clubs are delighted to see a new face, and someone will usually lend you a car.</p>
+<ol class="steps"><li><h3>Find a club</h3><p>Search our track directory for somewhere near you.</p></li><li><h3>Turn up and have a go</h3><p>Borrow a car and controller. Fall off a lot. Everyone does.</p></li><li><h3>Pick a class</h3><p>We'll explain what each one means, what it costs and which car to buy.</p></li><li><h3>Enter a race</h3><p>From club night to the UK series, and on to the ISRA Worlds.</p></li></ol>
+<div class="two"><dl><div><dt>1/32 scale</dt><dd>The size most people remember, taken seriously.</dd></div><div><dt>1/24 scale</dt><dd>Bigger cars, from scale racers to flat-out machines.</dd></div></dl><dl><div><dt>Wing cars</dt><dd>Very fast, very low, and stuck to the track by air.</dd></div><div><dt>Hardbody</dt><dd>Detailed model bodies that still race hard.</dd></div></dl></div>
+</section>
+
+<section class="band" id="sponsor"><div class="two"><div><h2>We back racers who share what they learn</h2><p>Win with us, or run an event, and we may put boards in your car or on your prize table. In return we ask for help, not just a logo.</p><a class="btn" href="#sponsor">Apply for sponsorship</a></div>
+<div><h3>What we ask in return</h3><ul class="t"><li>Test new boards and tell us honestly what broke</li><li>Share your settings, motor and lap times</li><li>Send photos and results we can publish</li><li>Say clearly that we sponsor you when you post about us</li></ul></div></div></section>
+
+<section class="band green" id="services"><h2>Got a problem nobody sells a part for?</h2><p>Tell us what you're trying to do. If it's interesting, we'll probably say yes.</p>
+<div class="two"><dl><div><dt>Custom electronics</dt><dd>Boards and firmware for your car, class or club.</dd></div><div><dt>Controllers</dt><dd>Repairs, upgrades and new ideas.</dd></div></dl><dl><div><dt>Motors</dt><dd>Balancing, and winds made for a particular job.</dd></div><div><dt>3D printing</dt><dd>One-off parts, jigs and fixtures.</dd></div></dl></div></section>
+
+<section class="band" id="us"><div class="two"><div><h2>Two friends, one shed mentality</h2><p>AART stands for Adrian and Richard's Technologies. We're from the UK, where slot racing has long meant cold club rooms, strong tea and an argument about gear ratios.</p><p>We test things, publish the numbers and admit it when we're wrong.</p></div>
+<div><h2>Help us keep it going</h2><p>We'd like more people involved: testers, engineers, writers, and anyone who could run a clinic at their club.</p><p>If you know your way round a soldering iron or a line of code, we should talk.</p><a class="btn" href="#touch">Offer to help</a></div></div></section>
+
+<section class="band yellow" id="touch"><div class="two"><div><h2>Everyone in slot racing, in one place</h2><p>Tell us who you are and what you race. We'll send news you asked for, and nothing else. We never sell your details, your ideas or your secrets.</p></div>
+<fieldset disabled><label for="n">Name<input id="n" placeholder="Your name"></label><label for="e">Email<input id="e" placeholder="you@example.com"></label><label for="c">Club or raceway<input id="c" placeholder="Or none yet"></label><label for="r">What do you race?<select id="r"><option>1/32 scale</option></select></label></fieldset></div></section>
+</main>
+<footer class="band"><svg viewBox="112 34 804 304" role="img" aria-label="AART"><use href="#logo" x="112" y="34" width="804" height="304"/></svg><p>Founded by Brits. Boards for brushless slot cars, wherever you race them.</p><p><a href="mailto:sales@aart.dev">sales@aart.dev</a></p><p>The registered company name, address and legal notice will go here.</p></footer>
+<script>{
+const N='http://www.w3.org/2000/svg',$=i=>document.getElementById(i);
+$('bars').innerHTML=[['Remora 1',1.51],['Raivis Edition A',1.9],['Do Slot',2],['Latvian V2.8',2.31],['Latvian V2.10',2.35]].map(([n,w])=>`<div class="bar"><span>${n}</span><b><i style="width:${w/2.35*78}%"></i>${w.toFixed(2)}g</b></div>`).join('');
+const lanes=[200,260,320].map(r=>`M-80 ${230+r}H950A${r} ${r} 0 0 0 ${950+r} 230V-80`);
+$('lanes').innerHTML=lanes.map(d=>`<path d="${d}" stroke="#c98b4f" stroke-width="15"/><path d="${d}" stroke="#1b2623" stroke-width="9"/><path d="${d}" stroke="#050807" stroke-width="4"/>`).join('');
+const car=(a,b,n)=>`<path d="M-62-18Q-66 4-62 30L54 28Q72 14 68-4Z" fill="#0006"/><g fill="#0a0d0c"><rect x="-50" y="-27" width="28" height="54" rx="4"/><rect x="26" y="-25" width="22" height="50" rx="4"/></g><path d="M-58-21Q-34-25-14-20L14-19Q36-24 52-20 68-12 68 0 68 12 52 20 36 24 14 19L-14 20Q-34 25-58 21Z" fill="${a}"/><path d="M-58-21Q-34-25-14-20L14-19Q36-24 52-20 62-15 66-7L-58-9Z" fill="#fff" opacity=".16"/><path d="M-58-5H68V5H-58Z" fill="${b}"/><path d="M-20-13Q0-16 14-11 18 0 14 11 0 16-20 13-24 0-20-13Z" fill="#101a1d"/><path d="M4-12 14-10Q17 0 14 10L4 12Q8 0 4-12Z" fill="#9fc4cc"/><circle cx="36" r="11" fill="#fff"/><text x="36" y="5" text-anchor="middle" font-size="15" font-family="Hammersmith One" fill="#111" transform="rotate(90 36 0)">${n}</text><rect x="-68" y="-25" width="12" height="50" rx="2" fill="${a}" stroke="#0005"/>`;
+const set=[['#0a6b48','#ffd21f',7,.62,125],['#f4f2e6','#c8202c',12,.36,112],['#1d4fa3','#f4f2e6',4,.5,118]].map(([a,b,n,at,v],i)=>{const g=document.createElementNS(N,'g');g.innerHTML=car(a,b,n);$('cars').append(g);const p=document.createElementNS(N,'path');p.setAttribute('d',lanes[i]);const L=p.getTotalLength();return{g,p,L,s:at*L,v}});
+const put=c=>{const a=c.p.getPointAtLength(c.s),b=c.p.getPointAtLength(Math.min(c.L,c.s+2)),z=c.p.getPointAtLength(Math.max(0,c.s-2));c.g.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y-z.y,b.x-z.x)*57.296})`)};
+set.forEach(put);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let t0;const go=t=>{const d=Math.min(.05,(t-(t0??t))/1000);t0=t;for(const c of set){c.s=(c.s+c.v*d)%c.L;put(c)}requestAnimationFrame(go)};requestAnimationFrame(go)}
+}</script>
+</body></html>
