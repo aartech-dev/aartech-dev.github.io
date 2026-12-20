@@ -25,7 +25,7 @@
       "name": "Remora 2",
       "description": "Single-sided speed controller board, innovation of Remora 1. Pre-flashed with ESCape32. Works with motors from 2,000Kv to 22,500Kv+",
       "price_gbp": 39.95,
-      "weight_grams": 1,
+      "weight_grams": 3,
       "category": "speed_controller",
       "images": ["Remora2_top.png", "Remora2_bot.png"]
     },
