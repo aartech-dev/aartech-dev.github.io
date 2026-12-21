@@ -39,7 +39,7 @@ p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-wei
 <div class="grp"><span>Simulated lap</span><span class="lap" id="laptime">–</span></div>
 </div>
 <p id="calib"><b>Speed:</b> the car's grip is set so a lap of Bolton's Yellow lane takes 3.4 seconds, Steve M's club-night lap in a Genesis car from the track directory. It slows for each corner by its radius, and accelerates and brakes at fixed rates.</p>
-<p><b>What's real and what's guessed:</b> the lane shapes come from the track directory, Bolton's from Martin Ellis's CAD plan and the King's from an approximate trace. The data has no heights, so the bridge, the barriers, the colours and the room are guesses.</p>
+<p><b>What's real and what's guessed:</b> the lane shapes come from the track directory, Bolton's from Martin Ellis's CAD plan and the King's from an approximate trace. The data has no heights, so the bridge and the room are guesses. Bolton's colours and stone-effect wall follow a photo of the track.</p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>{
@@ -107,23 +107,32 @@ function tex(w,h,draw,rx){const c=document.createElement('canvas');c.width=w;c.h
   t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
 const mat=(color,map)=>new THREE.MeshLambertMaterial({color,map:map||null,side:THREE.DoubleSide});
 
-function build(t){
+const LOOK={bolton:{surface:[110,116,120],wall:'stone',fascia:0x1d6b3d},king:{surface:[44,46,48],wall:'board',fascia:0x24262a}};
+const LANE={red:0xc8202c,white:0xf2f2f0,yellow:0xf2d21c,black:0x111111,green:0x1f8a3c,orange:0xf07a1a,blue:0x1d4fa3,purple:0x7a3fa0};
+function build(t,look){
   const g=new THREE.Group(),{P,z,toLast,sep}=t,R=P[0].pts,last=P[P.length-1].pts,n=R.length,step=2,e=sep/2+BORDER;
   const A=[],B=[],zz=[];
   for(let i=0;i<n;i+=step){const p=R[i],q=last[toLast[i]],dir=new THREE.Vector3(p.x-q.x,0,p.z-q.z).normalize();
     A.push(new THREE.Vector3(p.x+dir.x*e,z[i],p.z+dir.z*e));B.push(new THREE.Vector3(q.x-dir.x*e,q.y,q.z-dir.z*e));zz.push(z[i])}
-  const grit=tex(256,256,(x,w,h)=>{x.fillStyle='#2c2e30';x.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const l=34+Math.random()*40|0;x.fillStyle=`rgb(${l},${l},${l+2})`;x.fillRect(Math.random()*w,Math.random()*h,1.5,1.5)}});
+  const [sr,sg,sb]=look.surface,grit=tex(256,256,(x,w,h)=>{x.fillStyle=`rgb(${sr},${sg},${sb})`;x.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const l=(Math.random()-.5)*30|0;x.fillStyle=`rgb(${sr+l},${sg+l},${sb+l+2})`;x.fillRect(Math.random()*w,Math.random()*h,1.5,1.5)}});
   const road=strips();road.add(A,B,along(A,0.3),sep*P.length/0.3);g.add(new THREE.Mesh(road.geo(),mat(0xffffff,grit)));
-  const slot=strips(),braid=strips(),sw=t.d.slotWidth/2000,bw=t.d.braidWidth/1000;
-  for(const l of P){const L=l.pts,m=L.length,off=(o,h)=>{const r=[];for(let i=0;i<m;i+=step){const a=L[(i-1+m)%m],b=L[(i+1)%m],tx=b.x-a.x,tz=b.z-a.z,k=Math.hypot(tx,tz);
+  const slot=strips(),braid=strips(),stripe=3/1000,sw=t.d.slotWidth/2000,bw=t.d.braidWidth/1000;
+  P.forEach((l,li)=>{const paint=strips(),L=l.pts,m=L.length,off=(o,h)=>{const r=[];for(let i=0;i<m;i+=step){const a=L[(i-1+m)%m],b=L[(i+1)%m],tx=b.x-a.x,tz=b.z-a.z,k=Math.hypot(tx,tz);
       r.push(new THREE.Vector3(L[i].x-tz/k*o,L[i].y+h,L[i].z+tx/k*o))}return r};
     const vs=new Array(Math.ceil(m/step)+1).fill(0);
-    slot.add(off(-sw,0.0012),off(sw,0.0012),vs);braid.add(off(sw,0.0015),off(sw+bw,0.0015),vs);braid.add(off(-sw-bw,0.0015),off(-sw,0.0015),vs)}
+    slot.add(off(-sw,0.0012),off(sw,0.0012),vs);braid.add(off(sw,0.0015),off(sw+bw,0.0015),vs);braid.add(off(-sw-bw,0.0015),off(-sw,0.0015),vs);
+    paint.add(off(sw+bw,0.0013),off(sw+bw+stripe,0.0013),vs);paint.add(off(-sw-bw-stripe,0.0013),off(-sw-bw,0.0013),vs);
+    g.add(new THREE.Mesh(paint.geo(),mat(LANE[t.d.lanes[li].id]??0xffffff)))});
   g.add(new THREE.Mesh(slot.geo(),mat(0x070707)),new THREE.Mesh(braid.geo(),new THREE.MeshLambertMaterial({color:0xa86f4c,emissive:0x140a04,side:THREE.DoubleSide})));
-  const board=tex(64,256,(x,w,h)=>{x.fillStyle='#eceae2';x.fillRect(0,0,w,h);x.fillStyle='#9a9a94';x.fillRect(0,0,w,3);x.fillStyle='#c9c7bf';x.fillRect(w*.78,0,3,h)});
+  // Wall texture: x across the wall's height, y along the track.
+  const board=look.wall==='stone'
+    ?tex(128,256,(x,w,h)=>{x.fillStyle='#5d5658';x.fillRect(0,0,w,h);const rows=7,rh=w/rows;
+      for(let c=0;c<rows;c++){let y=-Math.random()*30;while(y<h){const len=14+Math.random()*22,v=118+Math.random()*44|0;
+        x.fillStyle=`rgb(${v},${v-8},${v-4})`;x.fillRect(c*rh+1.5,y+1.5,rh-3,len-3);y+=len}}})
+    :tex(64,256,(x,w,h)=>{x.fillStyle='#eceae2';x.fillRect(0,0,w,h);x.fillStyle='#9a9a94';x.fillRect(0,0,w,3);x.fillStyle='#c9c7bf';x.fillRect(w*.78,0,3,h)});
   const up=(E,d)=>E.map(p=>new THREE.Vector3(p.x,p.y+d(p.y),p.z)),drop=y=>-(0.12-0.09*Math.min(1,y/0.04));
-  for(const E of [A,B]){const bar=strips(),fas=strips(),vs=along(E,1.2);bar.add(E,up(E,()=>BAR),vs);fas.add(up(E,drop),E,vs);
-    g.add(new THREE.Mesh(bar.geo(),mat(0xffffff,board)),new THREE.Mesh(fas.geo(),mat(0x24262a)))}
+  for(const E of [A,B]){const bar=strips(),fas=strips(),vs=along(E,look.wall==='stone'?0.15:1.2);bar.add(E,up(E,()=>BAR),vs);fas.add(up(E,drop),E,vs);
+    g.add(new THREE.Mesh(bar.geo(),mat(0xffffff,board)),new THREE.Mesh(fas.geo(),mat(look.fascia)))}
   // Baseboard under the track, then the club room around it.
   const bb=new THREE.Box3().setFromPoints(A.concat(B)),w=bb.max.x-bb.min.x,dpt=bb.max.z-bb.min.z,cx=(bb.max.x+bb.min.x)/2,cz=(bb.max.z+bb.min.z)/2;
   const plane=(sx,sz,y,color)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(sx,sz),mat(color));m.rotation.x=-Math.PI/2;m.position.set(cx,y,cz);return m};
@@ -148,7 +157,7 @@ function draw(){const v=speedAt(lane(),s)*rate;quad.material.uniforms.strength.v
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(0.05,(t-(last||t))/1000);last=t;if(!cur)return;
   if(!paused){s=(s+speedAt(lane(),s)*rate*dt)%lane().L;dirty=true}if(dirty){place();draw();dirty=false}}
 
-function setTrack(k,keepLane){key=k;if(!built[k])built[k]=build(data[k]);if(group)scene.remove(group);group=built[k];scene.add(group);cur=data[k];
+function setTrack(k,keepLane){key=k;if(!built[k])built[k]=build(data[k],LOOK[k]);if(group)scene.remove(group);group=built[k];scene.add(group);cur=data[k];
   const sel=$('lane');sel.innerHTML='';cur.d.lanes.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=l.name;sel.append(o)});
   if(!keepLane)laneIx=k==='bolton'?2:0;laneIx=Math.min(laneIx,cur.P.length-1);sel.value=laneIx;
   $('title').textContent=k==='bolton'?"A driver's-eye lap of Bolton":"A driver's-eye lap of the Blue King";
