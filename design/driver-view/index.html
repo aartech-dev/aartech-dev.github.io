@@ -20,7 +20,7 @@ h1{font:400 clamp(30px,4.4vw,46px)/1.08 "Hammersmith One","Gill Sans",sans-serif
 .grp{display:flex;flex-direction:column;gap:5px}.grp>span,label{font-size:14px;color:var(--soft)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 button,select{min-height:44px;font:600 16px Cabin,"Gill Sans",sans-serif;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:4px;padding:0 14px;cursor:pointer}
-button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#10231c}
+button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#10231c}
 button:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 select{display:block;min-width:140px}
 input[type=range]{width:220px;min-height:44px;margin:0;accent-color:var(--yellow)}output{color:var(--ink);font-weight:600}
@@ -41,7 +41,8 @@ p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-wei
 <div class="grp"><span>Race clock, 5 min</span><span class="lap" id="clock">0:00</span></div>
 <div class="grp"><label for="lane">Lane</label><select id="lane"></select></div>
 <div class="grp"><span>Speed</span><div class="seg" role="group" aria-label="Playback speed"><button type="button" id="r-1" aria-pressed="true">Real</button><button type="button" id="r-0.5" aria-pressed="false">Half</button><button type="button" id="r-0.25" aria-pressed="false">Quarter</button></div></div>
-<div class="grp"><span>View</span><div class="seg"><button type="button" id="blur" aria-pressed="true">Edge blur</button><button type="button" id="full">Full screen</button></div></div>
+<div class="grp"><span>View</span><div class="seg" role="group" aria-label="View"><button type="button" id="v-cockpit" aria-pressed="true">Cockpit</button><button type="button" id="v-plan" aria-pressed="false">Plan</button></div></div>
+<div class="grp"><span>Display</span><div class="seg"><button type="button" id="blur" aria-pressed="true">Edge blur</button><button type="button" id="full">Full screen</button></div></div>
 <div class="grp"><label for="target">Track pace, best driver, clean track <output id="tout" for="target">3.4 s</output></label><input type="range" id="target" min="2.8" max="4.4" step="0.1" value="3.4"></div>
 <div class="grp"><label for="mine">Your target lap <output id="mout" for="mine">3.48 s</output></label><input type="range" id="mine" min="2.8" max="4.4" step="0.05" value="3.48"></div>
 <div class="grp"><label for="temp">Room temperature <output id="tempout" for="temp">18 °C</output></label><input type="range" id="temp" min="4" max="32" step="1" value="18"></div>
@@ -210,8 +211,8 @@ function build(t,look){const rubberMeshes=[];
     if(side>0){room.z1=bb.max.z+gap;room.z0=room.z1-W}else{room.z0=bb.min.z-gap;room.z1=room.z0+W}}
   const rw=room.x1-room.x0,rd=room.z1-room.z0,rcx=(room.x0+room.x1)/2,rcz=(room.z0+room.z1)/2;
   const rplane=(y,color)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(rw,rd),mat(color));m.rotation.x=-Math.PI/2;m.position.set(rcx,y,rcz);return m};
-  g.add(rplane(-0.9,0x4a3f35));const ceil=rplane(1.7,0xe6e3da);g.add(ceil);
-  for(let x=room.x0+1;x<=room.x1-0.9;x+=2)for(let zc=room.z0+0.9;zc<=room.z1-0.8;zc+=1.6){const l=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.04,0.3),new THREE.MeshBasicMaterial({color:0xfffbea}));l.position.set(x,1.68,zc);g.add(l)}
+  g.add(rplane(-0.9,0x4a3f35));const ceil=rplane(1.7,0xe6e3da);ceil.userData.top=1;g.add(ceil);
+  for(let x=room.x0+1;x<=room.x1-0.9;x+=2)for(let zc=room.z0+0.9;zc<=room.z1-0.8;zc+=1.6){const l=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.04,0.3),new THREE.MeshBasicMaterial({color:0xfffbea}));l.position.set(x,1.68,zc);l.userData.top=1;g.add(l)}
   const walls=[[rcx,room.z0,0,rw],[rcx,room.z1,Math.PI,rw],[room.x0,rcz,Math.PI/2,rd],[room.x1,rcz,-Math.PI/2,rd]];
   walls.forEach(([x,zc,ry,len],k)=>{const wl=new THREE.Mesh(new THREE.PlaneGeometry(len,2.6),mat(0xcdc6b4));wl.position.set(x,0.4,zc);wl.rotation.y=ry;g.add(wl);
     if(k<2){const p=new THREE.Mesh(new THREE.PlaneGeometry(1.0,1.4),new THREE.MeshLambertMaterial({map:posterTex(k)}));p.position.set(0,0.35,0.006);wl.add(p)}
@@ -390,8 +391,17 @@ function pose(c){const o=c.out&&slide(c.out),s=o?c.out.s+o.df:c.s;at(c.l,s,front
   if(c.beta){const a=Math.atan2(dir.z,dir.x)+c.beta,h=Math.hypot(dir.x,dir.z);dir.set(Math.cos(a)*h,dir.y,Math.sin(a)*h)}}
 function place(){for(const c of cars)if(c.mesh){pose(c);c.mesh.position.copy(front).addScaledVector(dir,-0.085);c.mesh.lookAt(c.mesh.position.clone().add(dir))}
   pose(rider);eye.copy(front).addScaledVector(dir,-EYE.back);eye.y+=EYE.up;look.copy(eye).addScaledVector(dir,1);look.y-=0.07;camera.position.copy(eye);camera.lookAt(look)}
-function draw(){const v=curV*rate;quad.material.uniforms.strength.value=blur?Math.min(0.2,0.011*v):0;
-  renderer.setRenderTarget(rt);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(qscene,qcam)}
+// Plan view: straight down on the track with an orthographic camera, ceiling and lights hidden, your car ringed.
+let view='cockpit',planCam,ring;
+function fitPlan(){if(!planCam||!cur)return;const b=new THREE.Box3();for(const l of cur.P)b.expandByPoint(new THREE.Box3().setFromPoints(l.pts).min).expandByPoint(new THREE.Box3().setFromPoints(l.pts).max);
+  const c=b.getCenter(new THREE.Vector3()),w=b.max.x-b.min.x+1.2,d=b.max.z-b.min.z+1.2,a=stage.clientWidth/Math.max(1,stage.clientHeight),hw=Math.max(w/2,d/2*a),hh=hw/a;
+  Object.assign(planCam,{left:-hw,right:hw,top:hh,bottom:-hh});planCam.position.set(c.x,20,c.z);planCam.up.set(0,0,-1);planCam.lookAt(c.x,0,c.z);planCam.updateProjectionMatrix();dirty=true}
+function setView(v){view=v;for(const k of ['cockpit','plan'])$('v-'+k).setAttribute('aria-pressed',k===v);$('blur').disabled=v==='plan';
+  if(group)group.traverse(o=>{if(o.userData.top)o.visible=v!=='plan'});ring.visible=v==='plan';fitPlan();
+  renderer.domElement.setAttribute('aria-label',v==='plan'?'Plan view of the track from above, with the cars going round':'Moving view from the driver\'s seat of a slot car going round the track');dirty=true}
+function draw(){const v=curV*rate,plan=view==='plan';quad.material.uniforms.strength.value=blur&&!plan?Math.min(0.2,0.011*v):0;
+  if(plan&&rider?.mesh)ring.position.set(rider.mesh.position.x,0.4,rider.mesh.position.z);
+  renderer.setRenderTarget(rt);renderer.render(scene,plan?planCam:camera);renderer.setRenderTarget(null);renderer.render(qscene,qcam)}
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(0.05,(t-(last||t))/1000);last=t;if(!cur)return;
   if(running){simT+=dt*rate;
     for(const c of cars){const l=c.l,prev=c.s;
@@ -420,7 +430,7 @@ function setTrack(k,keepLane){key=k;if(!built[k]){built[k]=build(data[k],LOOK[k]
   const sel=$('lane');sel.innerHTML='';cur.d.lanes.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=l.name+(DRIVERS[i]?' – '+DRIVERS[i].name:'');sel.append(o)});
   if(!keepLane)laneIx=1;laneIx=Math.min(laneIx,cur.P.length-1);sel.value=laneIx;
   $('title').textContent=k==='bolton'?"A driver's-eye lap of Bolton":"A driver's-eye lap of the Blue King";
-  $('t-bolton').setAttribute('aria-pressed',k==='bolton');$('t-king').setAttribute('aria-pressed',k==='king');setLane(laneIx)}
+  $('t-bolton').setAttribute('aria-pressed',k==='bolton');$('t-king').setAttribute('aria-pressed',k==='king');setLane(laneIx);if(ring)setView(view)}
 function setLane(i){laneIx=+i;$('lane').value=laneIx;mine=null;makeCars();setGo(false);showRubber()}
 function setGo(g){running=g;$('go').setAttribute('aria-pressed',g);$('go').textContent=g?'Stop':'Start';
   if(g){simT=0;marshals();for(const c of cars){Object.assign(c,{s:c.l.line,beta:0,laps:0,lapStart:0,last:null,best:null,launch:0,cur:0,offs:0,out:null,rec:0,relaunch:null,miss:null,back:0});retime(c)}flash=0;lamps(false);$('news').innerHTML='&nbsp;';$('clock').textContent='0:00'}
@@ -440,7 +450,7 @@ function setRate(r){rate=r;for(const x of [1,0.5,0.25])$('r-'+x).setAttribute('a
 function setBlur(b){blur=b;$('blur').setAttribute('aria-pressed',b);dirty=true}
 
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const v=renderer.getDrawingBufferSize(new THREE.Vector2());
-  rt.setSize(v.x,v.y);camera.aspect=w/h;camera.updateProjectionMatrix();quad.material.uniforms.aspect.value=w/h;dirty=true}
+  rt.setSize(v.x,v.y);camera.aspect=w/h;camera.updateProjectionMatrix();fitPlan();quad.material.uniforms.aspect.value=w/h;dirty=true}
 
 async function start(saved){
   try{renderer=new THREE.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true})}catch(e){msg.textContent='This browser could not start 3D graphics (WebGL), so the lap cannot be shown.';return}
@@ -451,7 +461,8 @@ async function start(saved){
   scene=new THREE.Scene();scene.background=new THREE.Color(0xcdc6b4);
   scene.add(new THREE.HemisphereLight(0xffffff,0x555555,0.85));const sun=new THREE.DirectionalLight(0xffffff,0.35);sun.position.set(1,3,2);scene.add(sun);
   camera=new THREE.PerspectiveCamera(62,16/9,0.004,80);
-  rt=new THREE.WebGLRenderTarget(16,16);
+  rt=new THREE.WebGLRenderTarget(16,16);planCam=new THREE.OrthographicCamera(-1,1,1,-1,1,40);
+  ring=new THREE.Mesh(new THREE.RingGeometry(0.13,0.17,40),new THREE.MeshBasicMaterial({color:0xffe500,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);
   qscene=new THREE.Scene();qcam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
   quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthTest:false,uniforms:{tex:{value:rt.texture},strength:{value:0},aspect:{value:16/9}},
     vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
@@ -461,17 +472,17 @@ async function start(saved){
   msg.remove();stage.append(renderer.domElement);renderer.domElement.setAttribute('aria-label','Moving view from the driver\'s seat of a slot car going round the track');renderer.domElement.setAttribute('role','img');
   const ro=new ResizeObserver(resize);ro.observe(stage);
   setTarget(+saved.g||3.4);setTemp(Number.isFinite(saved.tc)?saved.tc:18);setTrack(saved.t==='king'?'king':'bolton',false);if(Number.isInteger(saved.l)&&saved.l<cur.P.length)setLane(saved.l);
-  setRate([1,0.5,0.25].includes(saved.r)?saved.r:1);setBlur(saved.b!==false);if(saved.go)setGo(true);
+  setRate([1,0.5,0.25].includes(saved.r)?saved.r:1);setBlur(saved.b!==false);setView(saved.v==='plan'?'plan':'cockpit');if(saved.go)setGo(true);
   resize();requestAnimationFrame(frame);
-  window.claude?.hot?.snapshot?.(()=>({t:key,l:laneIx,r:rate,b:blur,g:target,tc:temp}));
+  window.claude?.hot?.snapshot?.(()=>({t:key,l:laneIx,r:rate,b:blur,g:target,tc:temp,v:view}));
 }
 $('t-bolton').onclick=()=>cur&&setTrack('bolton');$('t-king').onclick=()=>cur&&setTrack('king');
 $('lane').onchange=e=>cur&&setLane(e.target.value);
 for(const x of [1,0.5,0.25])$('r-'+x).onclick=()=>setRate(x);
-$('blur').onclick=()=>setBlur(!blur);$('go').onclick=()=>cur&&setGo(!running);
+$('blur').onclick=()=>setBlur(!blur);$('v-cockpit').onclick=()=>cur&&setView('cockpit');$('v-plan').onclick=()=>cur&&setView('plan');$('go').onclick=()=>cur&&setGo(!running);
 $('target').oninput=e=>{setTarget(+e.target.value)};$('temp').oninput=e=>{setTemp(+e.target.value)};$('mine').oninput=e=>{setMine(+e.target.value)};$('rubber').oninput=e=>{if(cur)setRubber(+e.target.value)};
 $('full').onclick=()=>{try{const p=stage.requestFullscreen?.();p?.catch?.(()=>{})}catch(e){}};
-addEventListener('keydown',e=>{if(e.code==='Space'&&!/BUTTON|SELECT|INPUT/.test(e.target.tagName)){e.preventDefault();if(cur)setGo(!running)}});
+addEventListener('keydown',e=>{if(/BUTTON|SELECT|INPUT/.test(e.target.tagName)||!cur)return;if(e.code==='Space'){e.preventDefault();setGo(!running)}else if(e.code==='KeyV')setView(view==='plan'?'cockpit':'plan')});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }</script>
 </body>
