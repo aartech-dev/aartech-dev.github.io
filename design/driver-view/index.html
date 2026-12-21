@@ -50,7 +50,7 @@ p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-wei
 <p id="news" aria-live="polite">&nbsp;</p>
 <div class="scroll"><table id="drivers"><caption>Driver profiles</caption><thead><tr><th>Driver</th><th>Skill</th><th>Style</th><th>Focus</th><th>Motor</th><th>Setup</th></tr></thead><tbody></tbody></table></div>
 <p id="calib"><b>Speed:</b> the target is a flying lap by a best-skill driver with a neutral setup, on a clean track at 21 °C. Each driver's profile adds to that: good drivers are about 0.08 s slower and club drivers 0.2 s, and a setup can be 0.1 s either way. Start is a standing start from the line, and a race runs 5 minutes. The car slows for each corner by its radius, and accelerates and brakes at fixed rates. Rubber builds in each lane with every lap run there, up to about 1000 laps, and adds up to 15% grip, so laps get quicker than the target. Drag the rubber slider to jump ahead. In corners the tail swings out about the guide, up to 24°, and the marks show where it slides. Everyone starts a little slower until they are in the flow, and tyres bed in over the first 20 or so laps, adding up to 3% grip. Cold rooms cost grip, about 5% at 10 °C, and in a hot room brushed motors fade while brushless ones do not.</p>
-<p><b>Offs:</b> a car comes off when it is driven past the grip it has in a corner. Every lap a driver is a little quicker or slower than their average, by less for best drivers and brushless cars, and a quick lap carries more risk. Aggressive drivers push when they are right behind a car in the next lane, on the straight or round the outside of a corner, which is where they pass and where they come off. Drivers who lose focus mid-race (2–3 min) or at the end (last minute) are slower and less steady then, and three times as likely to come off. A best driver comes off about once a race; good drivers two or three times and club drivers about five. After an off the marshal takes 2–4 seconds, and the driver restarts from rest and is back on pace in half a lap if best, a lap if good, two if club. Change the profiles below; they are kept in this browser. For comparison, the track directory lists Bolton laps of 3.4 seconds (Steve M, Genesis, Yellow) and 3.9 seconds (Martin E, Red).</p>
+<p><b>Offs:</b> a car comes off when it is driven past the grip it has in a corner. Every lap a driver is a little quicker or slower than their average, by less for best drivers and brushless cars, and a quick lap carries more risk. Aggressive drivers push when they are right behind a car in the next lane, on the straight or round the outside of a corner, which is where they pass and where they come off. Drivers who lose focus mid-race (2–3 min) or at the end (last minute) are slower and less steady then, and three times as likely to come off. A best driver comes off about once a race; good drivers two or three times and club drivers about five. An off costs 1–4 seconds, depending on how closely the marshal at that part of the track is watching: four posts, each more or less attentive each race. A car sliding off knocks off any car it reaches, and a car stopped across a lane catches most cars that come through. The marshal puts the cars knocked off back first, in the order they were hit, and the car that caused it last. The driver restarts from rest and is back on pace in half a lap if best, a lap if good, two if club. Change the profiles below; they are kept in this browser. For comparison, the track directory lists Bolton laps of 3.4 seconds (Steve M, Genesis, Yellow) and 3.9 seconds (Martin E, Red).</p>
 <p><b>What's real and what's guessed:</b> the lane shapes come from the track directory, Bolton's from Martin Ellis's CAD plan and the King's from an approximate trace. The data has no heights, so the bridge is a guess. Bolton's room is its real 55 × 18 ft, the King's is a guess, and the posters are drawn for this page. Bolton's podium and controller station are placed from a description, and its colours and stone-effect wall follow a photo of the track.</p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -302,12 +302,27 @@ function attack(c){const push=c.p.style==='aggressive'?1.02:1.008;at(c.l,c.s,pa)
   for(const o of cars){if(o===c||o.out||Math.abs(o.i-c.i)!==1)continue;at(o.l,o.s,pb);const ahead=pb.sub(pa).dot(pc);
     if(ahead>0.02&&ahead<0.3&&pb.lengthSq()<0.12){if(kc<0.4)return push;if(c.p.style==='aggressive'&&kc<Math.abs(ksAt(o)))return push}}return 1}
 function mult(c){return c.n*(1-0.025*Math.exp(-c.laps/c.p.warm))*(c.rec>0?1-0.04*c.rec/(c.p.rec*c.l.L):1)*fade(c)*attack(c)}
+// Marshals: four posts round the track, each paying more or less attention this race. An off costs about 1-4 s:
+// the marshal's reaction, then cars go back one at a time, the ones knocked off first and the car that caused it last.
+let posts=[];
+function marshals(){const P=cur.P[0].pts,b=new THREE.Box3().setFromPoints(P),m=b.getCenter(new THREE.Vector3());
+  posts=[[b.min.x,b.min.z],[b.max.x,b.min.z],[b.min.x,b.max.z],[b.max.x,b.max.z]].map(([x,z])=>({p:new THREE.Vector3((x+m.x)/2,0,(z+m.z)/2),att:Math.random()}))}
+function reaction(p){const q=posts.reduce((a,b)=>d2(a.p,p)<d2(b.p,p)?a:b);return 0.4+2.6*(1-q.att)*(0.6+0.4*Math.random())}
 // Off: the car leaves the slot towards the outside of the corner, slides on and spins, and the marshal puts it back.
-function deslot(c,v){const l=c.l;at(l,c.s-0.05,pa);at(l,c.s,pb);at(l,c.s+0.05,pc);const e1=pb.clone().sub(pa),e2=pc.clone().sub(pb);
+// A car knocked off by another joins that car's incident.
+function deslot(c,v,by){const l=c.l;at(l,c.s-0.05,pa);at(l,c.s,pb);at(l,c.s+0.05,pc);const e1=pb.clone().sub(pa),e2=pc.clone().sub(pb);
   const side=e1.x*e2.z-e1.z*e2.x>0?-1:1,right=new THREE.Vector3(-e2.z,0,e2.x).normalize().multiplyScalar(side);let out=0;
   for(const o of cur.P){if(o===l)continue;let b=1e9,bp=null;for(let i=0;i<o.pts.length;i+=4){const q=d2(o.pts[i],pb);if(q<b){b=q;bp=o.pts[i]}}if(b<0.25)out=Math.max(out,bp.clone().sub(pb).dot(right))}
-  c.out={s:c.s,v0:Math.max(v,1.5),t:0,side,lat:Math.min(0.3,Math.max(0.07,out+0.07))*(0.6+0.4*Math.random()),stop:2.5+1.5*Math.random(),yaw:side*(1.4+1.6*Math.random())};
-  c.offs++;$('news').textContent=(c===rider?'You are':c.name+' is')+' off'+(lapse(c)?', losing focus':'')+'.';board()}
+  const inc=by?by.out.inc:{culprit:c,cars:[],next:simT+0.5+reaction(pb)};inc.cars.push(c);
+  c.out={s:c.s,v0:Math.max(v,1.5),t:0,side,lat:Math.min(0.3,Math.max(0.07,out+0.07))*(0.6+0.4*Math.random()),yaw:side*(1.4+1.6*Math.random()),inc,miss:null};
+  c.offs++;const who=x=>x===rider?(x.name==='You'?'you':x.name+' (you)'):x.name;
+  $('news').textContent=by?who(by)[0].toUpperCase()+who(by).slice(1)+' knocks '+who(c)+' off.':(c===rider?'You are':c.name+' is')+' off'+(lapse(c)?', losing focus':'')+'.';board()}
+// Marshal order for an incident: the cars knocked off, in the order they were hit, then the car that caused it.
+function backNext(c){const inc=c.out.inc,order=inc.cars.filter(x=>x!==inc.culprit).concat(inc.culprit).filter(x=>x.out&&x.out.inc===inc);
+  if(order[0]!==c||simT<inc.next||c.out.t<0.5)return false;inc.next=simT+0.5;return true}
+// A sliding car knocks off any car it reaches; a car stopped across a lane catches most cars that come through it.
+function hits(){for(const b of cars){if(!b.out)continue;for(const a of cars){if(a===b||a.out)continue;const d=a.mesh.position.distanceTo(b.mesh.position);
+  if(d>0.1){if(a.miss===b)a.miss=null;continue}if(d>0.075||a.miss===b)continue;if(b.out.t<0.6||Math.random()<0.7)deslot(a,a.cur,b);else a.miss=b}}}
 function slide(o){const t=Math.min(o.t,1.2);return{df:o.v0*0.12*(1-Math.exp(-t/0.12)),lat:o.lat*(1-Math.exp(-t/0.15)),yaw:o.yaw*(1-Math.exp(-t/0.25)),v:o.v0*Math.exp(-t/0.12)}}
 function crossed(c,prev,adv){const l=c.l,ahead=((l.line-prev)%l.L+l.L)%l.L;if(!(ahead>0&&ahead<=adv))return;
   c.laps++;c.last=simT-c.lapStart;c.lapStart=simT;c.launch=null;if(c.laps>1&&(c.best==null||c.last<c.best))c.best=c.last;l.rubber++;showRubber();
@@ -370,7 +385,7 @@ function draw(){const v=curV*rate;quad.material.uniforms.strength.value=blur?Mat
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(0.05,(t-(last||t))/1000);last=t;if(!cur)return;
   if(running){simT+=dt*rate;
     for(const c of cars){const l=c.l,prev=c.s;
-      if(c.out){c.out.t+=dt*rate;c.cur=slide(c.out).v;if(c.out.t>=c.out.stop){const df=slide(c.out).df,from=c.out.s;c.out=null;c.s=(from+df)%l.L;c.beta=0;c.relaunch=0;c.rec=c.p.rec*l.L;crossed(c,from,df)}continue}
+      if(c.out){c.out.t+=dt*rate;c.cur=slide(c.out).v;if(backNext(c)){const df=slide(c.out).df,from=c.out.s;c.out=null;c.s=(from+df)%l.L;c.beta=0;c.relaunch=0;c.rec=c.p.rec*l.L;crossed(c,from,df)}continue}
       let v=speedAt(c)*mult(c);const k=ksAt(c);
       // Standing start, and restart after an off: a car can't go faster than its acceleration from rest allows.
       if(c.launch!==null)v=Math.min(v,Math.sqrt(2*CAR.acc*0.5*c.launch+0.04));
@@ -379,6 +394,7 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(0.05,(t-(last||
       const u=v*v*Math.abs(k)/(c.alat*gAll(c)),aim=Math.sign(k)*SLIP.max*ss(SLIP.from,1,u);c.beta+=(aim-c.beta)*(1-Math.exp(-SLIP.lag*dt*rate));
       if(u>0.8&&Math.random()<c.risk*Math.exp(25*(Math.min(u,1.15)-1))*(lapse(c)?3:1)*dt*rate){deslot(c,v);continue}
       crossed(c,prev,adv)}
+    place();hits();
     curV=rider.cur;dirty=true;if(t-lastBoard>250){board();lastBoard=t;const e=Math.min(RACE,simT);$('clock').textContent=Math.floor(e/60)+':'+String(Math.floor(e%60)).padStart(2,'0')}
     if(simT>=RACE){const w=[...cars].sort((a,b)=>prog(b)-prog(a))[0];setGo(false);$('clock').textContent='5:00';$('news').textContent='Race over. '+(w===rider?'You win':w.name+' wins')+' with '+w.laps+' laps.'}}
   if(flash){const e=t-flash;if(e>650){lamps(false);flash=0}else lamps(Math.floor(e/65)%2===0);dirty=true}if(dirty){place();draw();dirty=false}}
@@ -397,7 +413,7 @@ function setTrack(k,keepLane){key=k;if(!built[k]){built[k]=build(data[k],LOOK[k]
   $('t-bolton').setAttribute('aria-pressed',k==='bolton');$('t-king').setAttribute('aria-pressed',k==='king');setLane(laneIx)}
 function setLane(i){laneIx=+i;$('lane').value=laneIx;makeCars();setGo(false);showRubber()}
 function setGo(g){running=g;$('go').setAttribute('aria-pressed',g);$('go').textContent=g?'Stop':'Start';
-  if(g){simT=0;for(const c of cars){Object.assign(c,{s:c.l.line,beta:0,laps:0,lapStart:0,last:null,best:null,launch:0,cur:0,offs:0,out:null,rec:0,relaunch:null});retime(c)}flash=0;lamps(false);$('news').innerHTML='&nbsp;';$('clock').textContent='0:00'}
+  if(g){simT=0;marshals();for(const c of cars){Object.assign(c,{s:c.l.line,beta:0,laps:0,lapStart:0,last:null,best:null,launch:0,cur:0,offs:0,out:null,rec:0,relaunch:null,miss:null});retime(c)}flash=0;lamps(false);$('news').innerHTML='&nbsp;';$('clock').textContent='0:00'}
   else{curV=0;for(const c of cars)c.cur=0}showLaps();board();dirty=true}
 function setTarget(T){target=Math.min(4.4,Math.max(2.8,Math.round(T*10)/10));$('target').value=target;$('tout').textContent=target.toFixed(1)+' s';if(rider)cars.forEach(retime)}
 function setTemp(T){temp=T;$('temp').value=T;$('tempout').textContent=T+' °C'+(T<=10?', winter':T>=26?', summer':'');for(const c of cars)regrip(c)}
