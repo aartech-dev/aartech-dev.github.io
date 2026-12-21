@@ -46,7 +46,7 @@ p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-wei
 </div>
 <div class="scroll"><table id="order"><caption>Running order</caption><thead><tr><th>Pos</th><th>Driver</th><th>Lane</th><th>Laps</th><th>Last lap</th></tr></thead><tbody></tbody></table></div>
 <p id="calib"><b>Speed:</b> set a target lap time and the grip of the car you ride in is adjusted so its flying laps take that long. Steve and Martin are set a little quicker than Mark and Ian, and each of the other drivers varies by up to 0.04 seconds a lap. Start is a standing start from the line, so the first lap is slower. The car slows for each corner by its radius, and accelerates and brakes at fixed rates. Rubber builds in each lane with every lap run there, up to about 1000 laps, and adds up to 15% grip, so laps get quicker than the target. Drag the rubber slider to jump ahead. In corners the tail swings out about the guide, up to 24°, and the marks show where it slides. For comparison, the track directory lists Bolton laps of 3.4 seconds (Steve M, Genesis, Yellow) and 3.9 seconds (Martin E, Red).</p>
-<p><b>What's real and what's guessed:</b> the lane shapes come from the track directory, Bolton's from Martin Ellis's CAD plan and the King's from an approximate trace. The data has no heights, so the bridge and the room are guesses. Bolton's podium and controller station are placed from a description, and its colours and stone-effect wall follow a photo of the track.</p>
+<p><b>What's real and what's guessed:</b> the lane shapes come from the track directory, Bolton's from Martin Ellis's CAD plan and the King's from an approximate trace. The data has no heights, so the bridge and the room are guesses, and the posters are drawn for this page. Bolton's podium and controller station are placed from a description, and its colours and stone-effect wall follow a photo of the track.</p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>{
@@ -127,6 +127,34 @@ const mat=(color,map)=>new THREE.MeshLambertMaterial({color,map:map||null,side:T
 
 const LOOK={bolton:{surface:[110,116,120],wall:'stone',fascia:0x1d6b3d,podium:true},king:{surface:[44,46,48],wall:'board',fascia:0x24262a}};
 const LANE={red:0xc8202c,white:0xf2f2f0,yellow:0xf2d21c,black:0x111111,green:0x1f8a3c,orange:0xf07a1a,blue:0x1d4fa3,purple:0x7a3fa0};
+// Vintage-style racing posters, painted on a canvas: the six-wheeled Tyrrell P34 (1976) and the Lotus 49 (1967).
+function posterTex(which){const c=document.createElement('canvas');c.width=500;c.height=700;const x=c.getContext('2d'),W=500,Hh=700;
+  const tyrrell=which===0,ink='#1d1b18',paper='#efe3c6',body=tyrrell?'#1f4596':'#0f4d2a',band=tyrrell?'#c8202c':'#e8b923';
+  x.fillStyle=paper;x.fillRect(0,0,W,Hh);
+  x.save();x.translate(W/2,520);for(let i=0;i<24;i++){x.rotate(Math.PI/12);x.fillStyle=i%2?'rgba(190,150,90,.16)':'rgba(255,255,255,.12)';x.beginPath();x.moveTo(0,0);x.lineTo(900,-120);x.lineTo(900,120);x.fill()}x.restore();
+  x.fillStyle=band;x.fillRect(0,0,W,120);x.fillStyle=ink;x.textAlign='center';
+  x.font='86px "Hammersmith One", Impact, sans-serif';x.fillStyle=tyrrell?paper:body;x.fillText(tyrrell?'TYRRELL':'LOTUS',W/2,95);
+  x.fillStyle=ink;x.font='150px "Hammersmith One", Impact, sans-serif';x.fillText(tyrrell?'P34':'49',W/2,280);
+  x.font='34px "Hammersmith One", Impact, sans-serif';x.fillText(tyrrell?'SIX WHEELS  ·  1976':'FORMULA ONE  ·  1967',W/2,640);
+  // the car, side on, facing right
+  x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(250,580,215,12,0,0,7);x.fill();
+  const wheel=(cx,cy,r)=>{x.fillStyle='#151515';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.fillStyle='#9a978f';x.beginPath();x.arc(cx,cy,r*.45,0,7);x.fill()};
+  x.fillStyle=body;x.beginPath();
+  if(tyrrell){x.moveTo(30,552);x.lineTo(160,530);x.lineTo(232,508);x.lineTo(258,486);x.lineTo(302,470);x.lineTo(332,472);x.lineTo(346,500);x.lineTo(430,508);x.lineTo(434,548);x.lineTo(30,560);}
+  else{x.moveTo(40,540);x.quadraticCurveTo(60,512,140,508);x.lineTo(236,500);x.lineTo(262,482);x.lineTo(300,488);x.lineTo(330,506);x.lineTo(420,512);x.lineTo(430,548);x.lineTo(60,556);x.quadraticCurveTo(38,554,40,540);}
+  x.fill();
+  x.fillStyle=tyrrell?'#f4f1e8':band;x.fillRect(tyrrell?50:70,tyrrell?540:520,tyrrell?370:340,tyrrell?6:7);
+  if(tyrrell){x.fillStyle=body;x.fillRect(338,446,96,13);x.fillRect(346,459,8,42);x.fillRect(420,459,8,46);x.fillStyle='#f4f1e8';x.fillRect(18,556,70,7);
+    x.beginPath();x.arc(300,520,17,0,7);x.fill();x.fillStyle=ink;x.font='24px "Hammersmith One", Impact, sans-serif';x.fillText('3',300,529);
+    wheel(380,540,46);wheel(118,560,24);wheel(176,560,24)}
+  else{x.fillStyle='#8d8a82';x.fillRect(330,496,80,14);x.strokeStyle='#5c5a55';x.lineWidth=5;x.beginPath();x.moveTo(350,500);x.quadraticCurveTo(400,480,440,492);x.stroke();
+    wheel(372,540,42);wheel(112,544,38)}
+  x.fillStyle='#f4f1e8';x.beginPath();x.arc(268,474,14,0,7);x.fill();x.fillStyle=ink;x.fillRect(262,469,20,6);
+  // age: speckles, a darker edge, a border
+  for(let i=0;i<2600;i++){x.fillStyle=`rgba(90,70,40,${Math.random()*.12})`;x.fillRect(Math.random()*W,Math.random()*Hh,2,2)}
+  const v=x.createRadialGradient(W/2,Hh/2,Hh*.3,W/2,Hh/2,Hh*.75);v.addColorStop(0,'rgba(120,90,40,0)');v.addColorStop(1,'rgba(120,90,40,.32)');x.fillStyle=v;x.fillRect(0,0,W,Hh);
+  x.strokeStyle=ink;x.lineWidth=14;x.strokeRect(7,7,W-14,Hh-14);
+  const t=new THREE.CanvasTexture(c);t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
 function build(t,look){const rubberMeshes=[];
   const g=new THREE.Group(),{P,z,toLast,sep}=t,R=P[0].pts,last=P[P.length-1].pts,n=R.length,step=2,e=sep/2+BORDER;
   const A=[],B=[],zz=[];
@@ -172,7 +200,8 @@ function build(t,look){const rubberMeshes=[];
   for(let x=bb.min.x;x<=bb.max.x;x+=2)for(let zc=bb.min.z;zc<=bb.max.z;zc+=1.6){const l=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.04,0.3),new THREE.MeshBasicMaterial({color:0xfffbea}));l.position.set(x,1.68,zc);g.add(l)}
   const walls=[[cx,cz-dpt/2-2,0,w+4],[cx,cz+dpt/2+2,Math.PI,w+4],[cx-w/2-2,cz,Math.PI/2,dpt+4],[cx+w/2+2,cz,-Math.PI/2,dpt+4]];
   walls.forEach(([x,zc,ry,len],k)=>{const wl=new THREE.Mesh(new THREE.PlaneGeometry(len,2.6),mat(0xcdc6b4));wl.position.set(x,0.4,zc);wl.rotation.y=ry;g.add(wl);
-    for(let i=0;i<Math.floor(len/2.2);i++){const kind=(i+k)%4,[fw,fh,fy,col]=kind===1?[0.9,2,0.1,0x5b3a26]:kind===3?[1.4,0.9,0.7,0x30475a]:[0.7,0.5,0.55,[0xc8202c,0x1d4fa3,0x0a6b48][(i+k)%3]];
+    if(k<2){const p=new THREE.Mesh(new THREE.PlaneGeometry(1.0,1.4),new THREE.MeshLambertMaterial({map:posterTex(k)}));p.position.set(0,0.35,0.006);wl.add(p)}
+    for(let i=0;i<Math.floor(len/2.2);i++){const kind=(i+k)%4,px=-len/2+1.1+i*2.2;if(kind===3||(k<2&&Math.abs(px)<1.5))continue;const [fw,fh,fy,col]=kind===1?[0.9,2,0.1,0x5b3a26]:kind===3?[1.4,0.9,0.7,0x30475a]:[0.7,0.5,0.55,[0xc8202c,0x1d4fa3,0x0a6b48][(i+k)%3]];
       const f=new THREE.Mesh(new THREE.PlaneGeometry(fw,fh),mat(col));f.position.set(-len/2+1.1+i*2.2,fy-0.4,0.005);wl.add(f)}});
   // Start/finish line across the track, with a gantry carrying the lap board and two lamps.
   const li=Math.round(t.line/step)%A.length,la=A[li],lb=B[li],ta=A[(li+1)%A.length],tb=B[(li+1)%B.length];
@@ -303,7 +332,7 @@ async function start(saved){
   try{renderer=new THREE.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true})}catch(e){msg.textContent='This browser could not start 3D graphics (WebGL), so the lap cannot be shown.';return}
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   try{const [b,k]=await Promise.all(['bolton.json','king.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw new Error(f);return r.json()})));
-    msg.textContent='Building the track…';await new Promise(r=>setTimeout(r,30));data.bolton=prepare(b);data.king=prepare(k)}
+    msg.textContent='Building the track…';await Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,1500))]);data.bolton=prepare(b);data.king=prepare(k)}
   catch(e){msg.textContent='The track data could not be loaded.';return}
   scene=new THREE.Scene();scene.background=new THREE.Color(0xcdc6b4);
   scene.add(new THREE.HemisphereLight(0xffffff,0x555555,0.85));const sun=new THREE.DirectionalLight(0xffffff,0.35);sun.position.set(1,3,2);scene.add(sun);
