@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driver's eye lap</title>
-<meta name="claude:search" content="A 3D driver's-eye view from a slot car lapping a real club track, built from the track's traced lane coordinates. Pick the track and lane, count laps past a start/finish line, slow the lap down, and switch the speed blur at the edges on or off. A racing-game cockpit camera prototype, like an onboard lap video.">
+<meta name="claude:search" content="A 3D driver's-eye view from a slot car lapping a real club track, built from the track's traced lane coordinates. Race three other cars, pick the track and lane, count laps past a start/finish line, slow the lap down, and switch the speed blur at the edges on or off. A racing-game cockpit camera prototype, like an onboard lap video.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Hammersmith+One&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#011a12;--panel:#022a1d;--ink:#eef3ea;--soft:#a9bbb1;--yellow:#ffe500;--line:#1d4a39}
@@ -24,6 +24,8 @@ button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);co
 button:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 select{display:block;min-width:140px}
 input[type=range]{width:220px;min-height:44px;margin:0;accent-color:var(--yellow)}output{color:var(--ink);font-weight:600}
+.scroll{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;min-width:min(100%,520px);font-variant-numeric:tabular-nums}caption{text-align:left;font:400 22px "Hammersmith One","Gill Sans",sans-serif;padding-bottom:6px}
+th,td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--line)}th{font-size:14px;font-weight:600;color:var(--soft)}tr.you td{color:var(--yellow);font-weight:700}
 #go{min-width:96px}#go[aria-pressed=false]{background:var(--yellow);border-color:var(--yellow);color:#10231c}#go[aria-pressed=true]{background:#c8202c;border-color:#c8202c;color:#fff}
 .grp>.lap{font:400 clamp(30px,4vw,40px)/1 "Hammersmith One","Gill Sans",sans-serif;color:var(--yellow)}
 p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-weight:600}
@@ -39,11 +41,10 @@ p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-wei
 <div class="grp"><label for="lane">Lane</label><select id="lane"></select></div>
 <div class="grp"><span>Speed</span><div class="seg" role="group" aria-label="Playback speed"><button type="button" id="r-1" aria-pressed="true">Real</button><button type="button" id="r-0.5" aria-pressed="false">Half</button><button type="button" id="r-0.25" aria-pressed="false">Quarter</button></div></div>
 <div class="grp"><span>View</span><div class="seg"><button type="button" id="blur" aria-pressed="true">Edge blur</button><button type="button" id="full">Full screen</button></div></div>
-<div class="grp"><span>Laps</span><span class="lap" id="laps">0</span></div>
 <div class="grp"><label for="target">Target lap <output id="tout" for="target">3.4 s</output></label><input type="range" id="target" min="2.8" max="4.4" step="0.1" value="3.4"></div>
-<div class="grp"><span>Last lap</span><span class="lap" id="laptime">–</span></div>
 </div>
-<p id="calib"><b>Speed:</b> set a target lap time and the car's grip is adjusted so a flying lap of the lane you're driving takes that long. Start is a standing start from the line, so the first lap is slower. The car slows for each corner by its radius, and accelerates and brakes at fixed rates. For comparison, the track directory lists Bolton laps of 3.4 seconds (Steve M, Genesis, Yellow) and 3.9 seconds (Martin E, Red).</p>
+<div class="scroll"><table id="order"><caption>Running order</caption><thead><tr><th>Pos</th><th>Driver</th><th>Lane</th><th>Laps</th><th>Last lap</th></tr></thead><tbody></tbody></table></div>
+<p id="calib"><b>Speed:</b> set a target lap time and the grip of the car you ride in is adjusted so its flying laps take that long. Steve and Martin are set a little quicker than Mark and Ian, and each of the other drivers varies by up to 0.04 seconds a lap. Start is a standing start from the line, so the first lap is slower. The car slows for each corner by its radius, and accelerates and brakes at fixed rates. For comparison, the track directory lists Bolton laps of 3.4 seconds (Steve M, Genesis, Yellow) and 3.9 seconds (Martin E, Red).</p>
 <p><b>What's real and what's guessed:</b> the lane shapes come from the track directory, Bolton's from Martin Ellis's CAD plan and the King's from an approximate trace. The data has no heights, so the bridge and the room are guesses. Bolton's podium and controller station are placed from a description, and its colours and stone-effect wall follow a photo of the track.</p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -102,9 +103,8 @@ function speeds(l,c){const n=l.k.length,ds=l.ds,v=new Float32Array(n);
   for(let r=0;r<2;r++)for(let i=n-1;i>=0;i--){const j=(i+1)%n;v[i]=Math.min(v[i],Math.sqrt(v[j]*v[j]+2*c.brake*ds))}
   let T=0;for(let i=0;i<n;i++)T+=ds/v[i];return{v,T}}
 
-// Find the grip that makes a flying lap of this lane take T seconds, then give every lane of the track that grip.
-function calibrate(t,l,T){let lo=0.5,hi=5000;for(let i=0;i<45;i++){const m=(lo+hi)/2;if(speeds(l,{...CAR,alat:m}).T>T)lo=m;else hi=m}
-  CAR.alat=(lo+hi)/2;t.P.forEach(x=>Object.assign(x,speeds(x,CAR)))}
+// The speed at every point of a lane for a car whose grip gives a flying lap of T seconds.
+function profileFor(l,T){let lo=0.5,hi=5000;for(let i=0;i<45;i++){const m=(lo+hi)/2;if(speeds(l,{...CAR,alat:m}).T>T)lo=m;else hi=m}return speeds(l,{...CAR,alat:(lo+hi)/2})}
 
 // --- meshes
 function strips(){const pos=[],uv=[],idx=[];return{
@@ -198,36 +198,69 @@ function podium(g,t,A,B,step,room){
   box(0.55,0.34,0.05,station.clone().addScaledVector(toMid,-0.15),FLOOR+0.75+0.17,0x111214);
 }
 function showLaps(){const {c,lapTex}=group.userData,x=c.getContext('2d');x.fillStyle='#0b0c0d';x.fillRect(0,0,c.width,c.height);
-  x.fillStyle='#ffe500';x.font='700 84px Hammersmith One, Gill Sans, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('LAP '+laps,c.width/2,c.height/2+4);
-  lapTex.needsUpdate=true;$('laps').textContent=laps;dirty=true}
+  x.fillStyle='#ffe500';x.font='700 84px Hammersmith One, Gill Sans, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('LAP '+(rider?rider.laps:0),c.width/2,c.height/2+4);
+  lapTex.needsUpdate=true;dirty=true}
 function lamps(on){for(const m of group.userData.lamps)m.material.color.setHex(on?0xfff4c0:0x3a3324)}
 
-// --- view
+// --- cars
+// One driver per lane from the first lane on. off is each driver's pace in seconds a lap against the others;
+// every lap the other drivers also vary by up to 0.04 s either way. You ride in the car on the chosen lane.
+const DRIVERS=[{name:'Martin',off:-0.02,color:0x1f8a3c},{name:'Mark',off:0.02,color:0x1d4fa3},{name:'Steve',off:-0.06,color:0xd9302c},{name:'Ian',off:0.06,color:0xf08a1a}];
+let cars=[],rider=null,lastBoard=0;
 function lane(){return cur.P[laneIx]}
+function retime(c){c.T=c===rider?target:target+(c.off-rider.off)+(Math.random()-0.5)*0.08;c.v=profileFor(c.l,c.T).v}
 function at(l,s,out){const n=l.pts.length,f=((s/l.ds)%n+n)%n,i=Math.floor(f),a=l.pts[i],b=l.pts[(i+1)%n];return out.copy(a).lerp(b,f-i)}
-function speedAt(l,s){const n=l.v.length,f=((s/l.ds)%n+n)%n,i=Math.floor(f);return l.v[i]+(l.v[(i+1)%n]-l.v[i])*(f-i)}
+function speedAt(c){const l=c.l,n=c.v.length,f=((c.s/l.ds)%n+n)%n,i=Math.floor(f);return c.v[i]+(c.v[(i+1)%n]-c.v[i])*(f-i)}
+function carMesh(color){const g=new THREE.Group(),m=c=>new THREE.MeshLambertMaterial({color:c}),body=m(color),dark=m(0x111111);
+  const add=(geo,mt,x,y,z)=>{const o=new THREE.Mesh(geo,mt);o.position.set(x,y,z);g.add(o);return o};
+  add(new THREE.BoxGeometry(0.082,0.016,0.15),body,0,0.013,0.005);
+  add(new THREE.BoxGeometry(0.07,0.01,0.045),body,0,0.009,0.1);
+  add(new THREE.SphereGeometry(0.016,16,10),m(0x1a2a33),0,0.022,0.02).scale.set(1,0.8,1.6);
+  add(new THREE.SphereGeometry(0.009,12,8),m(0xf2f2f0),0,0.031,0.0);
+  add(new THREE.BoxGeometry(0.094,0.004,0.03),body,0,0.044,-0.07);
+  for(const x of [-0.045,0.045])add(new THREE.BoxGeometry(0.003,0.032,0.032),dark,x,0.03,-0.07);
+  const wheel=new THREE.CylinderGeometry(0.013,0.013,0.014,16);
+  for(const [x,z,k] of [[-0.046,-0.05,1],[0.046,-0.05,1],[-0.043,0.065,0.85],[0.043,0.065,0.85]]){const w=add(wheel,dark,x,0.013*k,z);w.rotation.z=Math.PI/2;w.scale.set(k,1,k)}
+  return g}
+function makeCars(){for(const c of cars)c.mesh?.parent?.remove(c.mesh);cars=[];
+  cur.P.forEach((l,i)=>{const d=DRIVERS[i];if(!d&&i!==laneIx)return;
+    const c={l,i,name:d?d.name:'You',off:d?d.off:0,s:l.line,laps:0,lapStart:0,last:null,launch:0,cur:0};
+    if(i!==laneIx){c.mesh=carMesh(d.color);group.add(c.mesh)}cars.push(c)});
+  rider=cars.find(c=>c.i===laneIx);cars.forEach(retime)}
+
+// --- view
 const front=new THREE.Vector3(),rear=new THREE.Vector3(),dir=new THREE.Vector3(),eye=new THREE.Vector3(),look=new THREE.Vector3();
-function place(){const l=lane();at(l,s,front);at(l,s-EYE.body,rear);dir.subVectors(front,rear).normalize();
-  eye.copy(front).addScaledVector(dir,-EYE.back);eye.y+=EYE.up;look.copy(eye).addScaledVector(dir,1);look.y-=0.07;camera.position.copy(eye);camera.lookAt(look)}
+function pose(c){at(c.l,c.s,front);at(c.l,c.s-EYE.body,rear);dir.subVectors(front,rear).normalize()}
+function place(){for(const c of cars)if(c.mesh){pose(c);c.mesh.position.copy(front).addScaledVector(dir,-0.085);c.mesh.lookAt(c.mesh.position.clone().add(dir))}
+  pose(rider);eye.copy(front).addScaledVector(dir,-EYE.back);eye.y+=EYE.up;look.copy(eye).addScaledVector(dir,1);look.y-=0.07;camera.position.copy(eye);camera.lookAt(look)}
 function draw(){const v=curV*rate;quad.material.uniforms.strength.value=blur?Math.min(0.2,0.011*v):0;
   renderer.setRenderTarget(rt);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(qscene,qcam)}
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(0.05,(t-(last||t))/1000);last=t;if(!cur)return;
-  if(running){const l=lane(),prev=s;let v=speedAt(l,s);
-    // Standing start: until the first lap is done, the car can't go faster than its acceleration from rest allows.
-    if(launch!==null)v=Math.min(v,Math.sqrt(2*CAR.acc*0.5*launch+0.04));
-    const adv=v*rate*dt;s=(s+adv)%l.L;simT+=dt*rate;curV=v;dirty=true;if(launch!==null)launch+=adv;
-    const ahead=((l.line-prev)%l.L+l.L)%l.L;if(ahead>0&&ahead<=adv){laps++;$('laptime').textContent=(simT-lapStart).toFixed(2)+' s';lapStart=simT;launch=null;showLaps();flash=t}}
+  if(running){simT+=dt*rate;
+    for(const c of cars){const l=c.l,prev=c.s;let v=speedAt(c);
+      // Standing start: until its first lap is done, a car can't go faster than its acceleration from rest allows.
+      if(c.launch!==null)v=Math.min(v,Math.sqrt(2*CAR.acc*0.5*c.launch+0.04));
+      const adv=v*rate*dt;c.s=(c.s+adv)%l.L;c.cur=v;if(c.launch!==null)c.launch+=adv;
+      const ahead=((l.line-prev)%l.L+l.L)%l.L;
+      if(ahead>0&&ahead<=adv){c.laps++;c.last=simT-c.lapStart;c.lapStart=simT;c.launch=null;if(c===rider){showLaps();flash=t}else retime(c);board()}}
+    curV=rider.cur;dirty=true;if(t-lastBoard>250){board();lastBoard=t}}
   if(flash){const e=t-flash;if(e>650){lamps(false);flash=0}else lamps(Math.floor(e/65)%2===0);dirty=true}if(dirty){place();draw();dirty=false}}
+// Running order: most laps first, then furthest round the current lap.
+function board(){const prog=c=>c.laps+(((c.s-c.l.line)%c.l.L+c.l.L)%c.l.L)/c.l.L,names=cur.d.lanes;
+  const rows=[...cars].sort((a,b)=>prog(b)-prog(a)).map((c,k)=>{const tr=document.createElement('tr');if(c===rider)tr.className='you';
+    [k+1,c===rider&&c.name!=='You'?c.name+' (you)':c.name,names[c.i].name,c.laps,c.last==null?'–':c.last.toFixed(2)+' s'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});return tr});
+  $('order').tBodies[0].replaceChildren(...rows)}
 
 function setTrack(k,keepLane){key=k;if(!built[k])built[k]=build(data[k],LOOK[k]);if(group)scene.remove(group);group=built[k];scene.add(group);cur=data[k];
-  const sel=$('lane');sel.innerHTML='';cur.d.lanes.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=l.name;sel.append(o)});
-  if(!keepLane)laneIx=k==='bolton'?2:0;laneIx=Math.min(laneIx,cur.P.length-1);sel.value=laneIx;
+  const sel=$('lane');sel.innerHTML='';cur.d.lanes.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=l.name+(DRIVERS[i]?' – '+DRIVERS[i].name:'');sel.append(o)});
+  if(!keepLane)laneIx=1;laneIx=Math.min(laneIx,cur.P.length-1);sel.value=laneIx;
   $('title').textContent=k==='bolton'?"A driver's-eye lap of Bolton":"A driver's-eye lap of the Blue King";
   $('t-bolton').setAttribute('aria-pressed',k==='bolton');$('t-king').setAttribute('aria-pressed',k==='king');setLane(laneIx)}
-function setLane(i){laneIx=+i;$('lane').value=laneIx;calibrate(cur,lane(),target);setGo(false);s=lane().line;laps=0;flash=0;lamps(false);showLaps();$('laptime').textContent='–';dirty=true}
+function setLane(i){laneIx=+i;$('lane').value=laneIx;makeCars();setGo(false)}
 function setGo(g){running=g;$('go').setAttribute('aria-pressed',g);$('go').textContent=g?'Stop':'Start';
-  if(g){s=lane().line;laps=0;simT=lapStart=0;launch=0;flash=0;lamps(false);showLaps();$('laptime').textContent='–'}else curV=0;dirty=true}
-function setTarget(T){target=Math.min(4.4,Math.max(2.8,Math.round(T*10)/10));$('target').value=target;$('tout').textContent=target.toFixed(1)+' s';if(cur)calibrate(cur,lane(),target)}
+  if(g){simT=0;for(const c of cars){c.s=c.l.line;c.laps=0;c.lapStart=0;c.last=null;c.launch=0;c.cur=0;retime(c)}flash=0;lamps(false)}
+  else{curV=0;for(const c of cars)c.cur=0}showLaps();board();dirty=true}
+function setTarget(T){target=Math.min(4.4,Math.max(2.8,Math.round(T*10)/10));$('target').value=target;$('tout').textContent=target.toFixed(1)+' s';if(rider)cars.forEach(retime)}
 function setRate(r){rate=r;for(const x of [1,0.5,0.25])$('r-'+x).setAttribute('aria-pressed',x===r);dirty=true}
 function setBlur(b){blur=b;$('blur').setAttribute('aria-pressed',b);dirty=true}
 
