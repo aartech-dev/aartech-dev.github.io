@@ -15,6 +15,9 @@ h1{font:400 clamp(30px,4.4vw,46px)/1.08 "Hammersmith One","Gill Sans",sans-serif
 #stage{position:relative;width:100%;aspect-ratio:16/9;max-height:76vh;background:#000;border-radius:6px;overflow:hidden}
 #stage canvas{display:block;width:100%;height:100%}
 #stage:fullscreen{max-height:none;border-radius:0}
+#meter{position:absolute;top:8px;right:8px;background:rgba(11,12,13,.8);border-radius:4px;padding:4px 8px;font-size:13px;line-height:1.2}
+#meter table{min-width:0}#meter caption{font:600 13px Cabin,"Gill Sans",sans-serif;padding:0 0 2px;color:var(--soft)}#meter th,#meter td{padding:3px 8px 3px 0;font-size:13px;white-space:nowrap}
+#meter[hidden]{display:none}.amp{display:inline-block;position:relative;width:56px;height:8px;background:#2a2c2e;vertical-align:middle}.amp i{position:absolute;top:0;bottom:0}.amp:after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#888}
 #msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--soft)}
 .bar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:end;margin:16px 0 6px}
 .grp{display:flex;flex-direction:column;gap:5px}.grp>span,label{font-size:14px;color:var(--soft)}
@@ -34,7 +37,7 @@ p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-wei
 <body>
 <main>
 <h1 id="title">A driver's-eye lap of Bolton</h1>
-<div id="stage"><div id="msg">Loading the track…</div></div>
+<div id="stage"><div id="msg">Loading the track…</div><div id="meter"><table><caption>Lane power</caption><thead><tr><th>Lane</th><th>Track V</th><th>Supply A</th><th>Motor A</th><th>Peak A</th><th>Driver</th></tr></thead><tbody></tbody></table></div></div>
 <div class="bar">
 <div class="grp"><span>Track</span><div class="seg" role="group" aria-label="Track"><button type="button" id="t-bolton" aria-pressed="true">Bolton</button><button type="button" id="t-king" aria-pressed="false">Blue King</button></div></div>
 <div class="grp"><span>Race</span><button type="button" id="go" aria-pressed="false">Start</button></div>
@@ -42,23 +45,48 @@ p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-wei
 <div class="grp"><label for="lane">Lane</label><select id="lane"></select></div>
 <div class="grp"><span>Speed</span><div class="seg" role="group" aria-label="Playback speed"><button type="button" id="r-1" aria-pressed="true">Real</button><button type="button" id="r-0.5" aria-pressed="false">Half</button><button type="button" id="r-0.25" aria-pressed="false">Quarter</button></div></div>
 <div class="grp"><span>View</span><div class="seg" role="group" aria-label="View"><button type="button" id="v-cockpit" aria-pressed="true">Cockpit</button><button type="button" id="v-plan" aria-pressed="false">Plan</button></div></div>
-<div class="grp"><span>Display</span><div class="seg"><button type="button" id="blur" aria-pressed="true">Edge blur</button><button type="button" id="full">Full screen</button></div></div>
+<div class="grp"><span>Display</span><div class="seg"><button type="button" id="blur" aria-pressed="true">Edge blur</button><button type="button" id="mtr" aria-pressed="true">Power meter</button><button type="button" id="full">Full screen</button></div></div>
 <div class="grp"><label for="target">Track pace, best driver, clean track <output id="tout" for="target">3.4 s</output></label><input type="range" id="target" min="2.8" max="4.4" step="0.1" value="3.4"></div>
 <div class="grp"><label for="mine">Your target lap <output id="mout" for="mine">3.48 s</output></label><input type="range" id="mine" min="2.8" max="4.4" step="0.05" value="3.48"></div>
 <div class="grp"><label for="temp">Room temperature <output id="tempout" for="temp">18 °C</output></label><input type="range" id="temp" min="4" max="32" step="1" value="18"></div>
+<div class="grp"><label for="mass">Car weight <output id="massout" for="mass">10 g</output></label><input type="range" id="mass" min="10" max="150" step="5" value="10"></div>
 <div class="grp"><label for="rubber">Rubber down <output id="rout" for="rubber">0 laps</output></label><input type="range" id="rubber" min="0" max="1000" step="10" value="0"></div>
 </div>
 <div class="scroll"><table id="order"><caption>Running order</caption><thead><tr><th>Pos</th><th>Driver</th><th>Lane</th><th>Laps</th><th>Last lap</th><th>Best</th><th>Offs</th></tr></thead><tbody></tbody></table></div>
 <p id="news" aria-live="polite">&nbsp;</p>
 <div class="scroll"><table id="drivers"><caption>Driver profiles</caption><thead><tr><th>Driver</th><th>Skill</th><th>Style</th><th>Focus</th><th>Motor</th><th>Setup</th></tr></thead><tbody></tbody></table></div>
-<p id="calib"><b>Speed:</b> the target is a flying lap by a best-skill driver with a neutral setup, on a clean track at 21 °C. Each driver's profile adds to that: good drivers are about 0.08 s slower and club drivers 0.2 s, and a setup can be 0.1 s either way. Start is a standing start from the line, and a race runs 5 minutes. The car slows for each corner by its radius, and accelerates and brakes at fixed rates. Rubber builds in each lane with every lap run there, up to about 1000 laps, and adds up to 15% grip, so laps get quicker than the target. Drag the rubber slider to jump ahead. In corners the tail swings out about the guide, up to 24°, and the marks show where it slides. Everyone starts a little slower until they are in the flow, and tyres bed in over the first 20 or so laps, adding up to 3% grip. Cold rooms cost grip, about 5% at 10 °C, and in a hot room brushed motors fade while brushless ones do not.</p>
+<p id="calib"><b>Speed:</b> the target is a flying lap by a best-skill driver with a neutral setup, on a clean track at 21 °C. Each driver's profile adds to that: good drivers are about 0.08 s slower and club drivers 0.2 s, and a setup can be 0.1 s either way. Start is a standing start from the line, and a race runs 5 minutes. The car slows for each corner by its radius. Down the straights it accelerates as hard as its rear tyres allow until the motor runs out of pull near its top speed, and it brakes on the motor, which the controller shorts when the trigger is released. The motor turns 11,000 rpm per volt on a 12.4 V supply, geared 6:37 to 14 mm tyres, so its free speed is about 16 m/s, but a 10 g car tops out near 12 m/s (see Power). Rubber builds in each lane with every lap run there, up to about 1000 laps, and adds up to 15% grip, so laps get quicker than the target. Drag the rubber slider to jump ahead. In corners the tail swings out about the guide, up to 24°, and the marks show where it slides. Everyone starts a little slower until they are in the flow, and tyres bed in over the first 20 or so laps, adding up to 3% grip. Cold rooms cost grip, about 5% at 10 °C, and in a hot room brushed motors fade while brushless ones do not.</p>
+<p><b>Power:</b> each lane has its own 12.4 V supply, good for 40 A and sagging about 1 V at full load. The meter in the corner of the view shows, for each lane, the volts at the track, the amps drawn from the supply, and the amps in the motor (green to the motor, red back to the controller under braking), with the peak of the last second and what the driver is doing. A dead start pulls over 30 A for a few hundredths of a second, and braking from full speed sends 18 to 20 A back through the controller. The controller's start limiter brings the power in over a few milliseconds. Aggressive drivers hold the trigger in before the power comes on and go with the limiter, wheelspin and all, and now and then their tyres spin up and the car leaves slowly. Other drivers react to the lights, then squeeze the trigger in. A 10 g car's tyres can push only about 0.4 N, so the motor spins them easily, and drag from the body and wing meets that grip near 12 m/s. A heavier car can push harder: try the weight slider.</p>
 <p><b>Offs:</b> a car comes off when it is driven past the grip it has in a corner. Set your target lap faster than you can hold and you come off much more: about three times as often 2% over, fifteen times 5% over. After each off you back off towards what you can hold and build back up to your target over a few laps, so pushing too hard settles into a cycle of offs and easing off. Every lap a driver is a little quicker or slower than their average, by less for best drivers and brushless cars, and a quick lap carries more risk. Aggressive drivers push when they are right behind a car in the next lane, on the straight or round the outside of a corner, which is where they pass and where they come off. Drivers who lose focus mid-race (2–3 min) or at the end (last minute) are slower and less steady then, and three times as likely to come off. A best driver comes off about once a race; good drivers two or three times and club drivers about five. An off costs 1–4 seconds, depending on how closely the marshal at that part of the track is watching: four posts, each more or less attentive each race. A car sliding off knocks off any car it reaches, and a car stopped across a lane catches most cars that come through. The marshal puts the cars knocked off back first, in the order they were hit, and the car that caused it last. The driver restarts from rest and is back on pace in half a lap if best, a lap if good, two if club. Change the profiles below; they are kept in this browser. For comparison, the track directory lists Bolton laps of 3.4 seconds (Steve M, Genesis, Yellow) and 3.9 seconds (Martin E, Red).</p>
 <p><b>What's real and what's guessed:</b> the lane shapes come from the track directory, Bolton's from the CAD plan in the track directory (track 1) and the King's from an approximate trace. The data has no heights, so the bridge is a guess. Bolton's room is its real 55 × 18 ft, the King's is a guess, and the posters are drawn for this page. Bolton's podium and controller station are placed from a description, and its colours and stone-effect wall follow a photo of the track.</p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>{
 const $=id=>document.getElementById(id), stage=$('stage'), msg=$('msg');
-const CAR={vtop:18,acc:40,brake:45,alat:30};   // m/s, m/s², m/s², m/s² (alat is calibrated below)
+// --- Newtonian and electrical model. Each lane has its own supply: 12.4 V, up to 40 A, sagging about 1 V at full load.
+// The driver's controller feeds the motor through the braids; releasing the trigger shorts the motor through the brake.
+// Motor 11,000 rpm per volt, geared 6:37 to 14 mm rear tyres (sized so the chassis clears the track by just over 1 mm
+// at the start). Resistances: motor Rm, controller and leads Rc, brake path Rb (ohms). J is the motor's rotor inertia (kg m²),
+// i0 + i1 its no-load current at stall and at free speed (A). cd is air drag of the body and wing (N per (m/s)²), fr guide
+// and braid drag (N). A 10 g car's tyres can only push about 0.4 N, so on the straight the tyres spin and the car tops out
+// where drag meets grip, near 12 m/s, below the motor's 16 m/s free speed.
+// trac and brake are the most the rear tyres can push and stop with, in m/s² of the car's own mass; slip is the tyre
+// slip speed (m/s) at which they give most of that. ramp is how long the controller's start limiter takes to open fully (s).
+const PH={mass:0.010,kv:11000,pinion:6,spur:37,tyre:0.014,Rm:0.26,Rc:0.10,Rb:0.31,i0:0.4,i1:1.0,J:1.5e-7,cd:0.0026,fr:0.03,
+  trac:40,brake:45,psu:12.4,drop:1.0,imax:40,slip:0.3,ramp:0.008,squeeze:0.12,p:0,r1:2.5};
+let Ke,KR,KF,meff,vtop,aFull,aBrake;
+const i0=w=>PH.i0+PH.i1*w*Ke/PH.psu, drag=v=>PH.fr+PH.cd*v*v, tab=(t,v)=>t[Math.min(800,Math.max(0,Math.round(v*40)))];
+// Ke: volts per rad/s of the motor (and N m per amp); KR: motor rad/s per m/s of the car; KF: N at the tyre per amp.
+// aFull: acceleration at full throttle against speed (tyre grip or motor, whichever runs out first); aBrake: full brake.
+function physics(){Ke=60/(2*Math.PI*PH.kv);KR=PH.spur/PH.pinion/(PH.tyre/2);KF=Ke*KR;meff=PH.mass+PH.J*KR*KR;
+  aFull=new Float32Array(801);aBrake=new Float32Array(801);vtop=0;
+  for(let i=0;i<=800;i++){const v=i/40,w=v*KR,I=Math.max(0,(PH.psu-Ke*w)/(PH.Rm+PH.Rc+PH.drop/PH.imax));
+    aFull[i]=Math.min(PH.trac-drag(v)/PH.mass,(KF*(I-i0(w))-drag(v))/meff);if(aFull[i]>0)vtop=v;
+    aBrake[i]=Math.min(PH.brake+drag(v)/PH.mass,(KF*(Ke*w/(PH.Rm+PH.Rb)+i0(w))+drag(v))/meff)}}
+physics();
+// Cornering: the guide carries the front and the tail can hang out about it, so a car holds more sideways g in a tight
+// corner than in a sweeper. The limit is alat at 1 m radius and above, rising as radius^-p in tighter corners.
+const kg=k=>k<=1/PH.r1?k*Math.pow(PH.r1,PH.p):Math.pow(k,1-PH.p);
 const EYE={back:0.07,up:0.04,body:0.11};       // metres: eye behind the guide, above the surface; guide-to-rear length
 const H=0.13, BORDER=0.09, BAR=0.05;             // bridge height, track border outside the outer lanes, barrier height
 // Rear-end slip: no differential, so near the grip limit the tail swings out about the guide, up to MAX radians,
@@ -97,7 +125,7 @@ function prepare(d){
   P.forEach((l,k)=>{const m=k?nearestMap(l.pts,R):null;l.toRef=m;l.pts.forEach((p,i)=>p.y=z[m?m[i]:i])});
   const last=P[P.length-1].pts,toLast=nearestMap(R,last);
   let sep=0;for(let i=0;i<n;i+=50)sep+=Math.sqrt(d2(R[i],last[toLast[i]]));sep/=Math.ceil(n/50)*(P.length-1);
-  P.forEach(l=>{l.ks=curvature(l.pts,l.ds);l.k=Float32Array.from(l.ks,Math.abs);l.rubber=0});
+  P.forEach(l=>{l.ks=curvature(l.pts,l.ds);l.k=Float32Array.from(l.ks,Math.abs);l.kg=Float32Array.from(l.k,kg);l.rubber=0});
   // Start/finish: 2 feet into the main straight, the longest run of the first lane with almost no bend (radius over 12 m).
   const k0=P[0].k;let best=0,bestLen=0;for(let i=0;i<n;i++){if(k0[i]<1/12&&k0[(i-1+n)%n]>=1/12){let j=i;while(k0[j%n]<1/12&&j-i<n)j++;if(j-i>bestLen){bestLen=j-i;best=i}}}
   const line=(best+Math.round(0.6096/ds))%n;
@@ -110,16 +138,18 @@ function curvature(pts,ds){const n=pts.length,k=4,raw=new Float32Array(n),out=ne
   for(let i=0;i<n;i++){let t=0;for(let j=-8;j<=8;j++)t+=raw[(i+j+n)%n];out[i]=t/17}
   return out}
 
-// Fastest speed through each corner from its radius, then limited by how hard the car can accelerate and brake.
+// Fastest speed through each corner from its radius, then limited by how hard the motor and tyres can accelerate and brake.
 function speeds(l,c){const n=l.k.length,ds=l.ds,v=new Float32Array(n);
-  for(let i=0;i<n;i++)v[i]=Math.min(c.vtop,Math.sqrt(c.alat/Math.max(l.k[i],1e-6)));
-  for(let r=0;r<2;r++)for(let i=0;i<n;i++){const j=(i+1)%n,a=c.acc*Math.max(0,1-v[i]/c.vtop);v[j]=Math.min(v[j],Math.sqrt(v[i]*v[i]+2*a*ds))}
-  for(let r=0;r<2;r++)for(let i=n-1;i>=0;i--){const j=(i+1)%n;v[i]=Math.min(v[i],Math.sqrt(v[j]*v[j]+2*c.brake*ds))}
+  // Drivers take a corner at one speed, not every ripple in its radius: each point is held to the slowest the corner allows within 15 cm either side.
+  const lim=new Float32Array(n);for(let i=0;i<n;i++)lim[i]=Math.min(vtop,Math.sqrt(c.alat/Math.max(l.kg[i],1e-6)));
+  for(let i=0;i<n;i++){let m=1e9;for(let j=-15;j<=15;j++)m=Math.min(m,lim[(i+j+n)%n]);v[i]=m}
+  for(let r=0;r<2;r++)for(let i=0;i<n;i++){const j=(i+1)%n;v[j]=Math.min(v[j],Math.sqrt(v[i]*v[i]+2*Math.max(0,tab(aFull,v[i]))*ds))}
+  for(let r=0;r<2;r++)for(let i=n-1;i>=0;i--){const j=(i+1)%n;v[i]=Math.min(v[i],Math.sqrt(v[j]*v[j]+2*tab(aBrake,v[j])*ds))}
   let T=0;for(let i=0;i<n;i++)T+=ds/v[i];return{v,T}}
 
 // The speed at every point of a lane for a car whose grip gives a flying lap of T seconds.
 // The grip (cornering limit, m/s²) that gives a flying lap of T seconds on this lane with no rubber down.
-function solveGrip(l,T){let lo=0.5,hi=5000;for(let i=0;i<45;i++){const m=(lo+hi)/2;if(speeds(l,{...CAR,alat:m}).T>T)lo=m;else hi=m}return(lo+hi)/2}
+function solveGrip(l,T){let lo=0.5,hi=5000;for(let i=0;i<45;i++){const m=(lo+hi)/2;if(speeds(l,{alat:m}).T>T)lo=m;else hi=m}return(lo+hi)/2}
 
 // --- meshes
 function strips(){const pos=[],uv=[],idx=[];return{
@@ -178,7 +208,7 @@ function build(t,look){const rubberMeshes=[];
     g.add(new THREE.Mesh(paint.geo(),mat(LANE[t.d.lanes[li].id]??0xffffff)));
     // Rubber where the rear tyres run: a narrow line each side of the slot, plus a wider smear pushed outward
     // where the tail slides, at the slip a typical car (3.4 s lap) reaches through each part of the lane.
-    const ref=speeds(l,{...CAR,alat:solveGrip(l,3.4)}),alat=solveGrip(l,3.4),base=strips(),smear=strips();
+    const ref=speeds(l,{alat:solveGrip(l,3.4)}),alat=solveGrip(l,3.4),base=strips(),smear=strips();
     const raw=Array.from(l.ks,(k,i)=>Math.sign(k)*SLIP.max*ss(SLIP.from,1,ref.v[i]**2*Math.abs(k)/alat)),bs=new Float32Array(m);
     for(let i=0;i<m;i++){let a=0;for(let j=-20;j<=20;j++)a+=raw[(i+j+m)%m];bs[i]=a/41}   // smoothed over ±20 cm
     const beta=i=>Math.abs(bs[i]),side=i=>Math.sign(bs[i]);
@@ -288,7 +318,7 @@ const envGrip=()=>temp<21?1-0.0045*(21-temp):1-0.002*Math.max(0,temp-26);
 const tyre=c=>1+0.03*(1-Math.exp(-c.laps/20)), gAll=c=>grip(c.l)*envGrip()*tyre(c);
 const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
 const lapse=c=>c.p.focus==='middle'?simT>120&&simT<180:c.p.focus==='end'?simT>RACE-60:false;
-let cars=[],rider=null,lastBoard=0;
+let cars=[],rider=null,lastBoard=0,lastMeter=0;
 function lane(){return cur.P[laneIx]}
 // Each car's clean-track grip is solved for its driver's pace; hazard is scaled so that at its average speed the driver
 // comes off profile.offs times in a race. The hazard rises steeply when the car is driven past the grip it has.
@@ -297,13 +327,13 @@ function lane(){return cur.P[laneIx]}
 // towards Tc (back, in seconds) and builds back up to their aim over a few laps.
 function retime(c){c.p=prof(c.name);c.Tc=target+c.p.pace+c.p.setup;c.back=c.back||0;
   if(c===rider){if(mine==null)mine=Math.round(c.Tc*20)/20;c.aim=mine}else c.aim=c.Tc;
-  const a0=solveGrip(c.l,c.Tc),v=speeds(c.l,{...CAR,alat:a0}).v,l=c.l;let e=0,T=0;for(let i=0;i<v.length;i++){const dt=l.ds/v[i],u=v[i]*v[i]*l.k[i]/a0;T+=dt;if(u>0.8)e+=Math.exp(25*(u-1))*dt}
+  const a0=solveGrip(c.l,c.Tc),v=speeds(c.l,{alat:a0}).v,l=c.l;let e=0,T=0;for(let i=0;i<v.length;i++){const dt=l.ds/v[i],u=v[i]*v[i]*l.kg[i]/a0;T+=dt;if(u>0.8)e+=Math.exp(25*(u-1))*dt}
   c.risk=c.p.offs/RACE/Math.max(1e-3,e/T);drive(c);newLap(c);if(c===rider)showMine()}
 function drive(c){c.alat=solveGrip(c.l,c.aim+c.back);regrip(c)}
 const over=c=>(c.Tc-c.aim-c.back)/c.Tc, od=c=>Math.min(40,Math.max(0.05,Math.exp(55*over(c))));
 function showMine(){$('mine').value=mine;$('mout').textContent=mine.toFixed(2)+' s · you can hold '+rider.Tc.toFixed(2)+' s'}
 function setMine(T){mine=Math.min(4.4,Math.max(2.8,Math.round(T*20)/20));if(rider)retime(rider)}
-function regrip(c){c.v=speeds(c.l,{...CAR,alat:c.alat*gAll(c)}).v}
+function regrip(c){c.v=speeds(c.l,{alat:c.alat*gAll(c)}).v}
 function newLap(c){const f=lapse(c);c.n=1+(f?-0.01:0)+gauss()*c.p.sd*(f?2:1)}
 const fade=c=>c.p.motor==='brushed'?1-0.0015*Math.max(0,temp-22):1;
 const pa=new THREE.Vector3(),pb=new THREE.Vector3(),pc=new THREE.Vector3();
@@ -312,6 +342,38 @@ function attack(c){const push=c.p.style==='aggressive'?1.02:1.008;at(c.l,c.s,pa)
   for(const o of cars){if(o===c||o.out||Math.abs(o.i-c.i)!==1)continue;at(o.l,o.s,pb);const ahead=pb.sub(pa).dot(pc);
     if(ahead>0.02&&ahead<0.3&&pb.lengthSq()<0.12){if(kc<0.4)return push;if(c.p.style==='aggressive'&&kc<Math.abs(ksAt(o)))return push}}return 1}
 function mult(c){return c.n*(1-0.025*Math.exp(-c.laps/c.p.warm))*(c.rec>0?1-0.04*c.rec/(c.p.rec*c.l.L):1)*fade(c)*attack(c)}
+// The electrical side of each lane, stepped every millisecond. The car's speed comes from the lap model; from what the car
+// is doing (accelerating at the limit, holding speed, slowing a little or a lot) the driver's trigger is set: full, part
+// throttle, a lift, or the brake. The motor's own speed is a state of its own: it can run ahead of the car when the tyres
+// spin and fall behind when they lock, and the current follows from the supply, the motor's back-EMF and the resistances.
+function volts(){return{a:0,w:0,I:0,It:0,Vt:PH.psu,dd:0,mode:'Stopped',duty:0,sI:0,sT:0,sV:0,st:0,pk:[],slip:0}}
+function power(c,dt,v,a,on){const e=c.e,n=Math.min(60,Math.max(1,Math.ceil(dt/0.001))),h=dt/n,g=gAll(c),Fl=PH.mass*PH.trac*g,Fb=PH.mass*PH.brake*g,ww=v*KR;
+  let d=0,b=0;
+  if(!on){e.mode=c.out?'Off':'Stopped'}
+  else if(simT<c.wait){e.mode='Waiting'}
+  else{e.a+=(a-e.a)*(1-Math.exp(-dt/0.04));a=e.a;const Ireq=(PH.mass*a+drag(v)+PH.J*KR*KR*a)/KF+i0(ww);
+    if(a>=0.85*tab(aFull,v)-0.3||v>vtop-0.3||v<0.3){d=1;e.mode='Full'}
+    else if(Ireq>0){d=Math.min(1,(Ireq*(PH.Rm+PH.Rc)+Ke*ww)/e.Vt);e.mode=a<-3?'Lift':d>0.97?'Full':'Part '+Math.round(d*100)+'%'}
+    else{b=-a>0.5*PH.brake?1:Math.min(1,-Ireq*(PH.Rm+PH.Rb)/Math.max(0.05,Ke*ww));e.mode=b>=1?'Brake':b<0.15?'Lift':'Brake '+Math.round(b*100)+'%'}}
+  e.duty=d;
+  for(let k=0;k<n;k++){e.Vt=PH.psu-PH.drop*e.It/PH.imax;let I=0,It=0;
+    if(b>0)I=-b*Ke*e.w/(PH.Rm+PH.Rb);
+    else if(on){e.dd=v<1?Math.min(d,e.dd+h/(c.pre?PH.ramp:PH.squeeze)):d;I=Math.max(0,(e.dd*e.Vt-Ke*e.w)/(PH.Rm+PH.Rc));It=e.dd*I}
+    // Off the slot the braids are off the track: no current, and the motor runs down.
+    const s=e.w/KR-v,Ft=on?(s>0?Fl:Fb)*Math.tanh(s/PH.slip):0;
+    e.w=Math.max(0,e.w+h*(Ke*I-Ke*i0(e.w)*(e.w>0?1:0)-Ft/KR)/PH.J);e.I=I;e.It=It;e.slip=s;
+    e.sI+=I*h;e.sT+=It*h;e.sV+=e.Vt*h;e.st+=h;if(Math.abs(I)>Math.abs(e.peak||0))e.peak=I}}
+// Lane power meter: per lane, the supply volts at the track, amps drawn from the supply, and amps in the motor
+// (to the motor when driving, back to the controller when braking), averaged over a tenth of a second, with the peak of
+// the last second and what the driver is doing.
+function meter(){const tb=$('meter').querySelector('tbody'),names=cur.d.lanes,now=performance.now();
+  tb.replaceChildren(...[...cars].sort((a,b)=>a.i-b.i).map(c=>{const e=c.e,t=e.st||1,I=e.st?e.sI/t:0,It=e.st?e.sT/t:0,V=e.st?e.sV/t:e.Vt;
+    e.pk.push([now,e.peak||0]);e.pk=e.pk.filter(p=>now-p[0]<1000);const pk=e.pk.reduce((m,p)=>Math.abs(p[1])>Math.abs(m)?p[1]:m,0);e.sI=e.sT=e.sV=e.st=0;e.peak=0;
+    const tr=document.createElement('tr');if(c===rider)tr.className='you';
+    const bar=document.createElement('span');bar.className='amp';const f=document.createElement('i');
+    f.style.cssText=I>=0?'left:50%;width:'+Math.min(50,I/40*50)+'%;background:#39c46a':'right:50%;width:'+Math.min(50,-I/20*50)+'%;background:#e0483a';bar.append(f);
+    const cells=[names[c.i].name,V.toFixed(1),It.toFixed(1),null,(pk>=0?'':'−')+Math.abs(pk).toFixed(0),e.mode+(e.slip>0.6&&running&&!c.out?', wheelspin':'')];
+    cells.forEach((x,k)=>{const td=document.createElement('td');if(k===3){td.append(bar,document.createTextNode((I<0?' −':' ')+Math.abs(I).toFixed(1)))}else td.textContent=x;tr.append(td)});return tr}))}
 // Marshals: four posts round the track, each paying more or less attention this race. An off costs about 1-4 s:
 // the marshal's reaction, then cars go back one at a time, the ones knocked off first and the car that caused it last.
 let posts=[];
@@ -358,7 +420,7 @@ function carMesh(color){const g=new THREE.Group(),white=new THREE.MeshLambertMat
     glow=new THREE.MeshLambertMaterial({color,emissive:new THREE.Color(color).multiplyScalar(0.45),side:THREE.DoubleSide}),dark=new THREE.MeshLambertMaterial({color:0x121212});
   // [z, half-width, top, bottom]; bottom is the chassis line, 1.1 mm up at the tail falling to 0.05 mm at the nose,
   // cut up to the axle line over the rear tyres so they show from the side.
-  g.add(loft([[-0.095,0.039,0.021,0.0011],[-0.0755,0.0415,0.027,0.0011],[-0.0745,0.0415,0.027,0.0135],[-0.0455,0.0415,0.031,0.0135],[-0.0445,0.0415,0.031,0.0009],[-0.01,0.041,0.03,0.0007],[0.03,0.04,0.023,0.0005]],white));
+  g.add(loft([[-0.095,0.039,0.021,0.0011],[-0.0755,0.0415,0.027,0.0011],[-0.0745,0.0415,0.027,0.0075],[-0.0455,0.0415,0.031,0.0075],[-0.0445,0.0415,0.031,0.0009],[-0.01,0.041,0.03,0.0007],[0.03,0.04,0.023,0.0005]],white));
   g.add(loft([[0.0295,0.04,0.023,0.0005],[0.06,0.037,0.015,0.0003],[0.085,0.033,0.009,0.0001],[0.1,0.026,0.0045,0.00005],[0.105,0.018,0.0025,0.00005]],glow));
   const add=(geo,mt,x,y,z)=>{const o=new THREE.Mesh(geo,mt);o.position.set(x,y,z);g.add(o);return o};
   add(new THREE.SphereGeometry(0.016,20,12),new THREE.MeshLambertMaterial({color:0x1e2a31,transparent:true,opacity:0.6}),0,0.028,-0.008).scale.set(0.85,0.55,1.6);
@@ -367,9 +429,9 @@ function carMesh(color){const g=new THREE.Group(),white=new THREE.MeshLambertMat
   add(new THREE.BoxGeometry(0.083,0.0025,0.026),white,0,0.0355,-0.08);
   for(const x of [-0.0405,0.0405])add(new THREE.BoxGeometry(0.0025,0.016,0.03),glow,x,0.029,-0.08);
   for(const x of [-0.015,0.015])add(new THREE.BoxGeometry(0.002,0.008,0.01),white,x,0.031,-0.077);
-  // Rear tyres: 26 mm across, 19 mm wide, inside the body; the only wheels on the track.
-  for(const x of [-0.031,0.031]){add(new THREE.CylinderGeometry(0.013,0.013,0.019,24),dark,x,0.013,-0.06).rotation.z=Math.PI/2;
-    add(new THREE.CylinderGeometry(0.0065,0.0065,0.0195,16),new THREE.MeshLambertMaterial({color:0x8f8f8a}),x,0.013,-0.06).rotation.z=Math.PI/2}
+  // Rear tyres: 14 mm across, 19 mm wide, inside the body; the only wheels on the track.
+  for(const x of [-0.031,0.031]){add(new THREE.CylinderGeometry(0.007,0.007,0.019,24),dark,x,0.007,-0.06).rotation.z=Math.PI/2;
+    add(new THREE.CylinderGeometry(0.0035,0.0035,0.0195,16),new THREE.MeshLambertMaterial({color:0x8f8f8a}),x,0.007,-0.06).rotation.z=Math.PI/2}
   // Sticker front wheels: flat black discs, 13.6 mm across, on the body sides.
   for(const sx of [-1,1]){const d=add(new THREE.CircleGeometry(0.0068,24),dark,sx*0.0377,0.0072,0.055);d.rotation.y=sx*Math.PI/2;
     const h=add(new THREE.CircleGeometry(0.003,16),new THREE.MeshLambertMaterial({color:0x8f8f8a}),sx*0.0379,0.0072,0.055);h.rotation.y=sx*Math.PI/2}
@@ -379,7 +441,7 @@ function carMesh(color){const g=new THREE.Group(),white=new THREE.MeshLambertMat
   return g}
 function makeCars(){for(const c of cars)c.mesh?.parent?.remove(c.mesh);cars=[];
   cur.P.forEach((l,i)=>{const d=DRIVERS[i];if(!d&&i!==laneIx)return;
-    const c={l,i,name:d?d.name:'You',s:l.line,beta:0,laps:0,lapStart:0,last:null,best:null,launch:0,cur:0,offs:0,out:null,rec:0,n:1};
+    const c={l,i,name:d?d.name:'You',s:l.line,beta:0,laps:0,lapStart:0,last:null,best:null,launch:0,cur:0,offs:0,out:null,rec:0,n:1,e:volts(),wait:0,spin:0.5};
     c.mesh=carMesh(d?d.color:0xffe500);group.add(c.mesh);cars.push(c)});
   rider=cars.find(c=>c.i===laneIx);cars.forEach(retime);profileTable()}
 
@@ -405,16 +467,16 @@ function draw(){const v=curV*rate,plan=view==='plan';quad.material.uniforms.stre
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(0.05,(t-(last||t))/1000);last=t;if(!cur)return;
   if(running){simT+=dt*rate;
     for(const c of cars){const l=c.l,prev=c.s;
-      if(c.out){c.out.t+=dt*rate;c.cur=slide(c.out).v;if(backNext(c)){const df=slide(c.out).df,from=c.out.s;c.out=null;c.s=(from+df)%l.L;c.beta=0;c.relaunch=0;c.rec=c.p.rec*l.L;crossed(c,from,df)}continue}
+      if(c.out){c.out.t+=dt*rate;c.cur=slide(c.out).v;power(c,dt*rate,c.cur,0,false);if(backNext(c)){const df=slide(c.out).df,from=c.out.s;c.out=null;c.s=(from+df)%l.L;c.beta=0;c.relaunch=0;c.rec=c.p.rec*l.L;crossed(c,from,df)}continue}
       let v=speedAt(c)*mult(c);const k=ksAt(c);
       // Standing start, and restart after an off: a car can't go faster than its acceleration from rest allows.
-      if(c.launch!==null)v=Math.min(v,Math.sqrt(2*CAR.acc*0.5*c.launch+0.04));
-      if(c.relaunch!=null){v=Math.min(v,Math.sqrt(2*CAR.acc*0.5*c.relaunch+0.04));if(c.relaunch>3)c.relaunch=null}
-      const adv=v*rate*dt;c.s=(c.s+adv)%l.L;c.cur=v;if(c.launch!==null)c.launch+=adv;if(c.relaunch!=null)c.relaunch+=adv;if(c.rec>0)c.rec=Math.max(0,c.rec-adv);
-      const u=v*v*Math.abs(k)/(c.alat*gAll(c)),aim=Math.sign(k)*SLIP.max*ss(SLIP.from,1,u);c.beta+=(aim-c.beta)*(1-Math.exp(-SLIP.lag*dt*rate));
+      if(c.launch!==null)v=simT<c.wait?0:Math.min(v,Math.sqrt(2*PH.trac*c.spin*c.launch+0.0025));
+      if(c.relaunch!=null){v=Math.min(v,Math.sqrt(2*PH.trac*0.5*c.relaunch+0.04));if(c.relaunch>3)c.relaunch=null}
+      const h=dt*rate,adv=v*h;c.s=(c.s+adv)%l.L;power(c,h,v,h>0?(v-c.cur)/h:0,true);c.cur=v;if(c.launch!==null)c.launch+=adv;if(c.relaunch!=null)c.relaunch+=adv;if(c.rec>0)c.rec=Math.max(0,c.rec-adv);
+      const u=v*v*kg(Math.abs(k))/(c.alat*gAll(c)),aim=Math.sign(k)*SLIP.max*ss(SLIP.from,1,u);c.beta+=(aim-c.beta)*(1-Math.exp(-SLIP.lag*dt*rate));
       if(u>0.8&&Math.random()<c.risk*Math.exp(25*(Math.min(u,1.15)-1))*(lapse(c)?3:1)*od(c)*dt*rate){deslot(c,v);continue}
       crossed(c,prev,adv)}
-    place();hits();
+    place();hits();if(t-lastMeter>100){meter();lastMeter=t}
     curV=rider.cur;dirty=true;if(t-lastBoard>250){board();lastBoard=t;const e=Math.min(RACE,simT);$('clock').textContent=Math.floor(e/60)+':'+String(Math.floor(e%60)).padStart(2,'0')}
     if(simT>=RACE){const w=[...cars].sort((a,b)=>prog(b)-prog(a))[0];setGo(false);$('clock').textContent='5:00';$('news').textContent='Race over. '+(w===rider?'You win':w.name+' wins')+' with '+w.laps+' laps.'}}
   if(flash){const e=t-flash;if(e>650){lamps(false);flash=0}else lamps(Math.floor(e/65)%2===0);dirty=true}if(dirty){place();draw();dirty=false}}
@@ -433,8 +495,11 @@ function setTrack(k,keepLane){key=k;if(!built[k]){built[k]=build(data[k],LOOK[k]
   $('t-bolton').setAttribute('aria-pressed',k==='bolton');$('t-king').setAttribute('aria-pressed',k==='king');setLane(laneIx);if(ring)setView(view)}
 function setLane(i){laneIx=+i;$('lane').value=laneIx;mine=null;makeCars();setGo(false);showRubber()}
 function setGo(g){running=g;$('go').setAttribute('aria-pressed',g);$('go').textContent=g?'Stop':'Start';
-  if(g){simT=0;marshals();for(const c of cars){Object.assign(c,{s:c.l.line,beta:0,laps:0,lapStart:0,last:null,best:null,launch:0,cur:0,offs:0,out:null,rec:0,relaunch:null,miss:null,back:0});retime(c)}flash=0;lamps(false);$('news').innerHTML='&nbsp;';$('clock').textContent='0:00'}
-  else{curV=0;for(const c of cars)c.cur=0}showLaps();board();dirty=true}
+  if(g){simT=0;marshals();for(const c of cars){Object.assign(c,{s:c.l.line,beta:0,laps:0,lapStart:0,last:null,best:null,launch:0,cur:0,offs:0,out:null,rec:0,relaunch:null,miss:null,back:0,e:volts()});retime(c);
+      // The start: power comes on with the lights. Aggressive drivers have the trigger fully in already and leave on the
+      // controller's start limiter alone; now and then the tyres spin up and the car leaves slowly. Others react, then squeeze in.
+      const pre=c.pre=c.p.style==='aggressive';c.wait=pre?0:0.15+0.12*Math.random();c.spin=pre&&Math.random()<0.15?0.3:0.5}flash=0;lamps(false);$('news').innerHTML='&nbsp;';$('clock').textContent='0:00'}
+  else{curV=0;for(const c of cars){c.cur=0;c.e=volts()}}showLaps();board();meter();dirty=true}
 function setTarget(T){target=Math.min(4.4,Math.max(2.8,Math.round(T*10)/10));$('target').value=target;$('tout').textContent=target.toFixed(1)+' s';if(rider)cars.forEach(retime)}
 function setTemp(T){temp=T;$('temp').value=T;$('tempout').textContent=T+' °C'+(T<=10?', winter':T>=26?', summer':'');for(const c of cars)regrip(c)}
 // Driver profile table: one row a driver on this track, each trait a select; changes apply at once and are kept.
@@ -481,6 +546,8 @@ $('lane').onchange=e=>cur&&setLane(e.target.value);
 for(const x of [1,0.5,0.25])$('r-'+x).onclick=()=>setRate(x);
 $('blur').onclick=()=>setBlur(!blur);$('v-cockpit').onclick=()=>cur&&setView('cockpit');$('v-plan').onclick=()=>cur&&setView('plan');$('go').onclick=()=>cur&&setGo(!running);
 $('target').oninput=e=>{setTarget(+e.target.value)};$('temp').oninput=e=>{setTemp(+e.target.value)};$('mine').oninput=e=>{setMine(+e.target.value)};$('rubber').oninput=e=>{if(cur)setRubber(+e.target.value)};
+$('mtr').onclick=()=>{const m=$('meter');m.hidden=!m.hidden;$('mtr').setAttribute('aria-pressed',!m.hidden)};
+$('mass').oninput=e=>{PH.mass=+e.target.value/1000;$('massout').textContent=e.target.value+' g';physics();if(rider)cars.forEach(retime)};
 $('full').onclick=()=>{try{const p=stage.requestFullscreen?.();p?.catch?.(()=>{})}catch(e){}};
 addEventListener('keydown',e=>{if(/BUTTON|SELECT|INPUT/.test(e.target.tagName)||!cur)return;if(e.code==='Space'){e.preventDefault();setGo(!running)}else if(e.code==='KeyV')setView(view==='plan'?'cockpit':'plan')});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
