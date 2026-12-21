@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driver's eye lap</title>
-<meta name="claude:search" content="A 3D driver's-eye view from a slot car lapping a real club track, built from the track's traced lane coordinates. Race three other cars, pick the track and lane, count laps past a start/finish line, slow the lap down, and switch the speed blur at the edges on or off. A racing-game cockpit camera prototype, like an onboard lap video.">
+<meta name="claude:search" content="A 3D driver's-eye view from a slot car lapping a real club track, built from the track's traced lane coordinates. Race three other cars that slide their tails through corners and lay rubber, pick the track and lane, count laps past a start/finish line, slow the lap down, and switch the speed blur at the edges on or off. A racing-game cockpit camera prototype, like an onboard lap video.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Hammersmith+One&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#011a12;--panel:#022a1d;--ink:#eef3ea;--soft:#a9bbb1;--yellow:#ffe500;--line:#1d4a39}
@@ -41,10 +41,11 @@ p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-wei
 <div class="grp"><label for="lane">Lane</label><select id="lane"></select></div>
 <div class="grp"><span>Speed</span><div class="seg" role="group" aria-label="Playback speed"><button type="button" id="r-1" aria-pressed="true">Real</button><button type="button" id="r-0.5" aria-pressed="false">Half</button><button type="button" id="r-0.25" aria-pressed="false">Quarter</button></div></div>
 <div class="grp"><span>View</span><div class="seg"><button type="button" id="blur" aria-pressed="true">Edge blur</button><button type="button" id="full">Full screen</button></div></div>
-<div class="grp"><label for="target">Target lap <output id="tout" for="target">3.4 s</output></label><input type="range" id="target" min="2.8" max="4.4" step="0.1" value="3.4"></div>
+<div class="grp"><label for="target">Target lap, clean track <output id="tout" for="target">3.4 s</output></label><input type="range" id="target" min="2.8" max="4.4" step="0.1" value="3.4"></div>
+<div class="grp"><label for="rubber">Rubber down <output id="rout" for="rubber">0 laps</output></label><input type="range" id="rubber" min="0" max="1000" step="10" value="0"></div>
 </div>
 <div class="scroll"><table id="order"><caption>Running order</caption><thead><tr><th>Pos</th><th>Driver</th><th>Lane</th><th>Laps</th><th>Last lap</th></tr></thead><tbody></tbody></table></div>
-<p id="calib"><b>Speed:</b> set a target lap time and the grip of the car you ride in is adjusted so its flying laps take that long. Steve and Martin are set a little quicker than Mark and Ian, and each of the other drivers varies by up to 0.04 seconds a lap. Start is a standing start from the line, so the first lap is slower. The car slows for each corner by its radius, and accelerates and brakes at fixed rates. For comparison, the track directory lists Bolton laps of 3.4 seconds (Steve M, Genesis, Yellow) and 3.9 seconds (Martin E, Red).</p>
+<p id="calib"><b>Speed:</b> set a target lap time and the grip of the car you ride in is adjusted so its flying laps take that long. Steve and Martin are set a little quicker than Mark and Ian, and each of the other drivers varies by up to 0.04 seconds a lap. Start is a standing start from the line, so the first lap is slower. The car slows for each corner by its radius, and accelerates and brakes at fixed rates. Rubber builds in each lane with every lap run there, up to about 1000 laps, and adds up to 15% grip, so laps get quicker than the target. Drag the rubber slider to jump ahead. In corners the tail swings out about the guide, up to 24°, and the marks show where it slides. For comparison, the track directory lists Bolton laps of 3.4 seconds (Steve M, Genesis, Yellow) and 3.9 seconds (Martin E, Red).</p>
 <p><b>What's real and what's guessed:</b> the lane shapes come from the track directory, Bolton's from Martin Ellis's CAD plan and the King's from an approximate trace. The data has no heights, so the bridge and the room are guesses. Bolton's podium and controller station are placed from a description, and its colours and stone-effect wall follow a photo of the track.</p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -53,6 +54,12 @@ const $=id=>document.getElementById(id), stage=$('stage'), msg=$('msg');
 const CAR={vtop:18,acc:40,brake:45,alat:30};   // m/s, m/s², m/s², m/s² (alat is calibrated below)
 const EYE={back:0.075,up:0.032,body:0.11};       // metres: eye behind the guide, above the surface; guide-to-rear length
 const H=0.13, BORDER=0.09, BAR=0.05;             // bridge height, track border outside the outer lanes, barrier height
+// Rear-end slip: no differential, so near the grip limit the tail swings out about the guide, up to MAX radians,
+// starting at FROM of the grip limit and building with a lag (LAG per second), so the car runs straight into a bend first.
+const SLIP={max:0.42,from:0.55,lag:5,rear:0.135};
+// Rubber: each lap run in a lane lays a little; grip there rises by up to 15% as it builds over about 1000 laps.
+const level=laps=>1-Math.exp(-3*laps/1000), grip=l=>1+0.15*level(l.rubber);
+const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
 const data={}, built={};
 let laps=0, flash=0, running=false, target=3.4, simT=0, lapStart=0, launch=null, curV=0, renderer, scene, camera, rt, qscene, qcam, quad, group, cur=null, key='bolton', laneIx=2, s=0, rate=1, blur=true,
     last=0, dirty=true;
@@ -83,7 +90,7 @@ function prepare(d){
   P.forEach((l,k)=>{const m=k?nearestMap(l.pts,R):null;l.toRef=m;l.pts.forEach((p,i)=>p.y=z[m?m[i]:i])});
   const last=P[P.length-1].pts,toLast=nearestMap(R,last);
   let sep=0;for(let i=0;i<n;i+=50)sep+=Math.sqrt(d2(R[i],last[toLast[i]]));sep/=Math.ceil(n/50)*(P.length-1);
-  P.forEach(l=>l.k=curvature(l.pts,l.ds));
+  P.forEach(l=>{l.ks=curvature(l.pts,l.ds);l.k=Float32Array.from(l.ks,Math.abs);l.rubber=0});
   // Start/finish: 2 feet into the main straight, the longest run of the first lane with almost no bend (radius over 12 m).
   const k0=P[0].k;let best=0,bestLen=0;for(let i=0;i<n;i++){if(k0[i]<1/12&&k0[(i-1+n)%n]>=1/12){let j=i;while(k0[j%n]<1/12&&j-i<n)j++;if(j-i>bestLen){bestLen=j-i;best=i}}}
   const line=(best+Math.round(0.6096/ds))%n;
@@ -92,7 +99,7 @@ function prepare(d){
 
 function curvature(pts,ds){const n=pts.length,k=4,raw=new Float32Array(n),out=new Float32Array(n);
   for(let i=0;i<n;i++){const a=pts[(i-k+n)%n],b=pts[i],c=pts[(i+k)%n];let h=Math.atan2(c.z-b.z,c.x-b.x)-Math.atan2(b.z-a.z,b.x-a.x);
-    h=((h+3*Math.PI)%(2*Math.PI))-Math.PI;raw[i]=Math.abs(h)/(k*ds)}
+    h=((h+3*Math.PI)%(2*Math.PI))-Math.PI;raw[i]=h/(k*ds)}
   for(let i=0;i<n;i++){let t=0;for(let j=-8;j<=8;j++)t+=raw[(i+j+n)%n];out[i]=t/17}
   return out}
 
@@ -104,7 +111,8 @@ function speeds(l,c){const n=l.k.length,ds=l.ds,v=new Float32Array(n);
   let T=0;for(let i=0;i<n;i++)T+=ds/v[i];return{v,T}}
 
 // The speed at every point of a lane for a car whose grip gives a flying lap of T seconds.
-function profileFor(l,T){let lo=0.5,hi=5000;for(let i=0;i<45;i++){const m=(lo+hi)/2;if(speeds(l,{...CAR,alat:m}).T>T)lo=m;else hi=m}return speeds(l,{...CAR,alat:(lo+hi)/2})}
+// The grip (cornering limit, m/s²) that gives a flying lap of T seconds on this lane with no rubber down.
+function solveGrip(l,T){let lo=0.5,hi=5000;for(let i=0;i<45;i++){const m=(lo+hi)/2;if(speeds(l,{...CAR,alat:m}).T>T)lo=m;else hi=m}return(lo+hi)/2}
 
 // --- meshes
 function strips(){const pos=[],uv=[],idx=[];return{
@@ -119,7 +127,7 @@ const mat=(color,map)=>new THREE.MeshLambertMaterial({color,map:map||null,side:T
 
 const LOOK={bolton:{surface:[110,116,120],wall:'stone',fascia:0x1d6b3d,podium:true},king:{surface:[44,46,48],wall:'board',fascia:0x24262a}};
 const LANE={red:0xc8202c,white:0xf2f2f0,yellow:0xf2d21c,black:0x111111,green:0x1f8a3c,orange:0xf07a1a,blue:0x1d4fa3,purple:0x7a3fa0};
-function build(t,look){
+function build(t,look){const rubberMeshes=[];
   const g=new THREE.Group(),{P,z,toLast,sep}=t,R=P[0].pts,last=P[P.length-1].pts,n=R.length,step=2,e=sep/2+BORDER;
   const A=[],B=[],zz=[];
   for(let i=0;i<n;i+=step){const p=R[i],q=last[toLast[i]],dir=new THREE.Vector3(p.x-q.x,0,p.z-q.z).normalize();
@@ -132,7 +140,20 @@ function build(t,look){
     const vs=new Array(Math.ceil(m/step)+1).fill(0);
     slot.add(off(-sw,0.0012),off(sw,0.0012),vs);braid.add(off(sw,0.0015),off(sw+bw,0.0015),vs);braid.add(off(-sw-bw,0.0015),off(-sw,0.0015),vs);
     paint.add(off(sw+bw,0.0013),off(sw+bw+stripe,0.0013),vs);paint.add(off(-sw-bw-stripe,0.0013),off(-sw-bw,0.0013),vs);
-    g.add(new THREE.Mesh(paint.geo(),mat(LANE[t.d.lanes[li].id]??0xffffff)))});
+    g.add(new THREE.Mesh(paint.geo(),mat(LANE[t.d.lanes[li].id]??0xffffff)));
+    // Rubber where the rear tyres run: a narrow line each side of the slot, plus a wider smear pushed outward
+    // where the tail slides, at the slip a typical car (3.4 s lap) reaches through each part of the lane.
+    const ref=speeds(l,{...CAR,alat:solveGrip(l,3.4)}),alat=solveGrip(l,3.4),base=strips(),smear=strips();
+    const raw=Array.from(l.ks,(k,i)=>Math.sign(k)*SLIP.max*ss(SLIP.from,1,ref.v[i]**2*Math.abs(k)/alat)),bs=new Float32Array(m);
+    for(let i=0;i<m;i++){let a=0;for(let j=-20;j<=20;j++)a+=raw[(i+j+m)%m];bs[i]=a/41}   // smoothed over ±20 cm
+    const beta=i=>Math.abs(bs[i]),side=i=>Math.sign(bs[i]);
+    const offv=(f,h)=>{const r=[];for(let i=0;i<m;i+=step){const a=L[(i-1+m)%m],b=L[(i+1)%m],tx=b.x-a.x,tz=b.z-a.z,k=Math.hypot(tx,tz),o=f(i);
+      r.push(new THREE.Vector3(L[i].x-tz/k*o,L[i].y+h,L[i].z+tx/k*o))}return r};
+    for(const w of [-1,1]){const mid=i=>w*0.046-side(i)*SLIP.rear*Math.sin(beta(i));
+      base.add(offv(i=>w*0.046-0.005,0.0008),offv(i=>w*0.046+0.005,0.0008),vs);
+      smear.add(offv(i=>mid(i)-0.005-0.012*beta(i)/SLIP.max,0.0009),offv(i=>mid(i)+0.005+0.012*beta(i)/SLIP.max,0.0009),vs)}
+    const rm=()=>new THREE.MeshBasicMaterial({color:0x131313,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide});
+    const mb=new THREE.Mesh(base.geo(),rm()),ms=new THREE.Mesh(smear.geo(),rm());g.add(mb,ms);rubberMeshes.push([l,mb.material,ms.material])});
   g.add(new THREE.Mesh(slot.geo(),mat(0x4f4335)),new THREE.Mesh(braid.geo(),new THREE.MeshLambertMaterial({color:0x9c988d,emissive:0x0a0906,side:THREE.DoubleSide})));
   // Wall texture: x across the wall's height, y along the track.
   const board=look.wall==='stone'
@@ -167,7 +188,7 @@ function build(t,look){
   panel.position.copy(mid).addScaledVector(fw,-2.4);panel.position.y+=0.06;panel.lookAt(panel.position.clone().addScaledVector(fw,-1));g.add(panel);
   const lamps=[-1,1].map(sx=>{const m=new THREE.Mesh(new THREE.CircleGeometry(0.022,24),new THREE.MeshBasicMaterial({color:0x3a3324}));
     m.position.copy(panel.position);m.position.add(new THREE.Vector3(lb.x-la.x,0,lb.z-la.z).normalize().multiplyScalar(sx*0.23));m.quaternion.copy(panel.quaternion);g.add(m);return m});
-  g.userData={lapTex,c,lamps};
+  g.userData={lapTex,c,lamps,rubberMeshes};
   if(look.podium)podium(g,t,A,B,step,{x0:cx-w/2-2,x1:cx+w/2+2,z0:cz-dpt/2-2,z1:cz+dpt/2+2});
   return g}
 // Drivers' podium along the wall to the right of the main straight: from 15 ft along the straight
@@ -200,6 +221,11 @@ function podium(g,t,A,B,step,room){
 function showLaps(){const {c,lapTex}=group.userData,x=c.getContext('2d');x.fillStyle='#0b0c0d';x.fillRect(0,0,c.width,c.height);
   x.fillStyle='#ffe500';x.font='700 84px Hammersmith One, Gill Sans, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('LAP '+(rider?rider.laps:0),c.width/2,c.height/2+4);
   lapTex.needsUpdate=true;dirty=true}
+function showRubber(){const ls=cur.P,avg=ls.reduce((a,l)=>a+l.rubber,0)/ls.length;
+  for(const [l,mb,ms] of group.userData.rubberMeshes){const v=level(l.rubber);mb.opacity=0.22*v;ms.opacity=0.26*v}
+  $('rubber').value=Math.min(1000,Math.round(avg));$('rout').textContent=Math.round(avg)+' laps, +'+(15*level(avg)).toFixed(1)+'% grip';
+  try{localStorage.setItem('aart-rubber-'+key,JSON.stringify(ls.map(l=>l.rubber)))}catch(e){}dirty=true}
+function setRubber(n){for(const l of cur.P)l.rubber=n;for(const c of cars)regrip(c);showRubber()}
 function lamps(on){for(const m of group.userData.lamps)m.material.color.setHex(on?0xfff4c0:0x3a3324)}
 
 // --- cars
@@ -208,7 +234,9 @@ function lamps(on){for(const m of group.userData.lamps)m.material.color.setHex(o
 const DRIVERS=[{name:'Martin',off:-0.02,color:0x1f8a3c},{name:'Mark',off:0.02,color:0x1d4fa3},{name:'Steve',off:-0.06,color:0xd9302c},{name:'Ian',off:0.06,color:0xf08a1a}];
 let cars=[],rider=null,lastBoard=0;
 function lane(){return cur.P[laneIx]}
-function retime(c){c.T=c===rider?target:target+(c.off-rider.off)+(Math.random()-0.5)*0.08;c.v=profileFor(c.l,c.T).v}
+function retime(c){c.T=c===rider?target:target+(c.off-rider.off)+(Math.random()-0.5)*0.08;c.alat=solveGrip(c.l,c.T);regrip(c)}
+function regrip(c){c.v=speeds(c.l,{...CAR,alat:c.alat*grip(c.l)}).v}
+function ksAt(c){const l=c.l,n=l.ks.length;return l.ks[Math.floor(((c.s/l.ds)%n+n)%n)]}
 function at(l,s,out){const n=l.pts.length,f=((s/l.ds)%n+n)%n,i=Math.floor(f),a=l.pts[i],b=l.pts[(i+1)%n];return out.copy(a).lerp(b,f-i)}
 function speedAt(c){const l=c.l,n=c.v.length,f=((c.s/l.ds)%n+n)%n,i=Math.floor(f);return c.v[i]+(c.v[(i+1)%n]-c.v[i])*(f-i)}
 function carMesh(color){const g=new THREE.Group(),m=c=>new THREE.MeshLambertMaterial({color:c}),body=m(color),dark=m(0x111111);
@@ -224,13 +252,15 @@ function carMesh(color){const g=new THREE.Group(),m=c=>new THREE.MeshLambertMate
   return g}
 function makeCars(){for(const c of cars)c.mesh?.parent?.remove(c.mesh);cars=[];
   cur.P.forEach((l,i)=>{const d=DRIVERS[i];if(!d&&i!==laneIx)return;
-    const c={l,i,name:d?d.name:'You',off:d?d.off:0,s:l.line,laps:0,lapStart:0,last:null,launch:0,cur:0};
+    const c={l,i,name:d?d.name:'You',off:d?d.off:0,s:l.line,beta:0,laps:0,lapStart:0,last:null,launch:0,cur:0};
     if(i!==laneIx){c.mesh=carMesh(d.color);group.add(c.mesh)}cars.push(c)});
   rider=cars.find(c=>c.i===laneIx);cars.forEach(retime)}
 
 // --- view
 const front=new THREE.Vector3(),rear=new THREE.Vector3(),dir=new THREE.Vector3(),eye=new THREE.Vector3(),look=new THREE.Vector3();
-function pose(c){at(c.l,c.s,front);at(c.l,c.s-EYE.body,rear);dir.subVectors(front,rear).normalize()}
+// Body heading: the line through the guide, turned by the slip angle so the nose points into the bend and the tail out.
+function pose(c){at(c.l,c.s,front);at(c.l,c.s-EYE.body,rear);dir.subVectors(front,rear).normalize();
+  if(c.beta){const a=Math.atan2(dir.z,dir.x)+c.beta,h=Math.hypot(dir.x,dir.z);dir.set(Math.cos(a)*h,dir.y,Math.sin(a)*h)}}
 function place(){for(const c of cars)if(c.mesh){pose(c);c.mesh.position.copy(front).addScaledVector(dir,-0.085);c.mesh.lookAt(c.mesh.position.clone().add(dir))}
   pose(rider);eye.copy(front).addScaledVector(dir,-EYE.back);eye.y+=EYE.up;look.copy(eye).addScaledVector(dir,1);look.y-=0.07;camera.position.copy(eye);camera.lookAt(look)}
 function draw(){const v=curV*rate;quad.material.uniforms.strength.value=blur?Math.min(0.2,0.011*v):0;
@@ -241,8 +271,9 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(0.05,(t-(last||
       // Standing start: until its first lap is done, a car can't go faster than its acceleration from rest allows.
       if(c.launch!==null)v=Math.min(v,Math.sqrt(2*CAR.acc*0.5*c.launch+0.04));
       const adv=v*rate*dt;c.s=(c.s+adv)%l.L;c.cur=v;if(c.launch!==null)c.launch+=adv;
+      const k=ksAt(c),aim=Math.sign(k)*SLIP.max*ss(SLIP.from,1,v*v*Math.abs(k)/(c.alat*grip(l)));c.beta+=(aim-c.beta)*(1-Math.exp(-SLIP.lag*dt*rate));
       const ahead=((l.line-prev)%l.L+l.L)%l.L;
-      if(ahead>0&&ahead<=adv){c.laps++;c.last=simT-c.lapStart;c.lapStart=simT;c.launch=null;if(c===rider){showLaps();flash=t}else retime(c);board()}}
+      if(ahead>0&&ahead<=adv){c.laps++;c.last=simT-c.lapStart;c.lapStart=simT;c.launch=null;l.rubber++;showRubber();if(c===rider){regrip(c);showLaps();flash=t}else retime(c);board()}}
     curV=rider.cur;dirty=true;if(t-lastBoard>250){board();lastBoard=t}}
   if(flash){const e=t-flash;if(e>650){lamps(false);flash=0}else lamps(Math.floor(e/65)%2===0);dirty=true}if(dirty){place();draw();dirty=false}}
 // Running order: most laps first, then furthest round the current lap.
@@ -251,14 +282,15 @@ function board(){const prog=c=>c.laps+(((c.s-c.l.line)%c.l.L+c.l.L)%c.l.L)/c.l.L
     [k+1,c===rider&&c.name!=='You'?c.name+' (you)':c.name,names[c.i].name,c.laps,c.last==null?'–':c.last.toFixed(2)+' s'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});return tr});
   $('order').tBodies[0].replaceChildren(...rows)}
 
-function setTrack(k,keepLane){key=k;if(!built[k])built[k]=build(data[k],LOOK[k]);if(group)scene.remove(group);group=built[k];scene.add(group);cur=data[k];
+function setTrack(k,keepLane){key=k;if(!built[k]){built[k]=build(data[k],LOOK[k]);try{const a=JSON.parse(localStorage.getItem('aart-rubber-'+k)||'[]');data[k].P.forEach((l,i)=>l.rubber=+a[i]||0)}catch(e){}}
+  if(group)scene.remove(group);group=built[k];scene.add(group);cur=data[k];
   const sel=$('lane');sel.innerHTML='';cur.d.lanes.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=l.name+(DRIVERS[i]?' – '+DRIVERS[i].name:'');sel.append(o)});
   if(!keepLane)laneIx=1;laneIx=Math.min(laneIx,cur.P.length-1);sel.value=laneIx;
   $('title').textContent=k==='bolton'?"A driver's-eye lap of Bolton":"A driver's-eye lap of the Blue King";
   $('t-bolton').setAttribute('aria-pressed',k==='bolton');$('t-king').setAttribute('aria-pressed',k==='king');setLane(laneIx)}
-function setLane(i){laneIx=+i;$('lane').value=laneIx;makeCars();setGo(false)}
+function setLane(i){laneIx=+i;$('lane').value=laneIx;makeCars();setGo(false);showRubber()}
 function setGo(g){running=g;$('go').setAttribute('aria-pressed',g);$('go').textContent=g?'Stop':'Start';
-  if(g){simT=0;for(const c of cars){c.s=c.l.line;c.laps=0;c.lapStart=0;c.last=null;c.launch=0;c.cur=0;retime(c)}flash=0;lamps(false)}
+  if(g){simT=0;for(const c of cars){c.s=c.l.line;c.beta=0;c.laps=0;c.lapStart=0;c.last=null;c.launch=0;c.cur=0;retime(c)}flash=0;lamps(false)}
   else{curV=0;for(const c of cars)c.cur=0}showLaps();board();dirty=true}
 function setTarget(T){target=Math.min(4.4,Math.max(2.8,Math.round(T*10)/10));$('target').value=target;$('tout').textContent=target.toFixed(1)+' s';if(rider)cars.forEach(retime)}
 function setRate(r){rate=r;for(const x of [1,0.5,0.25])$('r-'+x).setAttribute('aria-pressed',x===r);dirty=true}
@@ -294,7 +326,7 @@ $('t-bolton').onclick=()=>cur&&setTrack('bolton');$('t-king').onclick=()=>cur&&s
 $('lane').onchange=e=>cur&&setLane(e.target.value);
 for(const x of [1,0.5,0.25])$('r-'+x).onclick=()=>setRate(x);
 $('blur').onclick=()=>setBlur(!blur);$('go').onclick=()=>cur&&setGo(!running);
-$('target').oninput=e=>{setTarget(+e.target.value)};
+$('target').oninput=e=>{setTarget(+e.target.value)};$('rubber').oninput=e=>{if(cur)setRubber(+e.target.value)};
 $('full').onclick=()=>{try{const p=stage.requestFullscreen?.();p?.catch?.(()=>{})}catch(e){}};
 addEventListener('keydown',e=>{if(e.code==='Space'&&!/BUTTON|SELECT|INPUT/.test(e.target.tagName)){e.preventDefault();if(cur)setGo(!running)}});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
