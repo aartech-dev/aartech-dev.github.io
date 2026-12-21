@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driver's eye lap</title>
-<meta name="claude:search" content="A 3D driver's-eye view from a slot car lapping a real club track, built from the track's traced lane coordinates. Race three other white wing cars with fluorescent noses that slide their tails through corners and lay rubber, pick the track and lane, count laps past a start/finish line, slow the lap down, and switch the speed blur at the edges on or off. A racing-game cockpit camera prototype, like an onboard lap video.">
+<meta name="claude:search" content="A 3D driver's-eye view from a slot car lapping a real club track, built from the track's traced lane coordinates. Race three other white 1/24 cars, built to BSCRA dimensions with fluorescent noses, that slide their tails through corners and lay rubber, pick the track and lane, count laps past a start/finish line, slow the lap down, and switch the speed blur at the edges on or off. A racing-game cockpit camera prototype, like an onboard lap video.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Hammersmith+One&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#011a12;--panel:#022a1d;--ink:#eef3ea;--soft:#a9bbb1;--yellow:#ffe500;--line:#1d4a39}
@@ -52,7 +52,7 @@ p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-wei
 <script>{
 const $=id=>document.getElementById(id), stage=$('stage'), msg=$('msg');
 const CAR={vtop:18,acc:40,brake:45,alat:30};   // m/s, m/s², m/s², m/s² (alat is calibrated below)
-const EYE={back:0.07,up:0.045,body:0.11};       // metres: eye behind the guide, above the surface; guide-to-rear length
+const EYE={back:0.07,up:0.04,body:0.11};       // metres: eye behind the guide, above the surface; guide-to-rear length
 const H=0.13, BORDER=0.09, BAR=0.05;             // bridge height, track border outside the outer lanes, barrier height
 // Rear-end slip: no differential, so near the grip limit the tail swings out about the guide, up to MAX radians,
 // starting at FROM of the grip limit and building with a lag (LAG per second), so the car runs straight into a bend first.
@@ -277,18 +277,32 @@ function loft(st,material){const N=24,pos=[],idx=[];
   for(const [k,ring] of [[0,0],[st.length-1,(st.length-1)*N]]){const [z,,t,b]=st[k],cIdx=pos.length/3;pos.push(0,(t+b)/2,z);for(let j=0;j<N;j++)idx.push(cIdx,ring+j,ring+(j+1)%N)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
   return new THREE.Mesh(g,material)}
+// 1/24 car to the BSCRA handbook's limits (Group 12 / Euro Sport): 200 mm long, 83 mm wide, rear body at most 38 mm
+// high, rear tyres at most 21 mm wide, flat "sticker" front wheels at least 12.7 mm across. No front wheels touch the
+// track: the chassis floats about 0.05 mm up at the front (only the guide and braids touch) and 1.1 mm at the back.
+// Local axes: +z forward (the guide is at z = 0.085), y up from the track, x across.
 function carMesh(color){const g=new THREE.Group(),white=new THREE.MeshLambertMaterial({color:0xf4f4ef,side:THREE.DoubleSide}),
     glow=new THREE.MeshLambertMaterial({color,emissive:new THREE.Color(color).multiplyScalar(0.45),side:THREE.DoubleSide}),dark=new THREE.MeshLambertMaterial({color:0x121212});
-  g.add(loft([[-0.088,0.036,0.024,0.006],[-0.075,0.041,0.029,0.005],[-0.04,0.043,0.031,0.004],[0,0.042,0.031,0.004],[0.03,0.039,0.026,0.004]],white));
-  g.add(loft([[0.0295,0.039,0.026,0.004],[0.055,0.034,0.019,0.004],[0.078,0.027,0.012,0.004],[0.095,0.018,0.0075,0.003],[0.104,0.008,0.005,0.003]],glow));
+  // [z, half-width, top, bottom]; bottom is the chassis line, 1.1 mm up at the tail falling to 0.05 mm at the nose,
+  // cut up to the axle line over the rear tyres so they show from the side.
+  g.add(loft([[-0.095,0.039,0.021,0.0011],[-0.0755,0.0415,0.027,0.0011],[-0.0745,0.0415,0.027,0.0135],[-0.0455,0.0415,0.031,0.0135],[-0.0445,0.0415,0.031,0.0009],[-0.01,0.041,0.03,0.0007],[0.03,0.04,0.023,0.0005]],white));
+  g.add(loft([[0.0295,0.04,0.023,0.0005],[0.06,0.037,0.015,0.0003],[0.085,0.033,0.009,0.0001],[0.1,0.026,0.0045,0.00005],[0.105,0.018,0.0025,0.00005]],glow));
   const add=(geo,mt,x,y,z)=>{const o=new THREE.Mesh(geo,mt);o.position.set(x,y,z);g.add(o);return o};
-  add(new THREE.SphereGeometry(0.016,20,12),new THREE.MeshLambertMaterial({color:0x1e2a31,transparent:true,opacity:0.6}),0,0.031,-0.006).scale.set(0.9,0.6,1.7);
-  add(new THREE.SphereGeometry(0.0085,14,10),white,0,0.036,-0.013);
-  add(new THREE.BoxGeometry(0.096,0.003,0.032),white,0,0.048,-0.072);
-  for(const x of [-0.047,0.047])add(new THREE.BoxGeometry(0.003,0.03,0.036),glow,x,0.036,-0.072);
-  for(const [x,z,rad,wd] of [[-0.047,-0.055,0.013,0.016],[0.047,-0.055,0.013,0.016],[-0.041,0.062,0.0105,0.01],[0.041,0.062,0.0105,0.01]]){
-    add(new THREE.CylinderGeometry(rad,rad,wd,20),dark,x,rad,z).rotation.z=Math.PI/2;
-    add(new THREE.CylinderGeometry(rad*0.5,rad*0.5,wd+0.001,14),new THREE.MeshLambertMaterial({color:0x9a9a96}),x,rad,z).rotation.z=Math.PI/2}
+  add(new THREE.SphereGeometry(0.016,20,12),new THREE.MeshLambertMaterial({color:0x1e2a31,transparent:true,opacity:0.6}),0,0.028,-0.008).scale.set(0.85,0.55,1.6);
+  add(new THREE.SphereGeometry(0.0075,14,10),white,0,0.031,-0.014);
+  // Rear wing on two posts, top at 36 mm, full width.
+  add(new THREE.BoxGeometry(0.083,0.0025,0.026),white,0,0.0355,-0.08);
+  for(const x of [-0.0405,0.0405])add(new THREE.BoxGeometry(0.0025,0.016,0.03),glow,x,0.029,-0.08);
+  for(const x of [-0.015,0.015])add(new THREE.BoxGeometry(0.002,0.008,0.01),white,x,0.031,-0.077);
+  // Rear tyres: 26 mm across, 19 mm wide, inside the body; the only wheels on the track.
+  for(const x of [-0.031,0.031]){add(new THREE.CylinderGeometry(0.013,0.013,0.019,24),dark,x,0.013,-0.06).rotation.z=Math.PI/2;
+    add(new THREE.CylinderGeometry(0.0065,0.0065,0.0195,16),new THREE.MeshLambertMaterial({color:0x8f8f8a}),x,0.013,-0.06).rotation.z=Math.PI/2}
+  // Sticker front wheels: flat black discs, 13.6 mm across, on the body sides.
+  for(const sx of [-1,1]){const d=add(new THREE.CircleGeometry(0.0068,24),dark,sx*0.0377,0.0072,0.055);d.rotation.y=sx*Math.PI/2;
+    const h=add(new THREE.CircleGeometry(0.003,16),new THREE.MeshLambertMaterial({color:0x8f8f8a}),sx*0.0379,0.0072,0.055);h.rotation.y=sx*Math.PI/2}
+  // Guide blade down into the slot, with the two braid pads either side of it.
+  add(new THREE.BoxGeometry(0.0015,0.009,0.016),dark,0,-0.0035,0.085);
+  for(const x of [-0.0045,0.0045])add(new THREE.BoxGeometry(0.006,0.0004,0.012),new THREE.MeshLambertMaterial({color:0xa8a49a}),x,0.0002,0.085);
   return g}
 function makeCars(){for(const c of cars)c.mesh?.parent?.remove(c.mesh);cars=[];
   cur.P.forEach((l,i)=>{const d=DRIVERS[i];if(!d&&i!==laneIx)return;
