@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driver's eye lap</title>
-<meta name="claude:search" content="A 3D driver's-eye view from a slot car lapping a real club track, built from the track's traced lane coordinates. Race three other cars that slide their tails through corners and lay rubber, pick the track and lane, count laps past a start/finish line, slow the lap down, and switch the speed blur at the edges on or off. A racing-game cockpit camera prototype, like an onboard lap video.">
+<meta name="claude:search" content="A 3D driver's-eye view from a slot car lapping a real club track, built from the track's traced lane coordinates. Race three other white wing cars with fluorescent noses that slide their tails through corners and lay rubber, pick the track and lane, count laps past a start/finish line, slow the lap down, and switch the speed blur at the edges on or off. A racing-game cockpit camera prototype, like an onboard lap video.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Hammersmith+One&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#011a12;--panel:#022a1d;--ink:#eef3ea;--soft:#a9bbb1;--yellow:#ffe500;--line:#1d4a39}
@@ -52,7 +52,7 @@ p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-wei
 <script>{
 const $=id=>document.getElementById(id), stage=$('stage'), msg=$('msg');
 const CAR={vtop:18,acc:40,brake:45,alat:30};   // m/s, m/s², m/s², m/s² (alat is calibrated below)
-const EYE={back:0.075,up:0.032,body:0.11};       // metres: eye behind the guide, above the surface; guide-to-rear length
+const EYE={back:0.07,up:0.045,body:0.11};       // metres: eye behind the guide, above the surface; guide-to-rear length
 const H=0.13, BORDER=0.09, BAR=0.05;             // bridge height, track border outside the outer lanes, barrier height
 // Rear-end slip: no differential, so near the grip limit the tail swings out about the guide, up to MAX radians,
 // starting at FROM of the grip limit and building with a lag (LAG per second), so the car runs straight into a bend first.
@@ -260,7 +260,7 @@ function lamps(on){for(const m of group.userData.lamps)m.material.color.setHex(o
 // --- cars
 // One driver per lane from the first lane on. off is each driver's pace in seconds a lap against the others;
 // every lap the other drivers also vary by up to 0.04 s either way. You ride in the car on the chosen lane.
-const DRIVERS=[{name:'Martin',off:-0.02,color:0x1f8a3c},{name:'Mark',off:0.02,color:0x1d4fa3},{name:'Steve',off:-0.06,color:0xd9302c},{name:'Ian',off:0.06,color:0xf08a1a}];
+const DRIVERS=[{name:'Martin',off:-0.02,color:0xff8fd2},{name:'Mark',off:0.02,color:0xff1f8f},{name:'Steve',off:-0.06,color:0x1f5bff},{name:'Ian',off:0.06,color:0x39ff4a}];
 let cars=[],rider=null,lastBoard=0;
 function lane(){return cur.P[laneIx]}
 function retime(c){c.T=c===rider?target:target+(c.off-rider.off)+(Math.random()-0.5)*0.08;c.alat=solveGrip(c.l,c.T);regrip(c)}
@@ -268,21 +268,32 @@ function regrip(c){c.v=speeds(c.l,{...CAR,alat:c.alat*grip(c.l)}).v}
 function ksAt(c){const l=c.l,n=l.ks.length;return l.ks[Math.floor(((c.s/l.ds)%n+n)%n)]}
 function at(l,s,out){const n=l.pts.length,f=((s/l.ds)%n+n)%n,i=Math.floor(f),a=l.pts[i],b=l.pts[(i+1)%n];return out.copy(a).lerp(b,f-i)}
 function speedAt(c){const l=c.l,n=c.v.length,f=((c.s/l.ds)%n+n)%n,i=Math.floor(f);return c.v[i]+(c.v[(i+1)%n]-c.v[i])*(f-i)}
-function carMesh(color){const g=new THREE.Group(),m=c=>new THREE.MeshLambertMaterial({color:c}),body=m(color),dark=m(0x111111);
+// Wing car: a white body lofted through cross-sections (rounded, superellipse) from the tail to a low nose that
+// points down, with the nose and wing end plates in the driver's fluorescent colour.
+function loft(st,material){const N=24,pos=[],idx=[];
+  for(const [z,w,t,b] of st){const mid=(t+b)/2,h=(t-b)/2;for(let j=0;j<N;j++){const a=j/N*2*Math.PI,c=Math.cos(a),s=Math.sin(a);
+    pos.push(w*Math.sign(c)*Math.abs(c)**0.75,mid+h*Math.sign(s)*Math.abs(s)**0.75,z)}}
+  for(let i=0;i<st.length-1;i++)for(let j=0;j<N;j++){const a=i*N+j,b=i*N+(j+1)%N;idx.push(a,a+N,b,b,a+N,b+N)}
+  for(const [k,ring] of [[0,0],[st.length-1,(st.length-1)*N]]){const [z,,t,b]=st[k],cIdx=pos.length/3;pos.push(0,(t+b)/2,z);for(let j=0;j<N;j++)idx.push(cIdx,ring+j,ring+(j+1)%N)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  return new THREE.Mesh(g,material)}
+function carMesh(color){const g=new THREE.Group(),white=new THREE.MeshLambertMaterial({color:0xf4f4ef,side:THREE.DoubleSide}),
+    glow=new THREE.MeshLambertMaterial({color,emissive:new THREE.Color(color).multiplyScalar(0.45),side:THREE.DoubleSide}),dark=new THREE.MeshLambertMaterial({color:0x121212});
+  g.add(loft([[-0.088,0.036,0.024,0.006],[-0.075,0.041,0.029,0.005],[-0.04,0.043,0.031,0.004],[0,0.042,0.031,0.004],[0.03,0.039,0.026,0.004]],white));
+  g.add(loft([[0.0295,0.039,0.026,0.004],[0.055,0.034,0.019,0.004],[0.078,0.027,0.012,0.004],[0.095,0.018,0.0075,0.003],[0.104,0.008,0.005,0.003]],glow));
   const add=(geo,mt,x,y,z)=>{const o=new THREE.Mesh(geo,mt);o.position.set(x,y,z);g.add(o);return o};
-  add(new THREE.BoxGeometry(0.082,0.016,0.15),body,0,0.013,0.005);
-  add(new THREE.BoxGeometry(0.07,0.01,0.045),body,0,0.009,0.1);
-  add(new THREE.SphereGeometry(0.016,16,10),m(0x1a2a33),0,0.022,0.02).scale.set(1,0.8,1.6);
-  add(new THREE.SphereGeometry(0.009,12,8),m(0xf2f2f0),0,0.031,0.0);
-  add(new THREE.BoxGeometry(0.094,0.004,0.03),body,0,0.044,-0.07);
-  for(const x of [-0.045,0.045])add(new THREE.BoxGeometry(0.003,0.032,0.032),dark,x,0.03,-0.07);
-  const wheel=new THREE.CylinderGeometry(0.013,0.013,0.014,16);
-  for(const [x,z,k] of [[-0.046,-0.05,1],[0.046,-0.05,1],[-0.043,0.065,0.85],[0.043,0.065,0.85]]){const w=add(wheel,dark,x,0.013*k,z);w.rotation.z=Math.PI/2;w.scale.set(k,1,k)}
+  add(new THREE.SphereGeometry(0.016,20,12),new THREE.MeshLambertMaterial({color:0x1e2a31,transparent:true,opacity:0.6}),0,0.031,-0.006).scale.set(0.9,0.6,1.7);
+  add(new THREE.SphereGeometry(0.0085,14,10),white,0,0.036,-0.013);
+  add(new THREE.BoxGeometry(0.096,0.003,0.032),white,0,0.048,-0.072);
+  for(const x of [-0.047,0.047])add(new THREE.BoxGeometry(0.003,0.03,0.036),glow,x,0.036,-0.072);
+  for(const [x,z,rad,wd] of [[-0.047,-0.055,0.013,0.016],[0.047,-0.055,0.013,0.016],[-0.041,0.062,0.0105,0.01],[0.041,0.062,0.0105,0.01]]){
+    add(new THREE.CylinderGeometry(rad,rad,wd,20),dark,x,rad,z).rotation.z=Math.PI/2;
+    add(new THREE.CylinderGeometry(rad*0.5,rad*0.5,wd+0.001,14),new THREE.MeshLambertMaterial({color:0x9a9a96}),x,rad,z).rotation.z=Math.PI/2}
   return g}
 function makeCars(){for(const c of cars)c.mesh?.parent?.remove(c.mesh);cars=[];
   cur.P.forEach((l,i)=>{const d=DRIVERS[i];if(!d&&i!==laneIx)return;
     const c={l,i,name:d?d.name:'You',off:d?d.off:0,s:l.line,beta:0,laps:0,lapStart:0,last:null,launch:0,cur:0};
-    if(i!==laneIx){c.mesh=carMesh(d.color);group.add(c.mesh)}cars.push(c)});
+    c.mesh=carMesh(d?d.color:0xffe500);group.add(c.mesh);cars.push(c)});
   rider=cars.find(c=>c.i===laneIx);cars.forEach(retime)}
 
 // --- view
