@@ -16,7 +16,7 @@ h1{font:400 clamp(30px,4.4vw,46px)/1.08 "Hammersmith One","Gill Sans",sans-serif
 #stage canvas{display:block;width:100%;height:100%}
 #stage:fullscreen{max-height:none;border-radius:0}
 #meter{position:absolute;top:8px;right:8px;background:rgba(11,12,13,.8);border-radius:4px;padding:4px 8px;font-size:13px;line-height:1.2}
-#meter table{min-width:0;width:470px;table-layout:fixed;font-variant-numeric:tabular-nums}#meter col.c1{width:58px}#meter col.c2,#meter col.c3,#meter col.c5{width:62px}#meter col.c4{width:104px}#meter col.c6{width:122px}#meter td{overflow:hidden;text-overflow:ellipsis}#meter caption{font:600 13px Cabin,"Gill Sans",sans-serif;padding:0 0 2px;color:var(--soft)}#meter th,#meter td{padding:3px 8px 3px 0;font-size:13px;white-space:nowrap}
+#meter table{min-width:0;width:524px;table-layout:fixed;font-variant-numeric:tabular-nums}#meter col.c1{width:58px}#meter col.c0{width:54px}#meter col.c2,#meter col.c3,#meter col.c5{width:62px}#meter col.c4{width:104px}#meter col.c6{width:122px}#meter td{overflow:hidden;text-overflow:ellipsis}#meter caption{font:600 13px Cabin,"Gill Sans",sans-serif;padding:0 0 2px;color:var(--soft)}#meter th,#meter td{padding:3px 8px 3px 0;font-size:13px;white-space:nowrap}
 #meter[hidden]{display:none}.amp{display:inline-block;position:relative;width:56px;height:8px;background:#2a2c2e;vertical-align:middle}.amp i{position:absolute;top:0;bottom:0}.amp:after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#888}
 #msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--soft)}
 .bar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:end;margin:16px 0 6px}
@@ -37,7 +37,7 @@ p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-wei
 <body>
 <main>
 <h1 id="title">A driver's-eye lap of Bolton</h1>
-<div id="stage"><div id="msg">Loading the track…</div><div id="meter"><table><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup><caption>Lane power</caption><thead><tr><th>Lane</th><th>Track V</th><th>Supply A</th><th>Motor A</th><th>Peak A</th><th>Driver</th></tr></thead><tbody></tbody></table></div></div>
+<div id="stage"><div id="msg">Loading the track…</div><div id="meter"><table><colgroup><col class="c1"><col class="c0"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup><caption>Lane power</caption><thead><tr><th>Lane</th><th>ft/s</th><th>Track V</th><th>Supply A</th><th>Motor A</th><th>Peak A</th><th>Driver</th></tr></thead><tbody></tbody></table></div></div>
 <div class="bar">
 <div class="grp"><span>Track</span><div class="seg" role="group" aria-label="Track"><button type="button" id="t-bolton" aria-pressed="true">Bolton</button><button type="button" id="t-king" aria-pressed="false">Blue King</button></div></div>
 <div class="grp"><span>Race</span><button type="button" id="go" aria-pressed="false">Start</button></div>
@@ -363,7 +363,7 @@ function power(c,dt,v,a,on){const e=c.e,n=Math.min(60,Math.max(1,Math.ceil(dt/0.
     const s=e.w/KR-v,Ft=on?(s>0?Fl:Fb)*Math.tanh(s/PH.slip):0;
     e.w=Math.max(0,e.w+h*(Ke*I-Ke*i0(e.w)*(e.w>0?1:0)-Ft/KR)/PH.J);e.I=I;e.It=It;e.slip=s;
     e.sI+=I*h;e.sT+=It*h;e.sV+=e.Vt*h;e.st+=h;if(Math.abs(I)>Math.abs(e.peak||0))e.peak=I}}
-// Lane power meter: per lane, the supply volts at the track, amps drawn from the supply, and amps in the motor
+// Lane power meter: per lane, the car's speed in feet per second, the supply volts at the track, amps drawn from the supply, and amps in the motor
 // (to the motor when driving, back to the controller when braking), averaged over a tenth of a second, with the peak of
 // the last second and what the driver is doing.
 function meter(){const tb=$('meter').querySelector('tbody'),names=cur.d.lanes,now=performance.now();
@@ -372,8 +372,8 @@ function meter(){const tb=$('meter').querySelector('tbody'),names=cur.d.lanes,no
     const tr=document.createElement('tr');if(c===rider)tr.className='you';
     const bar=document.createElement('span');bar.className='amp';const f=document.createElement('i');
     f.style.cssText=I>=0?'left:50%;width:'+Math.min(50,I/40*50)+'%;background:#39c46a':'right:50%;width:'+Math.min(50,-I/20*50)+'%;background:#e0483a';bar.append(f);
-    const cells=[names[c.i].name,V.toFixed(1),It.toFixed(1),null,(pk>=0?'':'−')+Math.abs(pk).toFixed(0),e.mode+(e.slip>0.6&&running&&!c.out?', wheelspin':'')];
-    cells.forEach((x,k)=>{const td=document.createElement('td');if(k===3){td.append(bar,document.createTextNode((I<0?' −':' ')+Math.abs(I).toFixed(1)))}else td.textContent=x;tr.append(td)});return tr}))}
+    const cells=[names[c.i].name,(c.cur*3.281).toFixed(0),V.toFixed(1),It.toFixed(1),null,(pk>=0?'':'−')+Math.abs(pk).toFixed(0),e.mode+(e.slip>0.6&&running&&!c.out?', wheelspin':'')];
+    cells.forEach((x,k)=>{const td=document.createElement('td');if(k===4){td.append(bar,document.createTextNode((I<0?' −':' ')+Math.abs(I).toFixed(1)))}else td.textContent=x;tr.append(td)});return tr}))}
 // Marshals: four posts round the track, each paying more or less attention this race. An off costs about 1-4 s:
 // the marshal's reaction, then cars go back one at a time, the ones knocked off first and the car that caused it last.
 let posts=[];
