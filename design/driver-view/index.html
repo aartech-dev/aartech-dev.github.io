@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driver's eye lap</title>
-<meta name="claude:search" content="A 3D driver's-eye view from a slot car lapping a real club track, built from the track's traced lane coordinates. Pick the track and lane, slow the lap down, and switch the speed blur at the edges on or off. A racing-game cockpit camera prototype, like an onboard lap video.">
+<meta name="claude:search" content="A 3D driver's-eye view from a slot car lapping a real club track, built from the track's traced lane coordinates. Pick the track and lane, count laps past a start/finish line, slow the lap down, and switch the speed blur at the edges on or off. A racing-game cockpit camera prototype, like an onboard lap video.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Hammersmith+One&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#011a12;--panel:#022a1d;--ink:#eef3ea;--soft:#a9bbb1;--yellow:#ffe500;--line:#1d4a39}
@@ -36,6 +36,7 @@ p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-wei
 <div class="grp"><label for="lane">Lane</label><select id="lane"></select></div>
 <div class="grp"><span>Speed</span><div class="seg" role="group" aria-label="Playback speed"><button type="button" id="r-1" aria-pressed="true">Real</button><button type="button" id="r-0.5" aria-pressed="false">Half</button><button type="button" id="r-0.25" aria-pressed="false">Quarter</button></div></div>
 <div class="grp"><span>View</span><div class="seg"><button type="button" id="blur" aria-pressed="true">Edge blur</button><button type="button" id="pause" aria-pressed="false">Pause</button><button type="button" id="full">Full screen</button></div></div>
+<div class="grp"><span>Laps</span><span class="lap" id="laps">0</span></div>
 <div class="grp"><span>Simulated lap</span><span class="lap" id="laptime">–</span></div>
 </div>
 <p id="calib"><b>Speed:</b> the car's grip is set so a lap of Bolton's Yellow lane takes 3.4 seconds, Steve M's club-night lap in a Genesis car from the track directory. It slows for each corner by its radius, and accelerates and brakes at fixed rates.</p>
@@ -48,7 +49,7 @@ const CAR={vtop:18,acc:40,brake:45,alat:30};   // m/s, m/s², m/s², m/s² (alat
 const EYE={back:0.075,up:0.032,body:0.11};       // metres: eye behind the guide, above the surface; guide-to-rear length
 const H=0.13, BORDER=0.09, BAR=0.05;             // bridge height, track border outside the outer lanes, barrier height
 const data={}, built={};
-let renderer, scene, camera, rt, qscene, qcam, quad, group, cur=null, key='bolton', laneIx=2, s=0, rate=1, blur=true,
+let laps=0, flash=0, renderer, scene, camera, rt, qscene, qcam, quad, group, cur=null, key='bolton', laneIx=2, s=0, rate=1, blur=true,
     paused=matchMedia('(prefers-reduced-motion: reduce)').matches, last=0, dirty=true;
 
 const d2=(a,b)=>(a.x-b.x)**2+(a.z-b.z)**2;
@@ -74,11 +75,15 @@ function prepare(d){
   const z=new Float32Array(n);
   if(cross){const [i,j]=cross,sep=Math.min(j-i,n-(j-i))*ds,flat=0.5,ramp=Math.max(0.8,Math.min(2.6,sep-flat-0.5));
     for(let k=0;k<n;k++){const dd=Math.min(Math.abs(k-j),n-Math.abs(k-j))*ds;z[k]=dd<flat?H:dd<flat+ramp?H*(0.5+0.5*Math.cos(Math.PI*(dd-flat)/ramp)):0}}
-  P.forEach((l,k)=>{const m=k?nearestMap(l.pts,R):null;l.pts.forEach((p,i)=>p.y=z[m?m[i]:i])});
+  P.forEach((l,k)=>{const m=k?nearestMap(l.pts,R):null;l.toRef=m;l.pts.forEach((p,i)=>p.y=z[m?m[i]:i])});
   const last=P[P.length-1].pts,toLast=nearestMap(R,last);
   let sep=0;for(let i=0;i<n;i+=50)sep+=Math.sqrt(d2(R[i],last[toLast[i]]));sep/=Math.ceil(n/50)*(P.length-1);
   P.forEach(l=>l.k=curvature(l.pts,l.ds));
-  return{d,P,z,toLast,sep}}
+  // Start/finish: 2 feet into the main straight, the longest run of the first lane with almost no bend (radius over 12 m).
+  const k0=P[0].k;let best=0,bestLen=0;for(let i=0;i<n;i++){if(k0[i]<1/12&&k0[(i-1+n)%n]>=1/12){let j=i;while(k0[j%n]<1/12&&j-i<n)j++;if(j-i>bestLen){bestLen=j-i;best=i}}}
+  const line=(best+Math.round(0.6096/ds))%n;
+  P.forEach(l=>{if(!l.toRef){l.line=line*l.ds;return}let bi=0,bd=1e9;l.toRef.forEach((r,i)=>{const dd=Math.min(Math.abs(r-line),n-Math.abs(r-line));if(dd<bd){bd=dd;bi=i}});l.line=bi*l.ds});
+  return{d,P,z,toLast,sep,line}}
 
 function curvature(pts,ds){const n=pts.length,k=4,raw=new Float32Array(n),out=new Float32Array(n);
   for(let i=0;i<n;i++){const a=pts[(i-k+n)%n],b=pts[i],c=pts[(i+k)%n];let h=Math.atan2(c.z-b.z,c.x-b.x)-Math.atan2(b.z-a.z,b.x-a.x);
@@ -123,7 +128,7 @@ function build(t,look){
     slot.add(off(-sw,0.0012),off(sw,0.0012),vs);braid.add(off(sw,0.0015),off(sw+bw,0.0015),vs);braid.add(off(-sw-bw,0.0015),off(-sw,0.0015),vs);
     paint.add(off(sw+bw,0.0013),off(sw+bw+stripe,0.0013),vs);paint.add(off(-sw-bw-stripe,0.0013),off(-sw-bw,0.0013),vs);
     g.add(new THREE.Mesh(paint.geo(),mat(LANE[t.d.lanes[li].id]??0xffffff)))});
-  g.add(new THREE.Mesh(slot.geo(),mat(0x070707)),new THREE.Mesh(braid.geo(),new THREE.MeshLambertMaterial({color:0xa86f4c,emissive:0x140a04,side:THREE.DoubleSide})));
+  g.add(new THREE.Mesh(slot.geo(),mat(0x070707)),new THREE.Mesh(braid.geo(),new THREE.MeshLambertMaterial({color:0x9c988d,emissive:0x0a0906,side:THREE.DoubleSide})));
   // Wall texture: x across the wall's height, y along the track.
   const board=look.wall==='stone'
     ?tex(128,256,(x,w,h)=>{x.fillStyle='#5d5658';x.fillRect(0,0,w,h);const rows=7,rh=w/rows;
@@ -143,7 +148,26 @@ function build(t,look){
   walls.forEach(([x,zc,ry,len],k)=>{const wl=new THREE.Mesh(new THREE.PlaneGeometry(len,2.6),mat(0xcdc6b4));wl.position.set(x,0.4,zc);wl.rotation.y=ry;g.add(wl);
     for(let i=0;i<Math.floor(len/2.2);i++){const kind=(i+k)%4,[fw,fh,fy,col]=kind===1?[0.9,2,0.1,0x5b3a26]:kind===3?[1.4,0.9,0.7,0x30475a]:[0.7,0.5,0.55,[0xc8202c,0x1d4fa3,0x0a6b48][(i+k)%3]];
       const f=new THREE.Mesh(new THREE.PlaneGeometry(fw,fh),mat(col));f.position.set(-len/2+1.1+i*2.2,fy-0.4,0.005);wl.add(f)}});
+  // Start/finish line across the track, with a gantry carrying the lap board and two lamps.
+  const li=Math.round(t.line/step)%A.length,la=A[li],lb=B[li],ta=A[(li+1)%A.length],tb=B[(li+1)%B.length];
+  const fw=new THREE.Vector3((ta.x+tb.x-la.x-lb.x)/2,0,(ta.z+tb.z-la.z-lb.z)/2).normalize().multiplyScalar(0.02);
+  const ln=strips();ln.add([la.clone().sub(fw),lb.clone().sub(fw)].map(p=>p.setY(p.y+0.0018)),[la.clone().add(fw),lb.clone().add(fw)].map(p=>p.setY(p.y+0.0018)),[0,1]);
+  g.add(new THREE.Mesh(ln.geo(),new THREE.MeshBasicMaterial({color:0xf4f4f0,side:THREE.DoubleSide})));
+  const hy=Math.max(la.y,lb.y)+0.24,post=mat(0x1d1f22),span=la.distanceTo(lb);
+  for(const p of [la,lb]){const m=new THREE.Mesh(new THREE.BoxGeometry(0.025,hy+0.15,0.025),post);m.position.set(p.x,(hy-0.15)/2,p.z);g.add(m)}
+  const mid=la.clone().add(lb).multiplyScalar(0.5);mid.y=hy;
+  const beam=new THREE.Mesh(new THREE.BoxGeometry(span,0.03,0.03),post);beam.position.copy(mid);beam.lookAt(mid.clone().add(fw));g.add(beam);
+  const c=document.createElement('canvas');c.width=512;c.height=128;const lapTex=new THREE.CanvasTexture(c);
+  const panel=new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.09),new THREE.MeshBasicMaterial({map:lapTex}));
+  panel.position.copy(mid).addScaledVector(fw,-2.4);panel.position.y+=0.06;panel.lookAt(panel.position.clone().addScaledVector(fw,-1));g.add(panel);
+  const lamps=[-1,1].map(sx=>{const m=new THREE.Mesh(new THREE.CircleGeometry(0.022,24),new THREE.MeshBasicMaterial({color:0x3a3324}));
+    m.position.copy(panel.position);m.position.add(new THREE.Vector3(lb.x-la.x,0,lb.z-la.z).normalize().multiplyScalar(sx*0.23));m.quaternion.copy(panel.quaternion);g.add(m);return m});
+  g.userData={lapTex,c,lamps};
   return g}
+function showLaps(){const {c,lapTex}=group.userData,x=c.getContext('2d');x.fillStyle='#0b0c0d';x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#ffe500';x.font='700 84px Hammersmith One, Gill Sans, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('LAP '+laps,c.width/2,c.height/2+4);
+  lapTex.needsUpdate=true;$('laps').textContent=laps;dirty=true}
+function lamps(on){for(const m of group.userData.lamps)m.material.color.setHex(on?0xfff4c0:0x3a3324)}
 
 // --- view
 function lane(){return cur.P[laneIx]}
@@ -155,14 +179,16 @@ function place(){const l=lane();at(l,s,front);at(l,s-EYE.body,rear);dir.subVecto
 function draw(){const v=speedAt(lane(),s)*rate;quad.material.uniforms.strength.value=blur?Math.min(0.2,0.011*v):0;
   renderer.setRenderTarget(rt);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(qscene,qcam)}
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(0.05,(t-(last||t))/1000);last=t;if(!cur)return;
-  if(!paused){s=(s+speedAt(lane(),s)*rate*dt)%lane().L;dirty=true}if(dirty){place();draw();dirty=false}}
+  if(!paused){const l=lane(),prev=s,adv=speedAt(l,s)*rate*dt;s=(s+adv)%l.L;dirty=true;
+    const ahead=((l.line-prev)%l.L+l.L)%l.L;if(ahead>0&&ahead<=adv){laps++;showLaps();flash=t}}
+  if(flash){const e=t-flash;if(e>650){lamps(false);flash=0}else lamps(Math.floor(e/65)%2===0);dirty=true}if(dirty){place();draw();dirty=false}}
 
 function setTrack(k,keepLane){key=k;if(!built[k])built[k]=build(data[k],LOOK[k]);if(group)scene.remove(group);group=built[k];scene.add(group);cur=data[k];
   const sel=$('lane');sel.innerHTML='';cur.d.lanes.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=l.name;sel.append(o)});
   if(!keepLane)laneIx=k==='bolton'?2:0;laneIx=Math.min(laneIx,cur.P.length-1);sel.value=laneIx;
   $('title').textContent=k==='bolton'?"A driver's-eye lap of Bolton":"A driver's-eye lap of the Blue King";
   $('t-bolton').setAttribute('aria-pressed',k==='bolton');$('t-king').setAttribute('aria-pressed',k==='king');setLane(laneIx,!keepLane)}
-function setLane(i,reset){laneIx=+i;if(reset!==false)s=0;$('laptime').textContent=lane().T.toFixed(2)+' s';dirty=true}
+function setLane(i,reset){laneIx=+i;$('lane').value=laneIx;if(reset!==false){s=(lane().line-1.5+lane().L)%lane().L;laps=0;flash=0;lamps(false);showLaps()}$('laptime').textContent=lane().T.toFixed(2)+' s';dirty=true}
 function setRate(r){rate=r;for(const x of [1,0.5,0.25])$('r-'+x).setAttribute('aria-pressed',x===r);dirty=true}
 function setBlur(b){blur=b;$('blur').setAttribute('aria-pressed',b);dirty=true}
 function setPaused(p){paused=p;$('pause').setAttribute('aria-pressed',p);$('pause').textContent=p?'Play':'Pause'}
