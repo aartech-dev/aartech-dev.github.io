@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driver's eye lap</title>
+<meta name="claude:search" content="A 3D driver's-eye view from a slot car lapping a real club track, built from the track's traced lane coordinates. Pick the track and lane, slow the lap down, and switch the speed blur at the edges on or off. A racing-game cockpit camera prototype, like an onboard lap video.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Hammersmith+One&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#011a12;--panel:#022a1d;--ink:#eef3ea;--soft:#a9bbb1;--yellow:#ffe500;--line:#1d4a39}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Cabin,"Gill Sans",Calibri,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:20px max(16px,4vw) 36px}
+h1{font:400 clamp(30px,4.4vw,46px)/1.08 "Hammersmith One","Gill Sans",sans-serif;margin:0 0 14px}
+#stage{position:relative;width:100%;aspect-ratio:16/9;max-height:76vh;background:#000;border-radius:6px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%}
+#stage:fullscreen{max-height:none;border-radius:0}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:end;margin:16px 0 6px}
+.grp{display:flex;flex-direction:column;gap:5px}.grp>span,label{font-size:14px;color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,select{min-height:44px;font:600 16px Cabin,"Gill Sans",sans-serif;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:4px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#10231c}
+button:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+select{display:block;min-width:140px}
+.grp>.lap{font:400 clamp(30px,4vw,40px)/1 "Hammersmith One","Gill Sans",sans-serif;color:var(--yellow)}
+p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">A driver's-eye lap of Bolton</h1>
+<div id="stage"><div id="msg">Loading the track…</div></div>
+<div class="bar">
+<div class="grp"><span>Track</span><div class="seg" role="group" aria-label="Track"><button type="button" id="t-bolton" aria-pressed="true">Bolton</button><button type="button" id="t-king" aria-pressed="false">Blue King</button></div></div>
+<div class="grp"><label for="lane">Lane</label><select id="lane"></select></div>
+<div class="grp"><span>Speed</span><div class="seg" role="group" aria-label="Playback speed"><button type="button" id="r-1" aria-pressed="true">Real</button><button type="button" id="r-0.5" aria-pressed="false">Half</button><button type="button" id="r-0.25" aria-pressed="false">Quarter</button></div></div>
+<div class="grp"><span>View</span><div class="seg"><button type="button" id="blur" aria-pressed="true">Edge blur</button><button type="button" id="pause" aria-pressed="false">Pause</button><button type="button" id="full">Full screen</button></div></div>
+<div class="grp"><span>Simulated lap</span><span class="lap" id="laptime">–</span></div>
+</div>
+<p id="calib"><b>Speed:</b> the car's grip is set so a lap of Bolton's Yellow lane takes 3.4 seconds, Steve M's club-night lap in a Genesis car from the track directory. It slows for each corner by its radius, and accelerates and brakes at fixed rates.</p>
+<p><b>What's real and what's guessed:</b> the lane shapes come from the track directory, Bolton's from Martin Ellis's CAD plan and the King's from an approximate trace. The data has no heights, so the bridge, the barriers, the colours and the room are guesses.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+const $=id=>document.getElementById(id), stage=$('stage'), msg=$('msg');
+const CAR={vtop:18,acc:40,brake:45,alat:30};   // m/s, m/s², m/s², m/s² (alat is calibrated below)
+const EYE={back:0.075,up:0.032,body:0.11};       // metres: eye behind the guide, above the surface; guide-to-rear length
+const H=0.13, BORDER=0.09, BAR=0.05;             // bridge height, track border outside the outer lanes, barrier height
+const data={}, built={};
+let renderer, scene, camera, rt, qscene, qcam, quad, group, cur=null, key='bolton', laneIx=2, s=0, rate=1, blur=true,
+    paused=matchMedia('(prefers-reduced-motion: reduce)').matches, last=0, dirty=true;
+
+const d2=(a,b)=>(a.x-b.x)**2+(a.z-b.z)**2;
+function area(p){let a=0;for(let i=0;i<p.length;i++){const q=p[(i+1)%p.length];a+=p[i].x*q.z-q.x*p[i].z}return a}
+function inter(a,b,c,e){const o=(p,q,r)=>(q.x-p.x)*(r.z-p.z)-(q.z-p.z)*(r.x-p.x);return o(a,b,c)*o(a,b,e)<0&&o(c,e,a)*o(c,e,b)<0}
+function nearestMap(A,B){const n=B.length,out=new Int32Array(A.length);let best=0,bd=1e9;
+  for(let j=0;j<n;j++){const d=d2(A[0],B[j]);if(d<bd){bd=d;best=j}}
+  for(let i=0;i<A.length;i++){let b=best;bd=1e9;for(let k=-15;k<=60;k++){const j=(best+k+n)%n,d=d2(A[i],B[j]);if(d<bd){bd=d;b=j}}best=b;out[i]=b}
+  return out}
+
+// Turn a track file into evenly spaced 3D lane paths (10mm apart) with heights and a speed for every point.
+function prepare(d){
+  let lanes=d.lanes.map(l=>{const p=[];for(const [x,y] of l.points){const v=new THREE.Vector3(x/1000,0,y/1000);if(!p.length||v.distanceTo(p[p.length-1])>1e-4)p.push(v)}
+    if(p[0].distanceTo(p[p.length-1])<1e-4)p.pop();return p});
+  // The file's y axis points down the page, so a positive area means clockwise as seen from above.
+  if((area(lanes[0])>0)!==(d.direction==='cw'))lanes.forEach(p=>p.reverse());
+  const P=lanes.map(pts=>{const c=new THREE.CatmullRomCurve3(pts,true,'centripetal');c.arcLengthDivisions=pts.length*10;
+    const L=c.getLength(),n=Math.round(L/0.01),a=c.getSpacedPoints(n);a.pop();return{pts:a,L,ds:L/n}});
+  const R=P[0].pts,n=R.length,ds=P[0].ds;
+  // Each layout crosses itself once: lift the later pass over the earlier one on a bridge.
+  let cross=null;const st=3;
+  for(let x=0;x+st<n&&!cross;x+=st)for(let y=x+2*st;y+st<n;y+=st){if(x===0&&y+2*st>=n)continue;if(inter(R[x],R[x+st],R[y],R[y+st])){cross=[x,y];break}}
+  const z=new Float32Array(n);
+  if(cross){const [i,j]=cross,sep=Math.min(j-i,n-(j-i))*ds,flat=0.5,ramp=Math.max(0.8,Math.min(2.6,sep-flat-0.5));
+    for(let k=0;k<n;k++){const dd=Math.min(Math.abs(k-j),n-Math.abs(k-j))*ds;z[k]=dd<flat?H:dd<flat+ramp?H*(0.5+0.5*Math.cos(Math.PI*(dd-flat)/ramp)):0}}
+  P.forEach((l,k)=>{const m=k?nearestMap(l.pts,R):null;l.pts.forEach((p,i)=>p.y=z[m?m[i]:i])});
+  const last=P[P.length-1].pts,toLast=nearestMap(R,last);
+  let sep=0;for(let i=0;i<n;i+=50)sep+=Math.sqrt(d2(R[i],last[toLast[i]]));sep/=Math.ceil(n/50)*(P.length-1);
+  P.forEach(l=>l.k=curvature(l.pts,l.ds));
+  return{d,P,z,toLast,sep}}
+
+function curvature(pts,ds){const n=pts.length,k=4,raw=new Float32Array(n),out=new Float32Array(n);
+  for(let i=0;i<n;i++){const a=pts[(i-k+n)%n],b=pts[i],c=pts[(i+k)%n];let h=Math.atan2(c.z-b.z,c.x-b.x)-Math.atan2(b.z-a.z,b.x-a.x);
+    h=((h+3*Math.PI)%(2*Math.PI))-Math.PI;raw[i]=Math.abs(h)/(k*ds)}
+  for(let i=0;i<n;i++){let t=0;for(let j=-8;j<=8;j++)t+=raw[(i+j+n)%n];out[i]=t/17}
+  return out}
+
+// Fastest speed through each corner from its radius, then limited by how hard the car can accelerate and brake.
+function speeds(l,c){const n=l.k.length,ds=l.ds,v=new Float32Array(n);
+  for(let i=0;i<n;i++)v[i]=Math.min(c.vtop,Math.sqrt(c.alat/Math.max(l.k[i],1e-6)));
+  for(let r=0;r<2;r++)for(let i=0;i<n;i++){const j=(i+1)%n,a=c.acc*Math.max(0,1-v[i]/c.vtop);v[j]=Math.min(v[j],Math.sqrt(v[i]*v[i]+2*a*ds))}
+  for(let r=0;r<2;r++)for(let i=n-1;i>=0;i--){const j=(i+1)%n;v[i]=Math.min(v[i],Math.sqrt(v[j]*v[j]+2*c.brake*ds))}
+  let T=0;for(let i=0;i<n;i++)T+=ds/v[i];return{v,T}}
+
+function calibrate(t){const l=t.P[t.d.lanes.findIndex(x=>x.id==='yellow')];let lo=1,hi=600;
+  for(let i=0;i<40;i++){const m=(lo+hi)/2;if(speeds(l,{...CAR,alat:m}).T>3.4)lo=m;else hi=m}CAR.alat=(lo+hi)/2}
+
+// --- meshes
+function strips(){const pos=[],uv=[],idx=[];return{
+  add(L,Rr,vs,u1=1){const n=L.length,b=pos.length/3;
+    for(let i=0;i<=n;i++){const a=L[i%n],c=Rr[i%n];pos.push(a.x,a.y,a.z,c.x,c.y,c.z);uv.push(0,vs[i],u1,vs[i])}
+    for(let i=0;i<n;i++){const a=b+2*i;idx.push(a,a+2,a+1,a+1,a+2,a+3)}},
+  geo(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g}}}
+function along(pts,scale){const v=[0];for(let i=1;i<=pts.length;i++)v.push(v[i-1]+pts[i-1].distanceTo(pts[i%pts.length])/scale);return v}
+function tex(w,h,draw,rx){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
+const mat=(color,map)=>new THREE.MeshLambertMaterial({color,map:map||null,side:THREE.DoubleSide});
+
+function build(t){
+  const g=new THREE.Group(),{P,z,toLast,sep}=t,R=P[0].pts,last=P[P.length-1].pts,n=R.length,step=2,e=sep/2+BORDER;
+  const A=[],B=[],zz=[];
+  for(let i=0;i<n;i+=step){const p=R[i],q=last[toLast[i]],dir=new THREE.Vector3(p.x-q.x,0,p.z-q.z).normalize();
+    A.push(new THREE.Vector3(p.x+dir.x*e,z[i],p.z+dir.z*e));B.push(new THREE.Vector3(q.x-dir.x*e,q.y,q.z-dir.z*e));zz.push(z[i])}
+  const grit=tex(256,256,(x,w,h)=>{x.fillStyle='#2c2e30';x.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const l=34+Math.random()*40|0;x.fillStyle=`rgb(${l},${l},${l+2})`;x.fillRect(Math.random()*w,Math.random()*h,1.5,1.5)}});
+  const road=strips();road.add(A,B,along(A,0.3),sep*P.length/0.3);g.add(new THREE.Mesh(road.geo(),mat(0xffffff,grit)));
+  const slot=strips(),braid=strips(),sw=t.d.slotWidth/2000,bw=t.d.braidWidth/1000;
+  for(const l of P){const L=l.pts,m=L.length,off=(o,h)=>{const r=[];for(let i=0;i<m;i+=step){const a=L[(i-1+m)%m],b=L[(i+1)%m],tx=b.x-a.x,tz=b.z-a.z,k=Math.hypot(tx,tz);
+      r.push(new THREE.Vector3(L[i].x-tz/k*o,L[i].y+h,L[i].z+tx/k*o))}return r};
+    const vs=new Array(Math.ceil(m/step)+1).fill(0);
+    slot.add(off(-sw,0.0012),off(sw,0.0012),vs);braid.add(off(sw,0.0015),off(sw+bw,0.0015),vs);braid.add(off(-sw-bw,0.0015),off(-sw,0.0015),vs)}
+  g.add(new THREE.Mesh(slot.geo(),mat(0x070707)),new THREE.Mesh(braid.geo(),new THREE.MeshLambertMaterial({color:0xa86f4c,emissive:0x140a04,side:THREE.DoubleSide})));
+  const board=tex(64,256,(x,w,h)=>{x.fillStyle='#eceae2';x.fillRect(0,0,w,h);x.fillStyle='#9a9a94';x.fillRect(0,0,w,3);x.fillStyle='#c9c7bf';x.fillRect(w*.78,0,3,h)});
+  const up=(E,d)=>E.map(p=>new THREE.Vector3(p.x,p.y+d(p.y),p.z)),drop=y=>-(0.12-0.09*Math.min(1,y/0.04));
+  for(const E of [A,B]){const bar=strips(),fas=strips(),vs=along(E,1.2);bar.add(E,up(E,()=>BAR),vs);fas.add(up(E,drop),E,vs);
+    g.add(new THREE.Mesh(bar.geo(),mat(0xffffff,board)),new THREE.Mesh(fas.geo(),mat(0x24262a)))}
+  // Baseboard under the track, then the club room around it.
+  const bb=new THREE.Box3().setFromPoints(A.concat(B)),w=bb.max.x-bb.min.x,dpt=bb.max.z-bb.min.z,cx=(bb.max.x+bb.min.x)/2,cz=(bb.max.z+bb.min.z)/2;
+  const plane=(sx,sz,y,color)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(sx,sz),mat(color));m.rotation.x=-Math.PI/2;m.position.set(cx,y,cz);return m};
+  g.add(plane(w+0.3,dpt+0.3,-0.122,0x33363a),plane(w+4,dpt+4,-0.9,0x4a3f35));
+  const ceil=plane(w+4,dpt+4,1.7,0xe6e3da);g.add(ceil);
+  for(let x=bb.min.x;x<=bb.max.x;x+=2)for(let zc=bb.min.z;zc<=bb.max.z;zc+=1.6){const l=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.04,0.3),new THREE.MeshBasicMaterial({color:0xfffbea}));l.position.set(x,1.68,zc);g.add(l)}
+  const walls=[[cx,cz-dpt/2-2,0,w+4],[cx,cz+dpt/2+2,Math.PI,w+4],[cx-w/2-2,cz,Math.PI/2,dpt+4],[cx+w/2+2,cz,-Math.PI/2,dpt+4]];
+  walls.forEach(([x,zc,ry,len],k)=>{const wl=new THREE.Mesh(new THREE.PlaneGeometry(len,2.6),mat(0xcdc6b4));wl.position.set(x,0.4,zc);wl.rotation.y=ry;g.add(wl);
+    for(let i=0;i<Math.floor(len/2.2);i++){const kind=(i+k)%4,[fw,fh,fy,col]=kind===1?[0.9,2,0.1,0x5b3a26]:kind===3?[1.4,0.9,0.7,0x30475a]:[0.7,0.5,0.55,[0xc8202c,0x1d4fa3,0x0a6b48][(i+k)%3]];
+      const f=new THREE.Mesh(new THREE.PlaneGeometry(fw,fh),mat(col));f.position.set(-len/2+1.1+i*2.2,fy-0.4,0.005);wl.add(f)}});
+  return g}
+
+// --- view
+function lane(){return cur.P[laneIx]}
+function at(l,s,out){const n=l.pts.length,f=((s/l.ds)%n+n)%n,i=Math.floor(f),a=l.pts[i],b=l.pts[(i+1)%n];return out.copy(a).lerp(b,f-i)}
+function speedAt(l,s){const n=l.v.length,f=((s/l.ds)%n+n)%n,i=Math.floor(f);return l.v[i]+(l.v[(i+1)%n]-l.v[i])*(f-i)}
+const front=new THREE.Vector3(),rear=new THREE.Vector3(),dir=new THREE.Vector3(),eye=new THREE.Vector3(),look=new THREE.Vector3();
+function place(){const l=lane();at(l,s,front);at(l,s-EYE.body,rear);dir.subVectors(front,rear).normalize();
+  eye.copy(front).addScaledVector(dir,-EYE.back);eye.y+=EYE.up;look.copy(eye).addScaledVector(dir,1);look.y-=0.07;camera.position.copy(eye);camera.lookAt(look)}
+function draw(){const v=speedAt(lane(),s)*rate;quad.material.uniforms.strength.value=blur?Math.min(0.2,0.011*v):0;
+  renderer.setRenderTarget(rt);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(qscene,qcam)}
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(0.05,(t-(last||t))/1000);last=t;if(!cur)return;
+  if(!paused){s=(s+speedAt(lane(),s)*rate*dt)%lane().L;dirty=true}if(dirty){place();draw();dirty=false}}
+
+function setTrack(k,keepLane){key=k;if(!built[k])built[k]=build(data[k]);if(group)scene.remove(group);group=built[k];scene.add(group);cur=data[k];
+  const sel=$('lane');sel.innerHTML='';cur.d.lanes.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=l.name;sel.append(o)});
+  if(!keepLane)laneIx=k==='bolton'?2:0;laneIx=Math.min(laneIx,cur.P.length-1);sel.value=laneIx;
+  $('title').textContent=k==='bolton'?"A driver's-eye lap of Bolton":"A driver's-eye lap of the Blue King";
+  $('t-bolton').setAttribute('aria-pressed',k==='bolton');$('t-king').setAttribute('aria-pressed',k==='king');setLane(laneIx,!keepLane)}
+function setLane(i,reset){laneIx=+i;if(reset!==false)s=0;$('laptime').textContent=lane().T.toFixed(2)+' s';dirty=true}
+function setRate(r){rate=r;for(const x of [1,0.5,0.25])$('r-'+x).setAttribute('aria-pressed',x===r);dirty=true}
+function setBlur(b){blur=b;$('blur').setAttribute('aria-pressed',b);dirty=true}
+function setPaused(p){paused=p;$('pause').setAttribute('aria-pressed',p);$('pause').textContent=p?'Play':'Pause'}
+
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const v=renderer.getDrawingBufferSize(new THREE.Vector2());
+  rt.setSize(v.x,v.y);camera.aspect=w/h;camera.updateProjectionMatrix();quad.material.uniforms.aspect.value=w/h;dirty=true}
+
+async function start(saved){
+  try{renderer=new THREE.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true})}catch(e){msg.textContent='This browser could not start 3D graphics (WebGL), so the lap cannot be shown.';return}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  try{const [b,k]=await Promise.all(['bolton.json','king.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw new Error(f);return r.json()})));
+    msg.textContent='Building the track…';await new Promise(r=>setTimeout(r,30));data.bolton=prepare(b);data.king=prepare(k)}
+  catch(e){msg.textContent='The track data could not be loaded.';return}
+  calibrate(data.bolton);for(const t of Object.values(data))t.P.forEach(l=>Object.assign(l,speeds(l,CAR)));
+  scene=new THREE.Scene();scene.background=new THREE.Color(0xcdc6b4);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x555555,0.85));const sun=new THREE.DirectionalLight(0xffffff,0.35);sun.position.set(1,3,2);scene.add(sun);
+  camera=new THREE.PerspectiveCamera(62,16/9,0.004,80);
+  rt=new THREE.WebGLRenderTarget(16,16);
+  qscene=new THREE.Scene();qcam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthTest:false,uniforms:{tex:{value:rt.texture},strength:{value:0},aspect:{value:16/9}},
+    vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
+    // Radial blur towards the centre: none in the middle of the view, more towards the sides, more with speed.
+    fragmentShader:'uniform sampler2D tex;uniform float strength,aspect;varying vec2 u;void main(){vec2 d=u-.5;float r=length(vec2(d.x*aspect,d.y*.8));float m=smoothstep(.16,.8,r)*strength;vec3 c=vec3(0.);for(int i=0;i<16;i++){c+=texture2D(tex,u-d*m*float(i)/15.).rgb;}gl_FragColor=vec4(c/16.,1.);}'}));
+  qscene.add(quad);
+  msg.remove();stage.append(renderer.domElement);renderer.domElement.setAttribute('aria-label','Moving view from the driver\'s seat of a slot car going round the track');renderer.domElement.setAttribute('role','img');
+  const ro=new ResizeObserver(resize);ro.observe(stage);
+  setTrack(saved.t==='king'?'king':'bolton',false);if(Number.isInteger(saved.l)&&saved.l<cur.P.length)setLane(saved.l);if(saved.s>0)s=saved.s;
+  setRate([1,0.5,0.25].includes(saved.r)?saved.r:1);setBlur(saved.b!==false);setPaused(typeof saved.p==='boolean'?saved.p:paused);
+  resize();requestAnimationFrame(frame);
+  window.claude?.hot?.snapshot?.(()=>({t:key,l:laneIx,r:rate,b:blur,p:paused,s}));
+}
+$('t-bolton').onclick=()=>cur&&setTrack('bolton');$('t-king').onclick=()=>cur&&setTrack('king');
+$('lane').onchange=e=>cur&&setLane(e.target.value);
+for(const x of [1,0.5,0.25])$('r-'+x).onclick=()=>setRate(x);
+$('blur').onclick=()=>setBlur(!blur);$('pause').onclick=()=>setPaused(!paused);
+$('full').onclick=()=>{try{const p=stage.requestFullscreen?.();p?.catch?.(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{if(e.code==='Space'&&!/BUTTON|SELECT|INPUT/.test(e.target.tagName)){e.preventDefault();setPaused(!paused)}});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}</script>
+</body>
+</html>
