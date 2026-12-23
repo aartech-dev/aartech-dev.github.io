@@ -5,7 +5,7 @@
 import {spawn} from 'child_process';import fs from 'fs';
 const [url,out,hashes='',setup]=process.argv.slice(2);
 const port=9390+Math.floor(Math.random()*50);
-const c=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless=new','--remote-debugging-port='+port,'--user-data-dir=/private/tmp/claude-501/s/574024415688/scratchpad/chromeprof-x'+port,'--no-first-run','about:blank'],{stdio:'ignore'});
+const c=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless=new','--remote-debugging-port='+port,'--user-data-dir=/private/tmp/claude-501/s/574024415688/scratchpad/chromeprof-x'+port,'--no-first-run','--use-angle=swiftshader','--enable-unsafe-swiftshader','about:blank'],{stdio:'ignore'});
 const z=ms=>new Promise(r=>setTimeout(r,ms));
 let t;for(let i=0;i<40&&!t;i++){await z(300);try{t=(await(await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x=>x.type=='page')}catch{}}
 const w=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>w.onopen=r);

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driver's eye lap</title>
+<script src="i18n.js"></script>
 <meta name="claude:search" content="A 3D driver's-eye view from a slot car lapping a real club track, built from the track's traced lane coordinates. Race three other white 1/24 cars, built to BSCRA dimensions with fluorescent noses, that slide their tails through corners and lay rubber, pick the track and lane, count laps past a start/finish line, slow the lap down, and switch the speed blur at the edges on or off. A racing-game cockpit camera prototype, like an onboard lap video.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Hammersmith+One&display=swap">
 <style>
@@ -51,6 +52,7 @@ p{margin:10px 0 0;max-width:72ch;color:var(--soft)}p b{color:var(--ink);font-wei
 <div class="grp"><label for="temp">Room temperature <output id="tempout" for="temp">18 °C</output></label><input type="range" id="temp" min="4" max="32" step="1" value="18"></div>
 <div class="grp"><label for="mass">Car weight <output id="massout" for="mass">10 g</output></label><input type="range" id="mass" min="10" max="150" step="5" value="10"></div>
 <div class="grp"><label for="rubber">Rubber down <output id="rout" for="rubber">0 laps</output></label><input type="range" id="rubber" min="0" max="1000" step="10" value="0"></div>
+<div class="grp"><span>Language</span><span data-lang-switch></span></div>
 </div>
 <div class="scroll"><table id="order"><caption>Running order</caption><thead><tr><th>Pos</th><th>Driver</th><th>Lane</th><th>Laps</th><th>Last lap</th><th>Best</th><th>Offs</th></tr></thead><tbody></tbody></table></div>
 <p id="news" aria-live="polite">&nbsp;</p>
@@ -389,7 +391,7 @@ function deslot(c,v,by){const l=c.l;at(l,c.s-0.05,pa);at(l,c.s,pb);at(l,c.s+0.05
   const inc=by?by.out.inc:{culprit:c,cars:[],next:simT+0.5+reaction(pb)};inc.cars.push(c);
   c.out={s:c.s,v0:Math.max(v,1.5),t:0,side,lat:Math.min(0.3,Math.max(0.07,out+0.07))*(0.6+0.4*Math.random()),yaw:side*(1.4+1.6*Math.random()),inc,miss:null};
   c.offs++;const who=x=>x===rider?(x.name==='You'?'you':x.name+' (you)'):x.name;
-  $('news').textContent=by?who(by)[0].toUpperCase()+who(by).slice(1)+' knocks '+who(c)+' off.':(c===rider?'You are':c.name+' is')+' off'+(by?'':pushing?', overdriving':lapse(c)?', losing focus':'')+'.';board()}
+  $('news').textContent=by?who(by)[0].toUpperCase()+who(by).slice(1)+(who(by)==='you'?' knock ':' knocks ')+who(c)+' off.':(c===rider?'You are':c.name+' is')+' off'+(by?'':pushing?', overdriving':lapse(c)?', losing focus':'')+'.';board()}
 // Marshal order for an incident: the cars knocked off, in the order they were hit, then the car that caused it.
 function backNext(c){const inc=c.out.inc,order=inc.cars.filter(x=>x!==inc.culprit).concat(inc.culprit).filter(x=>x.out&&x.out.inc===inc);
   if(order[0]!==c||simT<inc.next||c.out.t<0.5)return false;inc.next=simT+0.5;return true}

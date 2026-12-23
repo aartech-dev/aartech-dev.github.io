@@ -47,9 +47,9 @@
     function attrs(el) {
         for (const a of ["placeholder", "title", "aria-label", "alt"]) {
             const v = el.getAttribute(a);
-            if (v) { const o = look(norm(v)); if (o != null) el.setAttribute(a, o); }
+            if (v) { const o = look(norm(v)); if (o != null && o !== norm(v)) el.setAttribute(a, o); }
         }
-        if (el.tagName === "INPUT" && /^(button|submit|reset)$/.test(el.type) && el.value) { const o = look(norm(el.value)); if (o != null) el.value = o; }
+        if (el.tagName === "INPUT" && /^(button|submit|reset)$/.test(el.type) && el.value) { const o = look(norm(el.value)); if (o != null && o !== norm(el.value)) el.value = o; }
     }
 
     function walk(node) {
@@ -57,14 +57,14 @@
             const k = norm(node.nodeValue);
             if (!k || !/[A-Za-z]/.test(k)) return;
             const o = look(k);
-            if (o != null) { const m = node.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/); node.nodeValue = m[1] + o + m[2]; }
+            if (o != null && o !== k) { const m = node.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/); node.nodeValue = m[1] + o + m[2]; }
             return;
         }
         if (node.nodeType !== 1 || skip(node)) return;
         attrs(node);
         if (isBlock(node) && node.children.length) {
             const o = look(norm(node.innerHTML));
-            if (o != null) { node.innerHTML = o; return; }
+            if (o != null) { if (o !== norm(node.innerHTML)) node.innerHTML = o; return; }
         }
         for (const c of [...node.childNodes]) walk(c);
     }
@@ -110,14 +110,17 @@
         }
         const tt = look(norm(document.title)); if (tt != null) document.title = tt;
         run(document.body);
-        new MutationObserver(ms => {
-            if (busy) return;
+        // Translate what the page adds later. Our own edits are dropped with takeRecords(), so the
+        // observer never reacts to itself.
+        const mo = new MutationObserver(ms => {
             for (const m of ms) {
                 if (m.type === "characterData") run(m.target);
-                else for (const n of m.addedNodes) run(n);
+                else for (const n of m.addedNodes) if (n.isConnected) run(n);
             }
+            mo.takeRecords();
             switcher();
-        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+        });
+        mo.observe(document.body, { childList: true, subtree: true, characterData: true });
         document.dispatchEvent(new CustomEvent("aart-lang", { detail: lang }));
     });
 })();
