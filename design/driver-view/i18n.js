@@ -115,12 +115,23 @@
         const mo = new MutationObserver(ms => {
             for (const m of ms) {
                 if (m.type === "characterData") run(m.target);
+                else if (m.type === "attributes") { if (!skip(m.target)) attrs(m.target); }
                 else for (const n of m.addedNodes) if (n.isConnected) run(n);
             }
             mo.takeRecords();
             switcher();
         });
-        mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+        mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "title", "aria-label", "alt"] });
+        // Pages that set document.title later (a track's name, say) are translated too.
+        const te = document.querySelector("title");
+        if (te) {
+            const to = new MutationObserver(() => {
+                const v = look(norm(document.title));
+                if (v != null && v !== document.title) document.title = v;
+                to.takeRecords();
+            });
+            to.observe(te, { childList: true, subtree: true, characterData: true });
+        }
         document.dispatchEvent(new CustomEvent("aart-lang", { detail: lang }));
     });
 })();
