@@ -7,13 +7,9 @@ T = {
 "20–21 February · National Slot Car Centre, Corby": ["20.–21. Februar · National Slot Car Centre, Corby", "20–21 février · National Slot Car Centre, Corby", "20–21 febbraio · National Slot Car Centre, Corby", "20.–21. února · National Slot Car Centre, Corby", "20–21 de febrero · National Slot Car Centre, Corby", "20–21 de fevereiro · National Slot Car Centre, Corby"],
 "22,000Kv motor": ["22.000-Kv-Motor", "Moteur 22 000 Kv", "Motore da 22.000 Kv", "Motor 22 000 Kv", "Motor de 22.000 Kv", "Motor de 22.000 Kv"],
 "3D printing": ["3D-Druck", "Impression 3D", "Stampa 3D", "3D tisk", "Impresión 3D", "Impressão 3D"],
-"<span>1/32 scale</span><span>1/24 scale</span><span>Wing cars</span><span>Hardbody</span><span>Eurosport</span><span>Saloon</span>": [
- "<span>Maßstab 1:32</span><span>Maßstab 1:24</span><span>Wing Cars</span><span>Hardbody</span><span>Eurosport</span><span>Saloon</span>",
- "<span>Échelle 1/32</span><span>Échelle 1/24</span><span>Wing cars</span><span>Hardbody</span><span>Eurosport</span><span>Berlines</span>",
- "<span>Scala 1:32</span><span>Scala 1:24</span><span>Wing car</span><span>Hardbody</span><span>Eurosport</span><span>Berline</span>",
- "<span>Měřítko 1:32</span><span>Měřítko 1:24</span><span>Wing cars</span><span>Hardbody</span><span>Eurosport</span><span>Saloon</span>",
- "<span>Escala 1/32</span><span>Escala 1/24</span><span>Wing cars</span><span>Hardbody</span><span>Eurosport</span><span>Turismos</span>",
- "<span>Escala 1/32</span><span>Escala 1/24</span><span>Wing cars</span><span>Hardbody</span><span>Eurosport</span><span>Turismo</span>"],
+"1/32 scale": ["Maßstab 1:32", "Échelle 1/32", "Scala 1:32", "Měřítko 1:32", "Escala 1/32", "Escala 1/32"],
+"Wing cars": ["Wing Cars", "Wing cars", "Wing car", "Wing cars", "Wing cars", "Wing cars"],
+"Saloon": ["Saloon", "Berlines", "Berline", "Saloon", "Turismos", "Turismo"],
 "A Union Jack waving on a pole, with red, white and blue brush strokes sweeping behind it": ["Ein Union Jack weht an einem Mast, dahinter rote, weiße und blaue Pinselstriche", "Un Union Jack flottant sur un mât, avec des coups de pinceau rouges, blancs et bleus derrière lui", "Una Union Jack che sventola su un'asta, con pennellate rosse, bianche e blu alle spalle", "Vlající Union Jack na stožáru, za ním červené, bílé a modré tahy štětcem", "Una Union Jack ondeando en un mástil, con pinceladas rojas, blancas y azules detrás", "Uma Union Jack tremulando num mastro, com pinceladas vermelhas, brancas e azuis atrás"],
 "A driver's-eye lap of Bolton with real motor and supply physics: watch the volts and amps on each lane, set your target lap and see who comes off.": [
  "Eine Runde in Bolton aus Fahrersicht, mit echter Motor- und Netzteilphysik: Volt und Ampere jeder Spur im Blick, Zielrundenzeit einstellen und sehen, wer abfliegt.",

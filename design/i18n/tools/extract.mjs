@@ -15,15 +15,15 @@ const ev=async e=>{const r=(await send('Runtime.evaluate',{expression:e,awaitPro
 await send('Runtime.enable');await send('Page.enable');
 await send('Page.addScriptToEvaluateOnNewDocument',{source:'try{localStorage.setItem("aart-lang","en")}catch(e){}'});
 const COLLECT=`(()=>{const norm=s=>s.replace(/\\s+/g," ").trim();
-const BLOCK="P,LI,TD,TH,DT,DD,H1,H2,H3,H4,H5,H6,FIGCAPTION,CAPTION,LABEL,BUTTON,A,OPTION,SUMMARY,LEGEND,SPAN,DIV,EM,STRONG,B,SMALL,TEXT,TSPAN,TITLE";
-const LAYOUT="DIV,P,UL,OL,LI,TABLE,TR,TD,SECTION,ARTICLE,H1,H2,H3,H4,H5,H6,SELECT,INPUT,TEXTAREA,BUTTON,SVG,CANVAS,IMG,FORM,FIELDSET,DL,DT,DD,DETAILS,SUMMARY,HEADER,FOOTER,NAV,MAIN,ASIDE,FIGURE,BR,HR,LABEL,IFRAME,VIDEO,PRE,BLOCKQUOTE";
+const BLOCK=new Set("P,LI,TD,TH,DT,DD,H1,H2,H3,H4,H5,H6,FIGCAPTION,CAPTION,LABEL,BUTTON,A,OPTION,SUMMARY,LEGEND,SPAN,DIV,EM,STRONG,B,SMALL,TEXT,TSPAN,TITLE".split(","));
+const LAYOUT=new Set("DIV,P,UL,OL,LI,TABLE,TR,TD,SECTION,ARTICLE,H1,H2,H3,H4,H5,H6,SELECT,INPUT,TEXTAREA,BUTTON,SVG,CANVAS,IMG,FORM,FIELDSET,DL,DT,DD,DETAILS,SUMMARY,HEADER,FOOTER,NAV,MAIN,ASIDE,FIGURE,BR,HR,LABEL,IFRAME,VIDEO,PRE,BLOCKQUOTE".split(","));
 const out=new Set();const skip=el=>el.closest&&el.closest('[translate="no"],.notranslate,script,style,code,pre,textarea,noscript,[contenteditable="true"]');
 const has=s=>/[A-Za-z]{2}/.test(s);
 function walk(n){if(n.nodeType===3){const k=norm(n.nodeValue);if(k&&has(k))out.add(k);return}
 if(n.nodeType!==1||skip(n))return;
 for(const a of["placeholder","title","aria-label","alt"]){const v=n.getAttribute(a);if(v&&has(v))out.add(norm(v))}
 if(n.tagName==="INPUT"&&/^(button|submit|reset)$/.test(n.type)&&n.value)out.add(norm(n.value));
-if(BLOCK.includes(n.tagName.toUpperCase())&&n.children.length&&has(n.textContent)&&![...n.querySelectorAll("*")].some(d=>LAYOUT.includes(d.tagName.toUpperCase()))&&!n.querySelector('[translate="no"],.notranslate')){out.add(norm(n.innerHTML));return}
+if(BLOCK.has(n.tagName.toUpperCase())&&n.children.length&&[...n.childNodes].some(c=>c.nodeType===3&&/[A-Za-z]/.test(c.nodeValue))&&has(n.textContent)&&![...n.querySelectorAll("*")].some(d=>LAYOUT.has(d.tagName.toUpperCase()))&&!n.querySelector('[translate="no"],.notranslate')){out.add(norm(n.innerHTML));return}
 for(const c of n.childNodes)walk(c)}
 walk(document.body);if(document.title)out.add(norm(document.title));return[...out]})()`;
 const all=new Set(fs.existsSync(out)?JSON.parse(fs.readFileSync(out,'utf8')):[]);

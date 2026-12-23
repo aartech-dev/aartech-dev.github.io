@@ -24,8 +24,8 @@
     document.documentElement.lang = lang;
 
     const norm = s => s.replace(/\s+/g, " ").trim();
-    const BLOCK = "P,LI,TD,TH,DT,DD,H1,H2,H3,H4,H5,H6,FIGCAPTION,CAPTION,LABEL,BUTTON,A,OPTION,SUMMARY,LEGEND,SPAN,DIV,EM,STRONG,B,SMALL,TEXT,TSPAN,TITLE";
-    const isBlock = el => BLOCK.includes(el.tagName.toUpperCase());
+    const BLOCK = new Set("P,LI,TD,TH,DT,DD,H1,H2,H3,H4,H5,H6,FIGCAPTION,CAPTION,LABEL,BUTTON,A,OPTION,SUMMARY,LEGEND,SPAN,DIV,EM,STRONG,B,SMALL,TEXT,TSPAN,TITLE".split(","));
+    const isBlock = el => BLOCK.has(el.tagName.toUpperCase());
     const skip = el => el.closest && el.closest('[translate="no"],.notranslate,script,style,code,pre,textarea,[contenteditable="true"]');
     let dict = null, pats = [];
 

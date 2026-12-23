@@ -15,6 +15,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AART - Adrian & Richard's Technologies</title>
+    <script src="i18n.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -680,7 +681,7 @@
                 <li><a href="#ordering" data-i18n="nav_order">Order Form</a></li>
                 <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
             </ul>
-            <div class="lang-switcher" id="langSwitcher"><button class="lang-btn active" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('es')">ES</button><button class="lang-btn" onclick="setLang('pt')">PT</button><button class="lang-btn" onclick="setLang('de')">DE</button><button class="lang-btn" onclick="setLang('it')">IT</button></div><button class="mobile-toggle" id="mobileToggle">☰</button>
+            <div class="lang-switcher" id="langSwitcher"><button class="lang-btn active" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('es')">ES</button><button class="lang-btn" onclick="setLang('pt')">PT</button><button class="lang-btn" onclick="setLang('de')">DE</button><button class="lang-btn" onclick="setLang('it')">IT</button><button class="lang-btn" onclick="setLang('fr')">FR</button><button class="lang-btn" onclick="setLang('cs')">CS</button></div><button class="mobile-toggle" id="mobileToggle">☰</button>
         </div>
     </nav>
 
@@ -1273,7 +1274,7 @@
     <!-- Footer -->
     <footer>
         <p>Project maintained by <a href="https://github.com/aartech-dev">aartech-dev</a></p>
-        <p style="margin-top: 0.5rem;">Hosted on GitHub Pages</p>
+        <p style="margin-top: 0.5rem;">Hosted on Cloudflare</p>
         <p style="margin-top: 1rem; font-size: 0.85rem;" data-i18n="footer_copy">© Adrian & Richard's Technologies</p>
     </footer>
 
@@ -2054,7 +2055,176 @@
                 contact_response: '<strong>Tempi di Risposta:</strong> Rispondiamo tipicamente entro 24-48 ore. Questo è un progetto hobbystico, quindi sii paziente se non rispondiamo immediatamente.',
                 contact_privacy: '<strong>Privacy:</strong> Non vendiamo né condividiamo le tue informazioni.',
                 footer_copy: '© Adrian & Richard\'s Technologies'
+            },
+            fr: {
+                nav_home: 'Accueil', nav_products: 'Produits', nav_remora: 'Cartes Remora',
+                nav_comparison: 'Comparatif', nav_motor: 'Moteur AART',
+                nav_order: 'Bon de commande', nav_contact: 'Contact',
+                hero_sub: 'La maison des commutateurs électroniques (eCom) Remora pour moteurs brushless de slot car et des technologies de course de pointe',
+                hero_cta: 'Découvrir nos produits',
+                sec_products: 'Nos produits',
+                products_intro: 'Nous concevons et fabriquons des cartes variateurs open source (eComs) pour moteurs brushless de slot car. Tous les plans et informations sont disponibles sur notre',
+                card_esc_title: 'Cartes variateurs',
+                card_esc_desc: 'Commutateurs électroniques (eComs) pour moteurs brushless de slot car. Rapides, robustes et polyvalents.',
+                esc_li1: 'Remora 1.2 - carte double face', esc_li2: 'Remora 2 - carte simple face',
+                esc_li3: 'Remora 1/g - carte Genesis (MidAmerica uniquement)', esc_li4: 'Remora IT - exclusivité SLOT.IT',
+                card_wifi_title: 'Programmateur WiFi Link',
+                card_wifi_desc: 'L\'outil indispensable pour programmer et régler vos cartes Remora.',
+                wifi_li1: 'Programme les Remora 1.2 et Remora 2', wifi_li2: 'Règle tous les paramètres de l\'eCom sans fil',
+                wifi_li3: 'Kit complet ou pièces séparées', wifi_li4: 'Un seul programmateur pour toutes les cartes',
+                card_motor_desc: 'Moteurs brushless hautes performances pour la compétition en slot car.',
+                motor_li2: 'Éprouvé en course Eurosport', motor_li3: 'Fonctionne parfaitement avec la Remora 1.2',
+                sec_remora: 'Cartes variateurs Remora',
+                remora_intro: 'Les meilleurs commutateurs électroniques (eComs) du monde.',
+                remora_intro_bold: 'Les plus rapides, les moins chers, les plus robustes et les plus polyvalents',
+                remora_intro2: 'des variateurs pour moteurs brushless de slot car.',
+                oss_title: 'Technologie open source',
+                oss_desc: 'Tous les plans matériels sont open source. Le firmware utilise ESCape32, un code exceptionnel pour variateurs électroniques.',
+                btn_github: 'Dépôt GitHub', btn_wiki: 'Voir le wiki',
+                sec_comparison: 'Comparatif de performances',
+                comparison_intro: 'Essais indépendants comparant la Remora 1 aux cartes variateurs concurrentes. Tous les essais ont été faits avec un moteur 3000 Kv dans des conditions identiques.',
+                tbl_specs: 'Caractéristiques techniques', col_spec: 'Caractéristique',
+                spec_weight: 'Poids', spec_pcbarea: 'Surface du circuit', spec_boardtype: 'Type de carte',
+                val_doublesided: 'Double face', val_singlesided: 'Simple face',
+                spec_thickness: 'Épaisseur', spec_revpol: 'Protection contre l\'inversion de polarité',
+                spec_autobrake: 'Frein automatique', spec_mosfet: 'Résistance des MOSFET de sortie',
+                spec_cap: 'Capacité',
+                tbl_perf: 'Essais de performances (moteur 3000 Kv)', col_metric: 'Mesure',
+                perf_startvolt: 'Tension de démarrage', perf_stopvolt: 'Tension d\'arrêt',
+                perf_freq: 'Fréquence à 10 V', perf_noload: 'Courant à vide',
+                perf_delay: 'Délai initial (démarrage)', perf_rotation: 'Temps jusqu\'à rotation correcte',
+                perf_peak: 'Courant de crête (démarrage)', val_nostart: 'Ne démarrait pas',
+                adv_title: 'Principaux avantages',
+                adv_1: '<strong>La plus légère :</strong> avec seulement 1,51 g, la Remora 1 est le variateur le plus léger testé',
+                adv_2: '<strong>La plus compacte :</strong> 380 mm² de circuit, le format le plus réduit',
+                adv_3: '<strong>Le démarrage le plus rapide :</strong> 6 ms de délai initial et 30 ms jusqu\'à rotation correcte',
+                adv_4: '<strong>La tension de fonctionnement la plus basse :</strong> démarre de façon fiable dès 1,5 V',
+                adv_5: '<strong>Le meilleur rendement :</strong> courant à vide plus faible et MOSFET de meilleure résistance (1,2 mΩ)',
+                adv_6: '<strong>Le démarrage le plus maîtrisé :</strong> 14 A de crête contre plus de 20 A pour les concurrents',
+                adv_note: 'Remarque : tous les essais ont été faits de façon indépendante avec le même moteur 3000 Kv et le même volant d\'inertie. Les résultats montrent une supériorité constante sur plusieurs mesures.',
+                sec_motor: 'Moteur 22 000 Kv',
+                motor_intro: 'Stock limité de moteurs brushless très compétitifs, utilisés avec succès par des pilotes réputés en Eurosport et en course club unlimited.',
+                motor_install: '<strong>Note de montage :</strong> le montage demande du soin : meulez le circlip avec une meule Dremel ou ajoutez des cales. Contactez-nous pour des idées d\'amélioration !',
+                btn_ordermotors: 'Commander des moteurs',
+                sec_order: 'Bon de commande',
+                order_intro: 'Remplissez le formulaire ci-dessous pour créer votre commande. Vous pouvez la télécharger en fichier texte et nous l\'envoyer par e-mail à',
+                lbl_fullname: 'Nom complet *', lbl_email: 'Adresse e-mail *', lbl_phone: 'Téléphone *',
+                lbl_country: 'Pays de livraison *', opt_selectcountry: 'Choisir un pays',
+                lbl_shipping: 'Mode d\'envoi *', opt_selectshipping: 'Choisir un mode d\'envoi',
+                ship_special: 'Special Delivery', ship_first: 'First Class', ship_second: 'Second Class',
+                ship_tracked: 'Suivi', ship_signed: 'Contre signature',
+                lbl_tariff: 'Code tarifaire/SH (pour la déclaration en douane)',
+                tariff_title: 'À propos des codes tarifaires',
+                lbl_address: 'Adresse de livraison *',
+                lbl_products: 'Produits *',
+                products_prompt: 'Choisissez les produits que vous souhaitez commander :',
+                grp_esc: 'Cartes variateurs', grp_wifi: 'Programmateur WiFi Link', grp_motor: 'Moteur',
+                lbl_notes: 'Remarques (facultatif)', ph_notes: 'Une demande particulière ou une question ?',
+                btn_generate: 'Créer le fichier de commande',
+                order_success_title: '✓ Fichier de commande créé !',
+                order_success_msg: 'Votre commande a été téléchargée sous le nom « AART_Order.txt ». Joignez ce fichier à un e-mail et envoyez-le à',
+                sec_contact: 'Contact', contact_title: 'Envoyez-nous un message',
+                contact_intro: 'Une question ou besoin d\'aide ? Remplissez le formulaire ci-dessous et nous vous répondrons dès que possible.',
+                lbl_yourname: 'Votre nom *',
+                lbl_message: 'Votre message *', ph_message: 'Comment pouvons-nous vous aider ?',
+                lbl_attachments: 'Pièces jointes (facultatif)',
+                attach_hint: 'Vous pouvez joindre des images, documents ou autres fichiers (10 Mo maximum au total)',
+                btn_send: 'Envoyer le message',
+                contact_success_title: '✓ Message prêt !',
+                contact_success_msg: 'Votre message est prêt. Cliquez sur le bouton ci-dessous pour l\'envoyer avec votre logiciel de messagerie.',
+                btn_email_client: 'Ouvrir la messagerie',
+                contact_other: 'Autres moyens de nous joindre',
+                contact_email_label: 'Écrivez-nous directement à :',
+                contact_community: 'Communauté et ressources',
+                contact_response: '<strong>Délai de réponse :</strong> nous répondons en général sous 24 à 48 heures. C\'est un projet de passionnés, merci de patienter si nous ne répondons pas tout de suite.',
+                contact_privacy: '<strong>Confidentialité :</strong> nous ne vendons ni ne partageons vos informations.',
+                footer_copy: '© Adrian & Richard\'s Technologies'
+            },
+            cs: {
+                nav_home: 'Úvod', nav_products: 'Produkty', nav_remora: 'Desky Remora',
+                nav_comparison: 'Srovnání', nav_motor: 'Motor AART',
+                nav_order: 'Objednávka', nav_contact: 'Kontakt',
+                hero_sub: 'Domov elektronických komutátorů (eCom) Remora pro bezkartáčové motory autodráhových aut a špičkové závodní techniky',
+                hero_cta: 'Prohlédnout produkty',
+                sec_products: 'Naše produkty',
+                products_intro: 'Navrhujeme a vyrábíme open-source desky regulátorů (eComy) pro bezkartáčové motory autodráhových aut. Všechny návrhy a informace najdete na našem',
+                card_esc_title: 'Desky regulátorů',
+                card_esc_desc: 'Elektronické komutátory (eComy) pro bezkartáčové motory v autodráhových autech. Rychlé, odolné a všestranné.',
+                esc_li1: 'Remora 1.2 - oboustranná deska', esc_li2: 'Remora 2 - jednostranná deska',
+                esc_li3: 'Remora 1/g - deska Genesis (jen u MidAmerica)', esc_li4: 'Remora IT - exkluzivně pro SLOT.IT',
+                card_wifi_title: 'Programátor WiFi Link',
+                card_wifi_desc: 'Nezbytný nástroj pro programování a nastavení desek Remora.',
+                wifi_li1: 'Programuje Remoru 1.2 a Remoru 2', wifi_li2: 'Nastaví všechny parametry eComu bezdrátově',
+                wifi_li3: 'Kompletní sada nebo jednotlivé díly', wifi_li4: 'Jeden programátor pro všechny desky',
+                card_motor_desc: 'Výkonné bezkartáčové motory pro závody autodráhových aut.',
+                motor_li2: 'Osvědčený v závodech Eurosport', motor_li3: 'Skvěle běží s Remorou 1.2',
+                sec_remora: 'Desky regulátorů Remora',
+                remora_intro: 'Nejlepší elektronické komutátory (eComy) na světě.',
+                remora_intro_bold: 'Nejrychlejší, nejlevnější, nejodolnější a nejvšestrannější',
+                remora_intro2: 'regulátory pro bezkartáčové motory autodráhových aut.',
+                oss_title: 'Open-source technologie',
+                oss_desc: 'Všechny hardwarové návrhy jsou open source. Firmware využívá ESCape32, výjimečný kód pro elektronické regulátory.',
+                btn_github: 'Repozitář na GitHubu', btn_wiki: 'Otevřít wiki',
+                sec_comparison: 'Srovnání výkonu',
+                comparison_intro: 'Nezávislé testy srovnávající Remoru 1 s konkurenčními deskami regulátorů. Všechny testy proběhly s motorem 3000 Kv za stejných podmínek.',
+                tbl_specs: 'Technické parametry', col_spec: 'Parametr',
+                spec_weight: 'Hmotnost', spec_pcbarea: 'Plocha desky', spec_boardtype: 'Typ desky',
+                val_doublesided: 'Oboustranná', val_singlesided: 'Jednostranná',
+                spec_thickness: 'Tloušťka', spec_revpol: 'Ochrana proti přepólování',
+                spec_autobrake: 'Automatická brzda', spec_mosfet: 'Odpor výstupních MOSFETů',
+                spec_cap: 'Kapacita',
+                tbl_perf: 'Testy výkonu (motor 3000 Kv)', col_metric: 'Měřená veličina',
+                perf_startvolt: 'Rozběhové napětí', perf_stopvolt: 'Napětí zastavení',
+                perf_freq: 'Frekvence při 10 V', perf_noload: 'Proud naprázdno',
+                perf_delay: 'Počáteční zpoždění (rozběh)', perf_rotation: 'Čas do plné rotace',
+                perf_peak: 'Špičkový proud (rozběh)', val_nostart: 'Nerozběhl se',
+                adv_title: 'Hlavní výhody',
+                adv_1: '<strong>Nejlehčí:</strong> se svými 1,51 g je Remora 1 nejlehčí testovaný regulátor',
+                adv_2: '<strong>Nejmenší rozměry:</strong> plocha desky 380 mm², nejkompaktnější návrh',
+                adv_3: '<strong>Nejrychlejší rozběh:</strong> počáteční zpoždění 6 ms a 30 ms do plné rotace',
+                adv_4: '<strong>Nejnižší provozní napětí:</strong> spolehlivě se rozběhne už od 1,5 V',
+                adv_5: '<strong>Nejlepší účinnost:</strong> nižší proud naprázdno a lepší odpor MOSFETů (1,2 mΩ)',
+                adv_6: '<strong>Nejklidnější rozběh:</strong> špička 14 A oproti 20 A a více u konkurence',
+                adv_note: 'Poznámka: všechny testy proběhly nezávisle se stejným motorem 3000 Kv a setrvačníkem. Výsledky ukazují trvale lepší výkon v řadě měření.',
+                sec_motor: 'Motor 22 000 Kv',
+                motor_intro: 'Omezené množství velmi konkurenceschopných bezkartáčových motorů, které úspěšně používají známí jezdci v závodech Eurosport a klubových závodech unlimited.',
+                motor_install: '<strong>Poznámka k montáži:</strong> montáž vyžaduje pečlivost: pojistný kroužek obruste kotoučem Dremel nebo přidejte podložky. Napište nám o nápady na vylepšení!',
+                btn_ordermotors: 'Objednat motory',
+                sec_order: 'Objednávka',
+                order_intro: 'Vyplňte formulář níže a vytvořte objednávku. Můžete si ji stáhnout jako textový soubor a poslat nám ji e-mailem na',
+                lbl_fullname: 'Celé jméno *', lbl_email: 'E-mailová adresa *', lbl_phone: 'Telefon *',
+                lbl_country: 'Země doručení *', opt_selectcountry: 'Vyberte zemi',
+                lbl_shipping: 'Způsob dopravy *', opt_selectshipping: 'Vyberte způsob dopravy',
+                ship_special: 'Special Delivery', ship_first: 'First Class', ship_second: 'Second Class',
+                ship_tracked: 'Se sledováním', ship_signed: 'S podpisem',
+                lbl_tariff: 'Celní sazební kód/HS (pro celní prohlášení)',
+                tariff_title: 'O celních kódech',
+                lbl_address: 'Doručovací adresa *',
+                lbl_products: 'Produkty *',
+                products_prompt: 'Vyberte produkty, které chcete objednat:',
+                grp_esc: 'Desky regulátorů', grp_wifi: 'Programátor WiFi Link', grp_motor: 'Motor',
+                lbl_notes: 'Poznámky (nepovinné)', ph_notes: 'Máte zvláštní přání nebo dotaz?',
+                btn_generate: 'Vytvořit soubor objednávky',
+                order_success_title: '✓ Soubor objednávky vytvořen!',
+                order_success_msg: 'Objednávka se stáhla jako „AART_Order.txt“. Přiložte tento soubor k e-mailu a pošlete ho na',
+                sec_contact: 'Kontakt', contact_title: 'Napište nám',
+                contact_intro: 'Máte dotaz nebo potřebujete pomoc? Vyplňte formulář níže a ozveme se co nejdřív.',
+                lbl_yourname: 'Vaše jméno *',
+                lbl_message: 'Vaše zpráva *', ph_message: 'Jak vám můžeme pomoci?',
+                lbl_attachments: 'Přílohy (nepovinné)',
+                attach_hint: 'Můžete přiložit obrázky, dokumenty nebo jiné soubory (celkem max. 10 MB)',
+                btn_send: 'Odeslat zprávu',
+                contact_success_title: '✓ Zpráva je připravena!',
+                contact_success_msg: 'Vaše zpráva je připravena. Kliknutím na tlačítko níže ji odešlete ze svého e-mailového programu.',
+                btn_email_client: 'Otevřít e-mail',
+                contact_other: 'Další způsoby kontaktu',
+                contact_email_label: 'Napište nám přímo na:',
+                contact_community: 'Komunita a zdroje',
+                contact_response: '<strong>Doba odpovědi:</strong> obvykle odpovídáme do 24–48 hodin. Je to koníček, takže prosíme o trpělivost, pokud neodpovíme hned.',
+                contact_privacy: '<strong>Soukromí:</strong> vaše údaje neprodáváme ani nesdílíme.',
+                footer_copy: '© Adrian & Richard\'s Technologies'
             }
+
         };
 
         var currentLang = 'en';
@@ -2080,8 +2250,21 @@
                 }
             });
 
-            // Update html lang attribute
+            // Update html lang attribute, and remember the choice for every AART site
             document.documentElement.setAttribute('lang', lang);
+            try { localStorage.setItem('aart-lang', lang); } catch (e) {}
+
+            // Country names in the chosen language, from the browser's own list.
+            try {
+                var names = new Intl.DisplayNames([lang], { type: 'region' });
+                document.querySelectorAll('#shippingCountry option[value]').forEach(function(o) {
+                    var code = o.value === 'UK' ? 'GB' : o.value;
+                    if (/^[A-Z]{2}$/.test(code)) { var n = names.of(code); if (n && n !== code) o.textContent = n; }
+                });
+            } catch (e) {}
+
+            // Text outside this table is translated by i18n.js when the page loads, so reload on a change.
+            if (window.AART_LANG && window.AART_LANG !== lang) location.reload();
 
             // Update active button
             document.querySelectorAll('.lang-btn').forEach(function(btn) {
@@ -2091,6 +2274,18 @@
                 }
             });
         }
+
+        // Start in the language chosen before on any AART site, else the browser's, else English.
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('aart-lang'); } catch (e) {}
+            var wanted = [saved].concat(navigator.languages || [navigator.language || 'en']);
+            for (var i = 0; i < wanted.length; i++) {
+                var l = wanted[i] && wanted[i].slice(0, 2).toLowerCase();
+                if (l === 'en') return;
+                if (l && translations[l]) { setLang(l); return; }
+            }
+        })();
 
     </script>
 </body>
