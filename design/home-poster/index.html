@@ -6,6 +6,7 @@
 <title>AART poster homepage</title>
 <meta name="claude:search" content="Design draft of a poster-style homepage for AART, maker of Remora speed controllers for brushless slot cars. A loud race-poster look: electric blue light burst, a waving Union Jack with red, white and blue brush strokes, chunky italic lettering, red ribbons, chequered flags and round icon badges. Panels lead to products, services, starting out, the 2027 British Open round AART sponsors, the track directory and a driver's-eye lap. A website mock-up for review, not the live shop.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;1,700&family=Barlow+Condensed:ital,wght@0,600;1,700&family=Kaushan+Script&family=Russo+One&display=swap">
+<script src="i18n.js"></script>
 <style>
 :root{color-scheme:dark;--blue:#012169;--red:#c8102e;--yel:#ffd400;--ink:#fff;--soft:#c9d4ff;--panel:#060b22e6;--edge:#2f6bff}
 *,:before,:after{box-sizing:border-box;min-width:0}
@@ -17,7 +18,7 @@ a{color:var(--yel)}a:focus-visible,button:focus-visible{outline:3px solid var(--
 p{margin:0 0 12px;max-width:62ch}
 h1,h2,h3{font-family:"Russo One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(40px,6.2vw,76px);transform:skewX(-8deg);text-shadow:0 4px 0 #000,0 0 30px #3d7bff}
-h2{font-size:clamp(30px,3.8vw,46px);color:var(--yel);transform:skewX(-8deg);text-shadow:3px 3px 0 #000;margin-bottom:16px}
+h2{font-size:clamp(30px,3.8vw,46px);hyphens:auto;overflow-wrap:break-word;color:var(--yel);transform:skewX(-8deg);text-shadow:3px 3px 0 #000;margin-bottom:16px}
 h3{font-size:21px;margin-bottom:4px}
 .w{position:relative;padding:0 max(4vw,16px,(100vw - 1240px)/2)}
 .note{background:#000;color:#fff;font-size:14px;padding:8px max(4vw,16px,(100vw - 1240px)/2)}
@@ -27,6 +28,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding-bloc
 header>a{color:#fff;filter:drop-shadow(0 0 10px #3d7bff)}header>a svg{width:150px;height:auto}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
 nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;color:#fff;text-decoration:none;font:700 italic 18px "Barlow Condensed",sans-serif;background:#00000055;border:2px solid #ffffff40;border-radius:999px}
+.lang-select{min-height:44px;padding:0 12px;font:700 italic 18px "Barlow Condensed",sans-serif;color:#fff;background:#00000055;border:2px solid #ffffff40;border-radius:999px}.lang-select option{color:#111}
 nav a:hover{background:var(--red);border-color:#fff}
 .hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px;align-items:center;padding-block:20px 10px}
 .hero p{font-size:19px;color:#e8edff;max-width:46ch;margin:22px 0}
@@ -87,7 +89,7 @@ footer svg{width:180px;color:#fff}footer p{margin:0}
 <div class="w">
 <header>
 <a href="#top" aria-label="AART home"><svg viewBox="112 34 804 304" aria-hidden="true"><use href="#logo" x="112" y="34" width="804" height="304"/></svg></a>
-<nav aria-label="Main"><a href="#products">Products</a><a href="#services">Services</a><a href="#start">Start racing</a><a href="#race">Races</a><a href="#tracks">Tracks</a><a href="#touch">Stay in touch</a></nav>
+<nav aria-label="Main"><a href="#products">Products</a><a href="#services">Services</a><a href="#start">Start racing</a><a href="#race">Races</a><a href="#tracks">Tracks</a><a href="#touch">Stay in touch</a><span data-lang-switch></span></nav>
 </header>
 <main id="top">
 <section class="hero">
