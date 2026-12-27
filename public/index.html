@@ -928,7 +928,7 @@
             <div style="padding: 2rem; background: rgba(99, 102, 241, 0.1); border-left: 4px solid var(--primary); border-radius: 8px;">
                 <h3 style="margin-top: 0; color: var(--primary);" data-i18n="adv_title">Key Advantages</h3>
                 <ul class="feature-list">
-                    <li data-i18n="adv_1"><strong>Lightest:</strong> At just 1.51g, Remora 1 is the lightest controller tested</li>
+                    <li data-i18n="adv_1"><strong>Lightest:</strong> Remora 3 weighs just 1g, and at 1.51g Remora 1.2 is the lightest controller tested</li>
                     <li data-i18n="adv_2"><strong>Smallest footprint:</strong> 380mm² PCB area - most compact design</li>
                     <li data-i18n="adv_3"><strong>Fastest starting:</strong> 6ms initial delay and 30ms to proper rotation</li>
                     <li data-i18n="adv_4"><strong>Lowest operating voltage:</strong> Starts reliably at just 1.2V, the lowest of any board</li>
@@ -1310,8 +1310,8 @@
             .catch(function(error) {
                 // products.json not present - using inline fallback data
                 productsData = [
-                    { id: "remora1", name: "Remora 1.2", price_gbp: 30, weight_grams: 1, images: ["Remora1_top.png", "Remora1_bot.png"], category: "speed_controller", description: "Double-sided speed controller board" },
-                    { id: "remora2", name: "Remora 2", price_gbp: 39.95, weight_grams: 3, images: ["Remora2_top.png", "Remora2_bot.png"], category: "speed_controller", description: "Single-sided speed controller board" },
+                    { id: "remora1", name: "Remora 1.2", price_gbp: 30, weight_grams: 1, dimensions_mm: [23.18, 16.32], images: ["Remora1_top.png", "Remora1_bot.png"], category: "speed_controller", description: "Double-sided speed controller board" },
+                    { id: "remora2", name: "Remora 2", price_gbp: 39.95, weight_grams: 3, dimensions_mm: [27.95, 20.19], images: ["Remora2_top.png", "Remora2_bot.png"], category: "speed_controller", description: "Single-sided speed controller board" },
                     { id: "remora3", name: "Remora 3", price_gbp: 49.95, weight_grams: 1, dimensions_mm: [22.45, 12.95], images: ["Remora3_top.jpg"], category: "speed_controller", description: "Double-sided, and our smallest and lightest board yet at just 1g. Pre-flashed with ESCape32. Pin pads for a programmer based on the WiFi Link design, coming soon" },
                     { id: "remora4", name: "Remora 4", price_gbp: 49.95, weight_grams: 2, images: ["Remora4_top.jpg"], category: "speed_controller", description: "Single-sided long speed controller board, pre-flashed with ESCape32. In independent back-to-back tests every motor completed a 200-lap run on it with no shutdowns, and the board ran noticeably cooler than the Remora 1.2. Pin pads for a programmer based on the WiFi Link design, coming soon" },
                     { id: "remorait", name: "Remora™ IT", price_gbp: 0, note: "Available exclusively from SLOT.IT", weight_grams: 1, images: [], category: "speed_controller", description: "Scale model racing eCom, exclusively distributed by SLOT.IT at their own pricing." },
@@ -1699,7 +1699,7 @@
                 perf_delay: 'Initial Delay (Start)', perf_rotation: 'Time to Proper Rotation',
                 perf_peak: 'Peak Current (Start)', val_nostart: 'Would not start',
                 adv_title: 'Key Advantages',
-                adv_1: '<strong>Lightest:</strong> At just 1.51g, Remora 1 is the lightest controller tested',
+                adv_1: '<strong>Lightest:</strong> Remora 3 weighs just 1g, and at 1.51g Remora 1.2 is the lightest controller tested',
                 adv_2: '<strong>Smallest footprint:</strong> 380mm² PCB area - most compact design',
                 adv_3: '<strong>Fastest starting:</strong> 6ms initial delay and 30ms to proper rotation',
                 adv_4: '<strong>Lowest operating voltage:</strong> Starts reliably at just 1.2V, the lowest of any board',
@@ -1783,7 +1783,7 @@
                 perf_delay: 'Retardo Inicial (Arranque)', perf_rotation: 'Tiempo hasta Rotación Correcta',
                 perf_peak: 'Corriente Pico (Arranque)', val_nostart: 'No arrancó',
                 adv_title: 'Ventajas Clave',
-                adv_1: '<strong>El más ligero:</strong> Con solo 1,51g, Remora 1 es el controlador más ligero probado',
+                adv_1: '<strong>El más ligero:</strong> La Remora 3 pesa solo 1g, y con 1,51g la Remora 1.2 es el controlador más ligero probado',
                 adv_2: '<strong>Menor huella:</strong> Área de PCB de 380mm² - diseño más compacto',
                 adv_3: '<strong>Arranque más rápido:</strong> 6ms de retardo inicial y 30ms hasta rotación correcta',
                 adv_4: '<strong>Tensión de operación más baja:</strong> Arranca de forma fiable a solo 1,2V, la más baja de cualquier placa',
@@ -1867,7 +1867,7 @@
                 perf_delay: 'Atraso Inicial (Partida)', perf_rotation: 'Tempo até Rotação Correta',
                 perf_peak: 'Corrente de Pico (Partida)', val_nostart: 'Não iniciou',
                 adv_title: 'Principais Vantagens',
-                adv_1: '<strong>O mais leve:</strong> Com apenas 1,51g, o Remora 1 é o controlador mais leve testado',
+                adv_1: '<strong>O mais leve:</strong> A Remora 3 pesa só 1g, e com 1,51g a Remora 1.2 é o controlador mais leve testado',
                 adv_2: '<strong>Menor pegada:</strong> Área de PCB de 380mm² - design mais compacto',
                 adv_3: '<strong>Partida mais rápida:</strong> Atraso inicial de 6ms e 30ms até rotação correta',
                 adv_4: '<strong>Menor tensão de operação:</strong> Parte de forma confiável com apenas 1,2V, a menor de qualquer placa',
@@ -1951,7 +1951,7 @@
                 perf_delay: 'Anfangsverzögerung (Start)', perf_rotation: 'Zeit bis zur korrekten Rotation',
                 perf_peak: 'Spitzenstrom (Start)', val_nostart: 'Startete nicht',
                 adv_title: 'Hauptvorteile',
-                adv_1: '<strong>Leichteste:</strong> Mit nur 1,51g ist der Remora 1 der leichteste getestete Regler',
+                adv_1: '<strong>Leichteste:</strong> Die Remora 3 wiegt nur 1g, und mit 1,51g ist die Remora 1.2 der leichteste getestete Regler',
                 adv_2: '<strong>Kleinste Fläche:</strong> 380mm² Platinenfläche - kompaktestes Design',
                 adv_3: '<strong>Schnellster Start:</strong> 6ms Anfangsverzögerung und 30ms bis zur korrekten Rotation',
                 adv_4: '<strong>Niedrigste Betriebsspannung:</strong> Startet zuverlässig bei nur 1,2V, niedriger als jede andere Platine',
@@ -2035,7 +2035,7 @@
                 perf_delay: 'Ritardo Iniziale (Avvio)', perf_rotation: 'Tempo alla Rotazione Corretta',
                 perf_peak: 'Corrente di Picco (Avvio)', val_nostart: 'Non si è avviato',
                 adv_title: 'Vantaggi Chiave',
-                adv_1: '<strong>Il più leggero:</strong> Con soli 1,51g, Remora 1 è il regolatore più leggero testato',
+                adv_1: '<strong>Il più leggero:</strong> La Remora 3 pesa appena 1g, e con 1,51g la Remora 1.2 è il regolatore più leggero testato',
                 adv_2: '<strong>Ingombro minore:</strong> Area PCB di 380mm² - design più compatto',
                 adv_3: '<strong>Avvio più rapido:</strong> Ritardo iniziale di 6ms e 30ms alla rotazione corretta',
                 adv_4: '<strong>Tensione operativa più bassa:</strong> Si avvia in modo affidabile a soli 1,2V, la più bassa di qualsiasi scheda',
@@ -2119,7 +2119,7 @@
                 perf_delay: 'Délai initial (démarrage)', perf_rotation: 'Temps jusqu\'à rotation correcte',
                 perf_peak: 'Courant de crête (démarrage)', val_nostart: 'Ne démarrait pas',
                 adv_title: 'Principaux avantages',
-                adv_1: '<strong>La plus légère :</strong> avec seulement 1,51 g, la Remora 1 est le variateur le plus léger testé',
+                adv_1: '<strong>La plus légère :</strong> la Remora 3 ne pèse que 1 g, et avec 1,51 g la Remora 1.2 est le variateur le plus léger testé',
                 adv_2: '<strong>La plus compacte :</strong> 380 mm² de circuit, le format le plus réduit',
                 adv_3: '<strong>Le démarrage le plus rapide :</strong> 6 ms de délai initial et 30 ms jusqu\'à rotation correcte',
                 adv_4: '<strong>La tension de fonctionnement la plus basse :</strong> démarre de façon fiable dès 1,2 V, plus bas que toute autre carte',
@@ -2203,7 +2203,7 @@
                 perf_delay: 'Počáteční zpoždění (rozběh)', perf_rotation: 'Čas do plné rotace',
                 perf_peak: 'Špičkový proud (rozběh)', val_nostart: 'Nerozběhl se',
                 adv_title: 'Hlavní výhody',
-                adv_1: '<strong>Nejlehčí:</strong> se svými 1,51 g je Remora 1 nejlehčí testovaný regulátor',
+                adv_1: '<strong>Nejlehčí:</strong> Remora 3 váží jen 1 g a se svými 1,51 g je Remora 1.2 nejlehčí testovaný regulátor',
                 adv_2: '<strong>Nejmenší rozměry:</strong> plocha desky 380 mm², nejkompaktnější návrh',
                 adv_3: '<strong>Nejrychlejší rozběh:</strong> počáteční zpoždění 6 ms a 30 ms do plné rotace',
                 adv_4: '<strong>Nejnižší provozní napětí:</strong> spolehlivě se rozběhne už od 1,2 V, níž než kterákoli jiná deska',
