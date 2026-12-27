@@ -5,7 +5,7 @@
       "name": "Remora 1.2",
       "description": "Double-sided speed controller board, pre-flashed with ESCape32. Works with motors from 2,000Kv to 22,500Kv+. Fully open: hardware and firmware",
       "price_gbp": 30,
-      "weight_grams": 1,
+      "weight_grams": 2,
       "dimensions_mm": [23.18, 16.32],
       "category": "speed_controller",
       "images": ["Remora1_top.png", "Remora1_bot.png"]
