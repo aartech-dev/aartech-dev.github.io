@@ -45,6 +45,8 @@
 "Required for the site to work. Always on.": "Für die Website nötig. Immer aktiv.",
 "Save Settings": "Einstellungen speichern",
 "Single-sided Remora Genesis board designed for the BSCRA brushless Genesis class. Drives 3,000Kv spec motors": "Einseitige Remora-Genesis-Platine für die bürstenlose BSCRA-Genesis-Klasse. Treibt 3.000-Kv-Einheitsmotoren",
+"Size: {0}": "Größe: {0}",
+"Double-sided, and our smallest and lightest board yet at just 1g. Pre-flashed with ESCape32. Pin pads for a programmer based on the WiFi Link design, coming soon": "Doppelseitig und unsere bisher kleinste und leichteste Platine, nur 1 g. Mit ESCape32 vorgeflasht. Lötpads für einen Programmierer auf Basis des WiFi Link, der bald kommt",
 "Single-sided long speed controller board, pre-flashed with ESCape32. In independent back-to-back tests every motor completed a 200-lap run on it with no shutdowns, and the board ran noticeably cooler than the Remora 1.2. Pin pads for a programmer based on the WiFi Link design, coming soon": "Einseitige lange Reglerplatine, mit ESCape32 vorgeflasht. In unabhängigen Vergleichstests schaffte jeder Motor darauf einen 200-Runden-Lauf ohne Abschaltung, und die Platine blieb deutlich kühler als die Remora 1.2. Lötpads für einen Programmierer auf Basis des WiFi Link, der bald kommt",
 "Single-sided speed controller board, innovation of Remora 1. Pre-flashed with ESCape32. Works with motors from 2,000Kv to 22,500Kv+": "Einseitige Reglerplatine, Weiterentwicklung der Remora 1. Mit ESCape32 vorgeflasht. Für Motoren von 2.000 Kv bis über 22.500 Kv",
 "Specifications": "Technische Daten",

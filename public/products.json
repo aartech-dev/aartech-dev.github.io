@@ -30,6 +30,16 @@
       "images": ["Remora2_top.png", "Remora2_bot.png"]
     },
     {
+      "id": "remora3",
+      "name": "Remora 3",
+      "description": "Double-sided, and our smallest and lightest board yet at just 1g. Pre-flashed with ESCape32. Pin pads for a programmer based on the WiFi Link design, coming soon",
+      "price_gbp": 49.95,
+      "weight_grams": 1,
+      "dimensions_mm": [22.45, 12.95],
+      "category": "speed_controller",
+      "images": ["Remora3_top.jpg"]
+    },
+    {
       "id": "remora4",
       "name": "Remora 4",
       "description": "Single-sided long speed controller board, pre-flashed with ESCape32. In independent back-to-back tests every motor completed a 200-lap run on it with no shutdowns, and the board ran noticeably cooler than the Remora 1.2. Pin pads for a programmer based on the WiFi Link design, coming soon",

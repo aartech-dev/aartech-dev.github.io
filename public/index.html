@@ -709,6 +709,7 @@
                 <ul class="feature-list">
                     <li data-i18n="esc_li1">Remora 1.2 - Double-sided board</li>
                     <li data-i18n="esc_li2">Remora 2 - Single-sided board</li>
+                    <li data-i18n="esc_li6">Remora 3 - Double-sided, smallest and lightest yet</li>
                     <li data-i18n="esc_li5">Remora 4 - Single-sided long board</li>
                     <li data-i18n="esc_li3">Remora 1/g - Genesis board (MidAmerica only)</li>
                     <li data-i18n="esc_li4">Remora IT - SLOT.IT exclusive</li>
@@ -1153,6 +1154,16 @@
                             <label for="remora2">Remora 2 (£39.95)</label>
                             <input type="number" class="quantity-input" id="remora2Qty" min="1" value="1" disabled>
                         </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="remora3" value="Remora 3">
+                            <label for="remora3">Remora 3 (£49.95)</label>
+                            <input type="number" class="quantity-input" id="remora3Qty" min="1" value="1" disabled>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="remora4" value="Remora 4">
+                            <label for="remora4">Remora 4 (£49.95)</label>
+                            <input type="number" class="quantity-input" id="remora4Qty" min="1" value="1" disabled>
+                        </div>
                     </div>
 
                     <h4 style="color: var(--primary); margin: 1.5rem 0 1rem; font-size: 1.1rem;" data-i18n="grp_wifi">WiFi Link Programmer</h4>
@@ -1301,6 +1312,7 @@
                 productsData = [
                     { id: "remora1", name: "Remora 1.2", price_gbp: 30, weight_grams: 1, images: ["Remora1_top.png", "Remora1_bot.png"], category: "speed_controller", description: "Double-sided speed controller board" },
                     { id: "remora2", name: "Remora 2", price_gbp: 39.95, weight_grams: 3, images: ["Remora2_top.png", "Remora2_bot.png"], category: "speed_controller", description: "Single-sided speed controller board" },
+                    { id: "remora3", name: "Remora 3", price_gbp: 49.95, weight_grams: 1, dimensions_mm: [22.45, 12.95], images: ["Remora3_top.jpg"], category: "speed_controller", description: "Double-sided, and our smallest and lightest board yet at just 1g. Pre-flashed with ESCape32. Pin pads for a programmer based on the WiFi Link design, coming soon" },
                     { id: "remora4", name: "Remora 4", price_gbp: 49.95, weight_grams: 2, images: ["Remora4_top.jpg"], category: "speed_controller", description: "Single-sided long speed controller board, pre-flashed with ESCape32. In independent back-to-back tests every motor completed a 200-lap run on it with no shutdowns, and the board ran noticeably cooler than the Remora 1.2. Pin pads for a programmer based on the WiFi Link design, coming soon" },
                     { id: "remorait", name: "Remora™ IT", price_gbp: 0, note: "Available exclusively from SLOT.IT", weight_grams: 1, images: [], category: "speed_controller", description: "Scale model racing eCom, exclusively distributed by SLOT.IT at their own pricing." },
                     { id: "wifilink", name: "WiFi Link", price_gbp: 27.50, weight_grams: 25, images: ["wifi-link.jpg"], category: "programmer", description: "Complete programmer for Remora" },
@@ -1327,6 +1339,15 @@
             return '<div class="product-images">' + imageHTML + '</div>';
         }
 
+        // "Size: 22.45 × 12.95 mm", with the numbers written the visitor's way (22,45 in German).
+        function sizeHTML(product) {
+            var d = product.dimensions_mm;
+            if (!d || !d.length) return '';
+            var lang = window.AART_LANG || 'en';
+            var txt = d.map(function(n) { return Number(n).toLocaleString(lang, { maximumFractionDigits: 2 }); }).join(' × ') + ' mm';
+            return '<p class="product-size">' + (window.aartT ? window.aartT('Size: {0}', txt) : 'Size: ' + txt) + '</p>';
+        }
+
         function renderSpeedControllers() {
             var speedControllers = [];
             for (var i = 0; i < productsData.length; i++) {
@@ -1346,7 +1367,7 @@
                     : (product.note ? '<p style="color: var(--text-muted); font-weight: 600; margin-bottom: 1rem;">' + product.note + '</p>' : '');
                 
                 var buttonHTML = '';
-                if (product.id === 'remora1' || product.id === 'remora2') {
+                if (product.id === 'remora1' || product.id === 'remora2' || product.id === 'remora3' || product.id === 'remora4') {
                     buttonHTML = '<a href="#ordering" class="button">Order Now</a>';
                 } else if (product.id === 'remora1g' || product.id === 'remorait') {
                     buttonHTML = '';
@@ -1359,6 +1380,7 @@
                     priceHTML +
                     renderProductImages(product.images) +
                     '<p>' + product.description + '</p>' +
+                    sizeHTML(product) +
                     buttonHTML +
                     '</div>';
             }
@@ -1648,7 +1670,7 @@
                 products_intro: 'We design and make speed controller boards (eComs) for brushless slot car motors. Remora 1.x is fully open, hardware and software; our other designs can be licensed so you can make your own. Every board runs open-source ESCape32 firmware. Guides and information are on our',
                 card_esc_title: 'Speed Controller Boards',
                 card_esc_desc: 'Electronic commutators (eComs) for brushless motors in slot cars. Fast, robust, and flexible.',
-                esc_li1: 'Remora 1.2 - Double-sided board', esc_li2: 'Remora 2 - Single-sided board', esc_li5: 'Remora 4 - Single-sided long board',
+                esc_li1: 'Remora 1.2 - Double-sided board', esc_li2: 'Remora 2 - Single-sided board', esc_li6: 'Remora 3 - Double-sided, smallest and lightest yet', esc_li5: 'Remora 4 - Single-sided long board',
                 esc_li3: 'Remora 1/g - Genesis board (MidAmerica only)', esc_li4: 'Remora IT - SLOT.IT exclusive',
                 card_wifi_title: 'WiFi Link Programmer',
                 card_wifi_desc: 'Essential tool for programming and configuring your Remora boards.',
@@ -1732,7 +1754,7 @@
                 products_intro: 'Diseñamos y fabricamos placas controladoras de velocidad (eComs) para motores brushless de slot. La Remora 1.x es totalmente abierta, hardware y software; nuestros otros diseños se pueden obtener bajo licencia para fabricar los suyos. Todas las placas usan el firmware de código abierto ESCape32. Encontrará guías e información en nuestra',
                 card_esc_title: 'Placas Controladoras de Velocidad',
                 card_esc_desc: 'Conmutadores electrónicos (eComs) para motores sin escobillas en coches de ranura. Rápidos, robustos y flexibles.',
-                esc_li1: 'Remora 1.2 - Placa de doble cara', esc_li2: 'Remora 2 - Placa de una cara', esc_li5: 'Remora 4 - Placa larga de una cara',
+                esc_li1: 'Remora 1.2 - Placa de doble cara', esc_li2: 'Remora 2 - Placa de una cara', esc_li6: 'Remora 3 - Doble cara, la más pequeña y ligera hasta ahora', esc_li5: 'Remora 4 - Placa larga de una cara',
                 esc_li3: 'Remora 1/g - Placa Genesis (solo MidAmerica)', esc_li4: 'Remora IT - Exclusivo SLOT.IT',
                 card_wifi_title: 'Programador WiFi Link',
                 card_wifi_desc: 'Herramienta esencial para programar y configurar sus placas Remora.',
@@ -1816,7 +1838,7 @@
                 products_intro: 'Projetamos e fabricamos placas controladoras de velocidade (eComs) para motores brushless de slot. A Remora 1.x é totalmente aberta, hardware e software; nossos outros projetos podem ser licenciados para você fabricar os seus. Todas as placas usam o firmware de código aberto ESCape32. Guias e informações estão na nossa',
                 card_esc_title: 'Placas Controladoras de Velocidade',
                 card_esc_desc: 'Comutadores eletrônicos (eComs) para motores brushless em slot cars. Rápidos, robustos e flexíveis.',
-                esc_li1: 'Remora 1.2 - Placa de dupla face', esc_li2: 'Remora 2 - Placa de face única', esc_li5: 'Remora 4 - Placa longa de face única',
+                esc_li1: 'Remora 1.2 - Placa de dupla face', esc_li2: 'Remora 2 - Placa de face única', esc_li6: 'Remora 3 - Dupla face, a menor e mais leve até agora', esc_li5: 'Remora 4 - Placa longa de face única',
                 esc_li3: 'Remora 1/g - Placa Genesis (apenas MidAmerica)', esc_li4: 'Remora IT - Exclusivo SLOT.IT',
                 card_wifi_title: 'Programador WiFi Link',
                 card_wifi_desc: 'Ferramenta essencial para programar e configurar suas placas Remora.',
@@ -1900,7 +1922,7 @@
                 products_intro: 'Wir entwickeln und fertigen Reglerplatinen (eComs) für bürstenlose Slotcar-Motoren. Die Remora 1.x ist vollständig offen, Hardware und Software; unsere anderen Designs gibt es in Lizenz zum Selbstbauen. Alle Platinen laufen mit der Open-Source-Firmware ESCape32. Anleitungen und Informationen finden Sie in unserem',
                 card_esc_title: 'Drehzahlregler-Platinen',
                 card_esc_desc: 'Elektronische Kommutatoren (eComs) für bürstenlose Motoren in Slotcars. Schnell, robust und flexibel.',
-                esc_li1: 'Remora 1.2 - Doppelseitige Platine', esc_li2: 'Remora 2 - Einseitige Platine', esc_li5: 'Remora 4 - Einseitige lange Platine',
+                esc_li1: 'Remora 1.2 - Doppelseitige Platine', esc_li2: 'Remora 2 - Einseitige Platine', esc_li6: 'Remora 3 - Doppelseitig, die bisher kleinste und leichteste', esc_li5: 'Remora 4 - Einseitige lange Platine',
                 esc_li3: 'Remora 1/g - Genesis-Platine (nur MidAmerica)', esc_li4: 'Remora IT - SLOT.IT-Exklusiv',
                 card_wifi_title: 'WiFi Link Programmierer',
                 card_wifi_desc: 'Unverzichtbares Werkzeug zum Programmieren und Konfigurieren Ihrer Remora-Platinen.',
@@ -1984,7 +2006,7 @@
                 products_intro: 'Progettiamo e produciamo schede regolatore (eCom) per motori brushless di slot car. La Remora 1.x è completamente aperta, hardware e software; gli altri nostri progetti si possono avere su licenza per costruirli da sé. Tutte le schede usano il firmware open source ESCape32. Guide e informazioni sono sul nostro',
                 card_esc_title: 'Schede Regolatori di Velocità',
                 card_esc_desc: 'Commutatori elettronici (eCom) per motori brushless in slot car. Veloci, robusti e flessibili.',
-                esc_li1: 'Remora 1.2 - Scheda doppia faccia', esc_li2: 'Remora 2 - Scheda singola faccia', esc_li5: 'Remora 4 - Scheda lunga singola faccia',
+                esc_li1: 'Remora 1.2 - Scheda doppia faccia', esc_li2: 'Remora 2 - Scheda singola faccia', esc_li6: 'Remora 3 - Doppia faccia, la più piccola e leggera finora', esc_li5: 'Remora 4 - Scheda lunga singola faccia',
                 esc_li3: 'Remora 1/g - Scheda Genesis (solo MidAmerica)', esc_li4: 'Remora IT - Esclusiva SLOT.IT',
                 card_wifi_title: 'Programmatore WiFi Link',
                 card_wifi_desc: 'Strumento essenziale per programmare e configurare le schede Remora.',
@@ -2068,7 +2090,7 @@
                 products_intro: 'Nous concevons et fabriquons des cartes variateurs (eComs) pour moteurs brushless de slot car. La Remora 1.x est entièrement ouverte, matériel et logiciel ; nos autres modèles sont disponibles sous licence pour fabriquer les vôtres. Toutes les cartes utilisent le firmware open source ESCape32. Guides et informations sur notre',
                 card_esc_title: 'Cartes variateurs',
                 card_esc_desc: 'Commutateurs électroniques (eComs) pour moteurs brushless de slot car. Rapides, robustes et polyvalents.',
-                esc_li1: 'Remora 1.2 - carte double face', esc_li2: 'Remora 2 - carte simple face', esc_li5: 'Remora 4 - carte longue simple face',
+                esc_li1: 'Remora 1.2 - carte double face', esc_li2: 'Remora 2 - carte simple face', esc_li6: 'Remora 3 - double face, la plus petite et la plus légère à ce jour', esc_li5: 'Remora 4 - carte longue simple face',
                 esc_li3: 'Remora 1/g - carte Genesis (MidAmerica uniquement)', esc_li4: 'Remora IT - exclusivité SLOT.IT',
                 card_wifi_title: 'Programmateur WiFi Link',
                 card_wifi_desc: 'L\'outil indispensable pour programmer et régler vos cartes Remora.',
@@ -2152,7 +2174,7 @@
                 products_intro: 'Navrhujeme a vyrábíme desky regulátorů (eComy) pro bezkartáčové motory autodráhových aut. Remora 1.x je zcela otevřená, hardware i software; ostatní naše návrhy lze získat v licenci a vyrobit si vlastní. Všechny desky používají open-source firmware ESCape32. Návody a informace najdete na našem',
                 card_esc_title: 'Desky regulátorů',
                 card_esc_desc: 'Elektronické komutátory (eComy) pro bezkartáčové motory v autodráhových autech. Rychlé, odolné a všestranné.',
-                esc_li1: 'Remora 1.2 - oboustranná deska', esc_li2: 'Remora 2 - jednostranná deska', esc_li5: 'Remora 4 - jednostranná dlouhá deska',
+                esc_li1: 'Remora 1.2 - oboustranná deska', esc_li2: 'Remora 2 - jednostranná deska', esc_li6: 'Remora 3 - oboustranná, dosud nejmenší a nejlehčí', esc_li5: 'Remora 4 - jednostranná dlouhá deska',
                 esc_li3: 'Remora 1/g - deska Genesis (jen u MidAmerica)', esc_li4: 'Remora IT - exkluzivně pro SLOT.IT',
                 card_wifi_title: 'Programátor WiFi Link',
                 card_wifi_desc: 'Nezbytný nástroj pro programování a nastavení desek Remora.',
