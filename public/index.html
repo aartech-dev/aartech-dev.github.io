@@ -2288,7 +2288,7 @@
             } catch (e) {}
 
             // Text outside this table is translated by i18n.js when the page loads, so reload on a change.
-            if (window.AART_LANG && window.AART_LANG !== lang) location.reload();
+            if (window.AART_LANG && window.AART_LANG !== lang) { (window.aartReload || function () { location.reload(); })(); return; }
 
             // Update active button
             document.querySelectorAll('.lang-btn').forEach(function(btn) {

@@ -23,6 +23,41 @@
     window.AART_LANG = lang;
     document.documentElement.lang = lang;
 
+    // Changing language reloads the page. Remember what was in view (the nearest element with an id,
+    // and how far down the screen it sat) so the reloaded page comes back to the same place, even
+    // though its text, photos and products take a moment to arrive and change the page's height.
+    const PLACE = "aart-lang-place";
+    function reloadKeepingPlace() {
+        try {
+            let el = document.elementFromPoint(innerWidth / 2, Math.min(120, innerHeight / 3));
+            while (el && el !== document.body && !el.id) el = el.parentElement;
+            const id = el && el !== document.body ? el.id : "";
+            sessionStorage.setItem(PLACE, JSON.stringify({ path: location.pathname + location.search + location.hash, id,
+                top: id ? el.getBoundingClientRect().top : 0, y: scrollY }));
+        } catch { /* best effort */ }
+        location.reload();
+    }
+    window.aartReload = reloadKeepingPlace;
+    (() => {
+        let place = null;
+        try { place = JSON.parse(sessionStorage.getItem(PLACE)); sessionStorage.removeItem(PLACE); } catch { /* none */ }
+        if (!place || place.path !== location.pathname + location.search + location.hash) return;
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        let stop = false;
+        const quit = () => { stop = true; };
+        ["wheel", "touchstart", "keydown", "mousedown"].forEach(e => addEventListener(e, quit, { once: true, passive: true }));
+        const put = () => {
+            if (stop) return;
+            const el = place.id && document.getElementById(place.id);
+            scrollTo(0, el ? el.getBoundingClientRect().top + scrollY - place.top : place.y);
+        };
+        const later = () => [0, 300, 900, 1800].forEach(ms => setTimeout(put, ms));
+        document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", later) : later();
+        addEventListener("load", later);
+        document.addEventListener("aart-lang", later);
+        setTimeout(() => { if ("scrollRestoration" in history) history.scrollRestoration = "auto"; }, 4000);
+    })();
+
     const norm = s => s.replace(/\s+/g, " ").trim();
     const BLOCK = new Set("P,LI,TD,TH,DT,DD,H1,H2,H3,H4,H5,H6,FIGCAPTION,CAPTION,LABEL,BUTTON,A,OPTION,SUMMARY,LEGEND,SPAN,DIV,EM,STRONG,B,SMALL,TEXT,TSPAN,TITLE".split(","));
     const isBlock = el => BLOCK.has(el.tagName.toUpperCase());
@@ -85,7 +120,7 @@
             sel.setAttribute("aria-label", "Language");
             sel.setAttribute("translate", "no");
             sel.innerHTML = Object.entries(LANGS).map(([c, n]) => `<option value="${c}"${c === lang ? " selected" : ""}>${n}</option>`).join("");
-            sel.addEventListener("change", () => { try { localStorage.setItem(KEY, sel.value); } catch { /* best effort */ } location.reload(); });
+            sel.addEventListener("change", () => { try { localStorage.setItem(KEY, sel.value); } catch { /* best effort */ } reloadKeepingPlace(); });
             box.append(sel);
         });
     }
