@@ -699,7 +699,7 @@
     <section id="products">
         <h2><span class="gradient-text" data-i18n="sec_products">Our Products</span></h2>
         <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; color: var(--text-muted);">
-            <span data-i18n="products_intro">We design and manufacture open-source speed controller boards (eComs) for slot car brushless motors. All hardware designs and information are available on our</span> <a href="https://github.com/aartech-dev/slot-car-ecom/wiki/Getting-Started" style="color: var(--primary);">wiki</a>.
+            <span data-i18n="products_intro">We design and make speed controller boards (eComs) for brushless slot car motors. Remora 1.x is fully open, hardware and software; our other designs can be licensed so you can make your own. Every board runs open-source ESCape32 firmware. Guides and information are on our</span> <a href="https://github.com/aartech-dev/slot-car-ecom/wiki/Getting-Started" style="color: var(--primary);">wiki</a>.
         </p>
 
         <div class="product-grid">
@@ -718,10 +718,10 @@
                 <h3 data-i18n="card_wifi_title">WiFi Link Programmer</h3>
                 <p data-i18n="card_wifi_desc">Essential tool for programming and configuring your Remora boards.</p>
                 <ul class="feature-list">
-                    <li data-i18n="wifi_li1">Programs Remora 1.2 and Remora 2</li>
+                    <li data-i18n="wifi_li1">Programs Remora 1, Remora 2, Remora IT (Slot.it) and the MidAmerica Trixie</li>
                     <li data-i18n="wifi_li2">Set all eCom parameters wirelessly</li>
                     <li data-i18n="wifi_li3">Complete kit or individual parts</li>
-                    <li data-i18n="wifi_li4">One programmer serves all boards</li>
+                    <li data-i18n="wifi_li4">Remora 3 and 4: a programmer based on this design is coming</li>
                 </ul>
             </div>
 
@@ -752,7 +752,7 @@
         <div style="max-width: 800px; margin: 3rem auto; text-align: center;">
             <h3 data-i18n="oss_title">Open Source Technology</h3>
             <p style="color: var(--text-muted); margin: 1rem 0 2rem;">
-                <span data-i18n="oss_desc">All hardware designs are open source. Firmware uses ESCape32 - exceptional code for Electronic Speed Controllers.</span>
+                <span data-i18n="oss_desc">Remora 1.x is open hardware: every design file is public. Our other boards are available under licence to make your own. All of them run ESCape32, open-source firmware and exceptional code for electronic speed controllers.</span>
             </p>
             <a href="https://github.com/aartech-dev/slot-car-ecom" class="button" style="margin-right: 1rem;" data-i18n="btn_github">GitHub Repository</a>
             <a href="https://github.com/aartech-dev/slot-car-ecom/wiki" class="button" data-i18n="btn_wiki">View Wiki</a>
@@ -929,7 +929,7 @@
                     <li data-i18n="adv_1"><strong>Lightest:</strong> At just 1.51g, Remora 1 is the lightest controller tested</li>
                     <li data-i18n="adv_2"><strong>Smallest footprint:</strong> 380mm² PCB area - most compact design</li>
                     <li data-i18n="adv_3"><strong>Fastest starting:</strong> 6ms initial delay and 30ms to proper rotation</li>
-                    <li data-i18n="adv_4"><strong>Lowest operating voltage:</strong> Starts reliably at just 1.5V</li>
+                    <li data-i18n="adv_4"><strong>Lowest operating voltage:</strong> Starts reliably at just 1.2V, the lowest of any board</li>
                     <li data-i18n="adv_5"><strong>Best efficiency:</strong> Lower no-load current and superior MOSFET resistance (1.2mΩ)</li>
                     <li data-i18n="adv_6"><strong>Most controlled start:</strong> 14A peak current vs 20A+ for competitors</li>
                 </ul>
@@ -1300,7 +1300,7 @@
                 productsData = [
                     { id: "remora1", name: "Remora 1.2", price_gbp: 30, weight_grams: 1, images: ["Remora1_top.png", "Remora1_bot.png"], category: "speed_controller", description: "Double-sided speed controller board" },
                     { id: "remora2", name: "Remora 2", price_gbp: 39.95, weight_grams: 3, images: ["Remora2_top.png", "Remora2_bot.png"], category: "speed_controller", description: "Single-sided speed controller board" },
-                    { id: "remora4", name: "Remora 4", price_gbp: 49.95, weight_grams: 3, images: ["Remora4_top.jpg"], category: "speed_controller", description: "Long speed controller board, pre-flashed with ESCape32. In independent back-to-back tests every motor completed a 200-lap run on it with no shutdowns, and the board ran noticeably cooler than the Remora 1.2" },
+                    { id: "remora4", name: "Remora 4", price_gbp: 49.95, weight_grams: 2, images: ["Remora4_top.jpg"], category: "speed_controller", description: "Single-sided long speed controller board, pre-flashed with ESCape32. In independent back-to-back tests every motor completed a 200-lap run on it with no shutdowns, and the board ran noticeably cooler than the Remora 1.2. Pin pads for a programmer based on the WiFi Link design, coming soon" },
                     { id: "remorait", name: "Remora™ IT", price_gbp: 0, note: "Available exclusively from SLOT.IT", weight_grams: 1, images: [], category: "speed_controller", description: "Scale model racing eCom, exclusively distributed by SLOT.IT at their own pricing." },
                     { id: "wifilink", name: "WiFi Link", price_gbp: 27.50, weight_grams: 25, images: ["wifi-link.jpg"], category: "programmer", description: "Complete programmer for Remora" },
                     { id: "wifilink_clamp", name: "WiFi Link Clamp", price_gbp: 5, weight_grams: 10, images: ["clamp.jpg"], category: "programmer_part", description: "Replacement clamp" },
@@ -1644,15 +1644,15 @@
                 hero_sub: 'The home of the Remora Electronic Commutators (eCom) for slot car brushless motors and cutting-edge racing technology',
                 hero_cta: 'Explore Our Products',
                 sec_products: 'Our Products',
-                products_intro: 'We design and manufacture open-source speed controller boards (eComs) for slot car brushless motors. All hardware designs and information are available on our',
+                products_intro: 'We design and make speed controller boards (eComs) for brushless slot car motors. Remora 1.x is fully open, hardware and software; our other designs can be licensed so you can make your own. Every board runs open-source ESCape32 firmware. Guides and information are on our',
                 card_esc_title: 'Speed Controller Boards',
                 card_esc_desc: 'Electronic commutators (eComs) for brushless motors in slot cars. Fast, robust, and flexible.',
                 esc_li1: 'Remora 1.2 - Double-sided board', esc_li2: 'Remora 2 - Single-sided board',
                 esc_li3: 'Remora 1/g - Genesis board (MidAmerica only)', esc_li4: 'Remora IT - SLOT.IT exclusive',
                 card_wifi_title: 'WiFi Link Programmer',
                 card_wifi_desc: 'Essential tool for programming and configuring your Remora boards.',
-                wifi_li1: 'Programs Remora 1.2 and Remora 2', wifi_li2: 'Set all eCom parameters wirelessly',
-                wifi_li3: 'Complete kit or individual parts', wifi_li4: 'One programmer serves all boards',
+                wifi_li1: 'Programs Remora 1, Remora 2, Remora IT (Slot.it) and the MidAmerica Trixie', wifi_li2: 'Set all eCom parameters wirelessly',
+                wifi_li3: 'Complete kit or individual parts', wifi_li4: 'Remora 3 and 4: a programmer based on this design is coming',
                 card_motor_desc: 'High-performance brushless motors for competitive slot car racing.',
                 motor_li2: 'Proven in eurosport racing', motor_li3: 'Runs perfectly with Remora 1.2',
                 sec_remora: 'Remora Speed Controller Boards',
@@ -1660,7 +1660,7 @@
                 remora_intro_bold: 'Fastest, cheapest, most robust, and most flexible',
                 remora_intro2: 'speed controllers for slot car brushless motors.',
                 oss_title: 'Open Source Technology',
-                oss_desc: 'All hardware designs are open source. Firmware uses ESCape32 - exceptional code for Electronic Speed Controllers.',
+                oss_desc: 'Remora 1.x is open hardware: every design file is public. Our other boards are available under licence to make your own. All of them run ESCape32, open-source firmware and exceptional code for electronic speed controllers.',
                 btn_github: 'GitHub Repository', btn_wiki: 'View Wiki',
                 sec_comparison: 'Performance Comparison',
                 comparison_intro: 'Independent testing comparing Remora 1 against competitor speed controller boards. All tests performed with a 3000Kv motor under identical conditions.',
@@ -1679,7 +1679,7 @@
                 adv_1: '<strong>Lightest:</strong> At just 1.51g, Remora 1 is the lightest controller tested',
                 adv_2: '<strong>Smallest footprint:</strong> 380mm² PCB area - most compact design',
                 adv_3: '<strong>Fastest starting:</strong> 6ms initial delay and 30ms to proper rotation',
-                adv_4: '<strong>Lowest operating voltage:</strong> Starts reliably at just 1.5V',
+                adv_4: '<strong>Lowest operating voltage:</strong> Starts reliably at just 1.2V, the lowest of any board',
                 adv_5: '<strong>Best efficiency:</strong> Lower no-load current and superior MOSFET resistance (1.2mΩ)',
                 adv_6: '<strong>Most controlled start:</strong> 14A peak current vs 20A+ for competitors',
                 adv_note: 'Note: All testing performed independently with identical 3000Kv motor and flywheel configuration. Results demonstrate consistent superior performance across multiple metrics.',
@@ -1728,15 +1728,15 @@
                 hero_sub: 'El hogar de los Conmutadores Electrónicos Remora (eCom) para motores sin escobillas de coches de ranura y tecnología de carreras de vanguardia',
                 hero_cta: 'Explorar Nuestros Productos',
                 sec_products: 'Nuestros Productos',
-                products_intro: 'Diseñamos y fabricamos placas controladoras de velocidad de código abierto (eComs) para motores sin escobillas de coches de ranura. Todos los diseños de hardware e información están disponibles en nuestra',
+                products_intro: 'Diseñamos y fabricamos placas controladoras de velocidad (eComs) para motores brushless de slot. La Remora 1.x es totalmente abierta, hardware y software; nuestros otros diseños se pueden obtener bajo licencia para fabricar los suyos. Todas las placas usan el firmware de código abierto ESCape32. Encontrará guías e información en nuestra',
                 card_esc_title: 'Placas Controladoras de Velocidad',
                 card_esc_desc: 'Conmutadores electrónicos (eComs) para motores sin escobillas en coches de ranura. Rápidos, robustos y flexibles.',
                 esc_li1: 'Remora 1.2 - Placa de doble cara', esc_li2: 'Remora 2 - Placa de una cara',
                 esc_li3: 'Remora 1/g - Placa Genesis (solo MidAmerica)', esc_li4: 'Remora IT - Exclusivo SLOT.IT',
                 card_wifi_title: 'Programador WiFi Link',
                 card_wifi_desc: 'Herramienta esencial para programar y configurar sus placas Remora.',
-                wifi_li1: 'Programa Remora 1.2 y Remora 2', wifi_li2: 'Configure todos los parámetros del eCom de forma inalámbrica',
-                wifi_li3: 'Kit completo o piezas individuales', wifi_li4: 'Un programador para todas las placas',
+                wifi_li1: 'Programa Remora 1, Remora 2, Remora IT (Slot.it) y la Trixie de MidAmerica', wifi_li2: 'Configure todos los parámetros del eCom de forma inalámbrica',
+                wifi_li3: 'Kit completo o piezas individuales', wifi_li4: 'Remora 3 y 4: pronto, un programador basado en este diseño',
                 card_motor_desc: 'Motores sin escobillas de alto rendimiento para carreras competitivas de coches de ranura.',
                 motor_li2: 'Probado en carreras eurosport', motor_li3: 'Funciona perfectamente con Remora 1.2',
                 sec_remora: 'Placas Controladoras de Velocidad Remora',
@@ -1744,7 +1744,7 @@
                 remora_intro_bold: 'Los más rápidos, económicos, robustos y flexibles',
                 remora_intro2: 'controladores de velocidad para motores sin escobillas de coches de ranura.',
                 oss_title: 'Tecnología de Código Abierto',
-                oss_desc: 'Todos los diseños de hardware son de código abierto. El firmware utiliza ESCape32 - código excepcional para Controladores Electrónicos de Velocidad.',
+                oss_desc: 'La Remora 1.x es hardware abierto: todos sus archivos de diseño son públicos. Nuestras otras placas se pueden obtener bajo licencia para fabricar las suyas. Todas usan ESCape32, firmware de código abierto y un código excepcional para controladores electrónicos de velocidad.',
                 btn_github: 'Repositorio GitHub', btn_wiki: 'Ver Wiki',
                 sec_comparison: 'Comparativa de Rendimiento',
                 comparison_intro: 'Pruebas independientes comparando Remora 1 con placas competidoras. Todas las pruebas realizadas con un motor de 3000Kv en condiciones idénticas.',
@@ -1763,7 +1763,7 @@
                 adv_1: '<strong>El más ligero:</strong> Con solo 1,51g, Remora 1 es el controlador más ligero probado',
                 adv_2: '<strong>Menor huella:</strong> Área de PCB de 380mm² - diseño más compacto',
                 adv_3: '<strong>Arranque más rápido:</strong> 6ms de retardo inicial y 30ms hasta rotación correcta',
-                adv_4: '<strong>Tensión de operación más baja:</strong> Arranca de forma fiable a solo 1,5V',
+                adv_4: '<strong>Tensión de operación más baja:</strong> Arranca de forma fiable a solo 1,2V, la más baja de cualquier placa',
                 adv_5: '<strong>Mejor eficiencia:</strong> Menor corriente en vacío y resistencia MOSFET superior (1,2mΩ)',
                 adv_6: '<strong>Arranque más controlado:</strong> 14A de corriente pico frente a 20A+ de la competencia',
                 adv_note: 'Nota: Todas las pruebas realizadas de forma independiente con motor y volante de 3000Kv idénticos. Los resultados demuestran un rendimiento superior consistente en múltiples métricas.',
@@ -1812,15 +1812,15 @@
                 hero_sub: 'O lar dos Comutadores Eletrônicos Remora (eCom) para motores brushless de slot car e tecnologia de corrida de ponta',
                 hero_cta: 'Explorar Nossos Produtos',
                 sec_products: 'Nossos Produtos',
-                products_intro: 'Projetamos e fabricamos placas controladoras de velocidade de código aberto (eComs) para motores brushless de slot car. Todos os projetos de hardware e informações estão disponíveis em nossa',
+                products_intro: 'Projetamos e fabricamos placas controladoras de velocidade (eComs) para motores brushless de slot. A Remora 1.x é totalmente aberta, hardware e software; nossos outros projetos podem ser licenciados para você fabricar os seus. Todas as placas usam o firmware de código aberto ESCape32. Guias e informações estão na nossa',
                 card_esc_title: 'Placas Controladoras de Velocidade',
                 card_esc_desc: 'Comutadores eletrônicos (eComs) para motores brushless em slot cars. Rápidos, robustos e flexíveis.',
                 esc_li1: 'Remora 1.2 - Placa de dupla face', esc_li2: 'Remora 2 - Placa de face única',
                 esc_li3: 'Remora 1/g - Placa Genesis (apenas MidAmerica)', esc_li4: 'Remora IT - Exclusivo SLOT.IT',
                 card_wifi_title: 'Programador WiFi Link',
                 card_wifi_desc: 'Ferramenta essencial para programar e configurar suas placas Remora.',
-                wifi_li1: 'Programa Remora 1.2 e Remora 2', wifi_li2: 'Configure todos os parâmetros do eCom sem fio',
-                wifi_li3: 'Kit completo ou peças individuais', wifi_li4: 'Um programador serve a todas as placas',
+                wifi_li1: 'Programa Remora 1, Remora 2, Remora IT (Slot.it) e a Trixie da MidAmerica', wifi_li2: 'Configure todos os parâmetros do eCom sem fio',
+                wifi_li3: 'Kit completo ou peças individuais', wifi_li4: 'Remora 3 e 4: em breve, um programador baseado neste projeto',
                 card_motor_desc: 'Motores brushless de alto desempenho para corridas competitivas de slot car.',
                 motor_li2: 'Comprovado em corridas eurosport', motor_li3: 'Funciona perfeitamente com Remora 1.2',
                 sec_remora: 'Placas Controladoras de Velocidade Remora',
@@ -1828,7 +1828,7 @@
                 remora_intro_bold: 'Os mais rápidos, baratos, robustos e flexíveis',
                 remora_intro2: 'controladores de velocidade para motores brushless de slot car.',
                 oss_title: 'Tecnologia de Código Aberto',
-                oss_desc: 'Todos os projetos de hardware são de código aberto. O firmware usa ESCape32 - código excepcional para Controladores Eletrônicos de Velocidade.',
+                oss_desc: 'A Remora 1.x é hardware aberto: todos os arquivos de projeto são públicos. Nossas outras placas podem ser licenciadas para você fabricar as suas. Todas rodam o ESCape32, firmware de código aberto e um código excepcional para controladores eletrônicos de velocidade.',
                 btn_github: 'Repositório GitHub', btn_wiki: 'Ver Wiki',
                 sec_comparison: 'Comparativo de Desempenho',
                 comparison_intro: 'Testes independentes comparando o Remora 1 com placas concorrentes. Todos os testes realizados com um motor de 3000Kv em condições idênticas.',
@@ -1847,7 +1847,7 @@
                 adv_1: '<strong>O mais leve:</strong> Com apenas 1,51g, o Remora 1 é o controlador mais leve testado',
                 adv_2: '<strong>Menor pegada:</strong> Área de PCB de 380mm² - design mais compacto',
                 adv_3: '<strong>Partida mais rápida:</strong> Atraso inicial de 6ms e 30ms até rotação correta',
-                adv_4: '<strong>Menor tensão de operação:</strong> Parte de forma confiável com apenas 1,5V',
+                adv_4: '<strong>Menor tensão de operação:</strong> Parte de forma confiável com apenas 1,2V, a menor de qualquer placa',
                 adv_5: '<strong>Melhor eficiência:</strong> Menor corrente em vazio e resistência MOSFET superior (1,2mΩ)',
                 adv_6: '<strong>Partida mais controlada:</strong> 14A de corrente de pico vs 20A+ dos concorrentes',
                 adv_note: 'Nota: Todos os testes realizados independentemente com motor e volante de 3000Kv idênticos. Os resultados demonstram desempenho superior consistente em múltiplas métricas.',
@@ -1896,15 +1896,15 @@
                 hero_sub: 'Das Zuhause der Remora Elektronischen Kommutatoren (eCom) für bürstenlose Motoren in Slotcars und modernste Renntechnologie',
                 hero_cta: 'Unsere Produkte Entdecken',
                 sec_products: 'Unsere Produkte',
-                products_intro: 'Wir entwickeln und fertigen Open-Source-Drehzahlregler-Platinen (eComs) für bürstenlose Slotcar-Motoren. Alle Hardware-Designs und Informationen sind in unserem verfügbar',
+                products_intro: 'Wir entwickeln und fertigen Reglerplatinen (eComs) für bürstenlose Slotcar-Motoren. Die Remora 1.x ist vollständig offen, Hardware und Software; unsere anderen Designs gibt es in Lizenz zum Selbstbauen. Alle Platinen laufen mit der Open-Source-Firmware ESCape32. Anleitungen und Informationen finden Sie in unserem',
                 card_esc_title: 'Drehzahlregler-Platinen',
                 card_esc_desc: 'Elektronische Kommutatoren (eComs) für bürstenlose Motoren in Slotcars. Schnell, robust und flexibel.',
                 esc_li1: 'Remora 1.2 - Doppelseitige Platine', esc_li2: 'Remora 2 - Einseitige Platine',
                 esc_li3: 'Remora 1/g - Genesis-Platine (nur MidAmerica)', esc_li4: 'Remora IT - SLOT.IT-Exklusiv',
                 card_wifi_title: 'WiFi Link Programmierer',
                 card_wifi_desc: 'Unverzichtbares Werkzeug zum Programmieren und Konfigurieren Ihrer Remora-Platinen.',
-                wifi_li1: 'Programmiert Remora 1.2 und Remora 2', wifi_li2: 'Alle eCom-Parameter kabellos einstellen',
-                wifi_li3: 'Komplettes Kit oder Einzelteile', wifi_li4: 'Ein Programmierer für alle Platinen',
+                wifi_li1: 'Programmiert Remora 1, Remora 2, Remora IT (Slot.it) und die Trixie von MidAmerica', wifi_li2: 'Alle eCom-Parameter kabellos einstellen',
+                wifi_li3: 'Komplettes Kit oder Einzelteile', wifi_li4: 'Remora 3 und 4: ein Programmierer auf dieser Basis kommt bald',
                 card_motor_desc: 'Hochleistungs-Bürstenlosmotoren für kompetitives Slotcar-Rennen.',
                 motor_li2: 'Bewährt im Eurosport-Rennen', motor_li3: 'Funktioniert perfekt mit Remora 1.2',
                 sec_remora: 'Remora Drehzahlregler-Platinen',
@@ -1912,7 +1912,7 @@
                 remora_intro_bold: 'Schnellste, günstigste, robusteste und flexibelste',
                 remora_intro2: 'Drehzahlregler für bürstenlose Slotcar-Motoren.',
                 oss_title: 'Open-Source-Technologie',
-                oss_desc: 'Alle Hardware-Designs sind Open Source. Die Firmware verwendet ESCape32 - außergewöhnlicher Code für elektronische Drehzahlregler.',
+                oss_desc: 'Die Remora 1.x ist offene Hardware: Alle Konstruktionsdateien sind öffentlich. Unsere anderen Platinen gibt es in Lizenz zum Selbstbauen. Alle laufen mit ESCape32, außergewöhnlichem Open-Source-Code für elektronische Drehzahlregler.',
                 btn_github: 'GitHub-Repository', btn_wiki: 'Wiki ansehen',
                 sec_comparison: 'Leistungsvergleich',
                 comparison_intro: 'Unabhängige Tests zum Vergleich von Remora 1 mit konkurrierenden Drehzahlregler-Platinen. Alle Tests mit einem 3000Kv-Motor unter identischen Bedingungen durchgeführt.',
@@ -1931,7 +1931,7 @@
                 adv_1: '<strong>Leichteste:</strong> Mit nur 1,51g ist der Remora 1 der leichteste getestete Regler',
                 adv_2: '<strong>Kleinste Fläche:</strong> 380mm² Platinenfläche - kompaktestes Design',
                 adv_3: '<strong>Schnellster Start:</strong> 6ms Anfangsverzögerung und 30ms bis zur korrekten Rotation',
-                adv_4: '<strong>Niedrigste Betriebsspannung:</strong> Startet zuverlässig bei nur 1,5V',
+                adv_4: '<strong>Niedrigste Betriebsspannung:</strong> Startet zuverlässig bei nur 1,2V, niedriger als jede andere Platine',
                 adv_5: '<strong>Beste Effizienz:</strong> Geringerer Leerlaufstrom und überlegener MOSFET-Widerstand (1,2mΩ)',
                 adv_6: '<strong>Kontrollierter Start:</strong> 14A Spitzenstrom gegenüber 20A+ der Konkurrenz',
                 adv_note: 'Hinweis: Alle Tests unabhängig mit identischem 3000Kv-Motor und Schwungrad durchgeführt. Ergebnisse zeigen durchgehend überlegene Leistung in mehreren Kennwerten.',
@@ -1980,15 +1980,15 @@
                 hero_sub: 'La casa dei Commutatori Elettronici Remora (eCom) per motori brushless di slot car e tecnologia di gara all\'avanguardia',
                 hero_cta: 'Esplora i Nostri Prodotti',
                 sec_products: 'I Nostri Prodotti',
-                products_intro: 'Progettiamo e produciamo schede di controllo velocità open source (eCom) per motori brushless di slot car. Tutti i progetti hardware e le informazioni sono disponibili sul nostro',
+                products_intro: 'Progettiamo e produciamo schede regolatore (eCom) per motori brushless di slot car. La Remora 1.x è completamente aperta, hardware e software; gli altri nostri progetti si possono avere su licenza per costruirli da sé. Tutte le schede usano il firmware open source ESCape32. Guide e informazioni sono sul nostro',
                 card_esc_title: 'Schede Regolatori di Velocità',
                 card_esc_desc: 'Commutatori elettronici (eCom) per motori brushless in slot car. Veloci, robusti e flessibili.',
                 esc_li1: 'Remora 1.2 - Scheda doppia faccia', esc_li2: 'Remora 2 - Scheda singola faccia',
                 esc_li3: 'Remora 1/g - Scheda Genesis (solo MidAmerica)', esc_li4: 'Remora IT - Esclusiva SLOT.IT',
                 card_wifi_title: 'Programmatore WiFi Link',
                 card_wifi_desc: 'Strumento essenziale per programmare e configurare le schede Remora.',
-                wifi_li1: 'Programma Remora 1.2 e Remora 2', wifi_li2: 'Imposta tutti i parametri eCom in modalità wireless',
-                wifi_li3: 'Kit completo o parti singole', wifi_li4: 'Un programmatore per tutte le schede',
+                wifi_li1: 'Programma Remora 1, Remora 2, Remora IT (Slot.it) e la Trixie di MidAmerica', wifi_li2: 'Imposta tutti i parametri eCom in modalità wireless',
+                wifi_li3: 'Kit completo o parti singole', wifi_li4: 'Remora 3 e 4: in arrivo un programmatore basato su questo progetto',
                 card_motor_desc: 'Motori brushless ad alte prestazioni per corse competitive di slot car.',
                 motor_li2: 'Collaudato nelle gare eurosport', motor_li3: 'Funziona perfettamente con Remora 1.2',
                 sec_remora: 'Schede Remora Regolatori di Velocità',
@@ -1996,7 +1996,7 @@
                 remora_intro_bold: 'I più veloci, economici, robusti e flessibili',
                 remora_intro2: 'regolatori di velocità per motori brushless di slot car.',
                 oss_title: 'Tecnologia Open Source',
-                oss_desc: 'Tutti i progetti hardware sono open source. Il firmware utilizza ESCape32 - codice eccezionale per regolatori elettronici di velocità.',
+                oss_desc: 'La Remora 1.x è hardware aperto: tutti i file di progetto sono pubblici. Le altre nostre schede sono disponibili su licenza per costruirle da sé. Tutte usano ESCape32, firmware open source e codice eccezionale per regolatori elettronici di velocità.',
                 btn_github: 'Repository GitHub', btn_wiki: 'Vedi Wiki',
                 sec_comparison: 'Confronto Prestazioni',
                 comparison_intro: 'Test indipendenti che confrontano Remora 1 con schede concorrenti. Tutti i test eseguiti con un motore da 3000Kv in condizioni identiche.',
@@ -2015,7 +2015,7 @@
                 adv_1: '<strong>Il più leggero:</strong> Con soli 1,51g, Remora 1 è il regolatore più leggero testato',
                 adv_2: '<strong>Ingombro minore:</strong> Area PCB di 380mm² - design più compatto',
                 adv_3: '<strong>Avvio più rapido:</strong> Ritardo iniziale di 6ms e 30ms alla rotazione corretta',
-                adv_4: '<strong>Tensione operativa più bassa:</strong> Si avvia in modo affidabile a soli 1,5V',
+                adv_4: '<strong>Tensione operativa più bassa:</strong> Si avvia in modo affidabile a soli 1,2V, la più bassa di qualsiasi scheda',
                 adv_5: '<strong>Migliore efficienza:</strong> Corrente a vuoto inferiore e resistenza MOSFET superiore (1,2mΩ)',
                 adv_6: '<strong>Avvio più controllato:</strong> 14A di corrente di picco contro 20A+ dei concorrenti',
                 adv_note: 'Nota: Tutti i test eseguiti indipendentemente con motore e volano da 3000Kv identici. I risultati dimostrano prestazioni superiori costanti su più metriche.',
@@ -2064,15 +2064,15 @@
                 hero_sub: 'La maison des commutateurs électroniques (eCom) Remora pour moteurs brushless de slot car et des technologies de course de pointe',
                 hero_cta: 'Découvrir nos produits',
                 sec_products: 'Nos produits',
-                products_intro: 'Nous concevons et fabriquons des cartes variateurs open source (eComs) pour moteurs brushless de slot car. Tous les plans et informations sont disponibles sur notre',
+                products_intro: 'Nous concevons et fabriquons des cartes variateurs (eComs) pour moteurs brushless de slot car. La Remora 1.x est entièrement ouverte, matériel et logiciel ; nos autres modèles sont disponibles sous licence pour fabriquer les vôtres. Toutes les cartes utilisent le firmware open source ESCape32. Guides et informations sur notre',
                 card_esc_title: 'Cartes variateurs',
                 card_esc_desc: 'Commutateurs électroniques (eComs) pour moteurs brushless de slot car. Rapides, robustes et polyvalents.',
                 esc_li1: 'Remora 1.2 - carte double face', esc_li2: 'Remora 2 - carte simple face',
                 esc_li3: 'Remora 1/g - carte Genesis (MidAmerica uniquement)', esc_li4: 'Remora IT - exclusivité SLOT.IT',
                 card_wifi_title: 'Programmateur WiFi Link',
                 card_wifi_desc: 'L\'outil indispensable pour programmer et régler vos cartes Remora.',
-                wifi_li1: 'Programme les Remora 1.2 et Remora 2', wifi_li2: 'Règle tous les paramètres de l\'eCom sans fil',
-                wifi_li3: 'Kit complet ou pièces séparées', wifi_li4: 'Un seul programmateur pour toutes les cartes',
+                wifi_li1: 'Programme les Remora 1, Remora 2, Remora IT (Slot.it) et la Trixie de MidAmerica', wifi_li2: 'Règle tous les paramètres de l\'eCom sans fil',
+                wifi_li3: 'Kit complet ou pièces séparées', wifi_li4: 'Remora 3 et 4 : un programmateur basé sur ce modèle arrive bientôt',
                 card_motor_desc: 'Moteurs brushless hautes performances pour la compétition en slot car.',
                 motor_li2: 'Éprouvé en course Eurosport', motor_li3: 'Fonctionne parfaitement avec la Remora 1.2',
                 sec_remora: 'Cartes variateurs Remora',
@@ -2080,7 +2080,7 @@
                 remora_intro_bold: 'Les plus rapides, les moins chers, les plus robustes et les plus polyvalents',
                 remora_intro2: 'des variateurs pour moteurs brushless de slot car.',
                 oss_title: 'Technologie open source',
-                oss_desc: 'Tous les plans matériels sont open source. Le firmware utilise ESCape32, un code exceptionnel pour variateurs électroniques.',
+                oss_desc: 'La Remora 1.x est du matériel libre : tous les fichiers de conception sont publics. Nos autres cartes sont disponibles sous licence pour fabriquer les vôtres. Toutes utilisent ESCape32, un firmware open source et un code exceptionnel pour variateurs électroniques.',
                 btn_github: 'Dépôt GitHub', btn_wiki: 'Voir le wiki',
                 sec_comparison: 'Comparatif de performances',
                 comparison_intro: 'Essais indépendants comparant la Remora 1 aux cartes variateurs concurrentes. Tous les essais ont été faits avec un moteur 3000 Kv dans des conditions identiques.',
@@ -2099,7 +2099,7 @@
                 adv_1: '<strong>La plus légère :</strong> avec seulement 1,51 g, la Remora 1 est le variateur le plus léger testé',
                 adv_2: '<strong>La plus compacte :</strong> 380 mm² de circuit, le format le plus réduit',
                 adv_3: '<strong>Le démarrage le plus rapide :</strong> 6 ms de délai initial et 30 ms jusqu\'à rotation correcte',
-                adv_4: '<strong>La tension de fonctionnement la plus basse :</strong> démarre de façon fiable dès 1,5 V',
+                adv_4: '<strong>La tension de fonctionnement la plus basse :</strong> démarre de façon fiable dès 1,2 V, plus bas que toute autre carte',
                 adv_5: '<strong>Le meilleur rendement :</strong> courant à vide plus faible et MOSFET de meilleure résistance (1,2 mΩ)',
                 adv_6: '<strong>Le démarrage le plus maîtrisé :</strong> 14 A de crête contre plus de 20 A pour les concurrents',
                 adv_note: 'Remarque : tous les essais ont été faits de façon indépendante avec le même moteur 3000 Kv et le même volant d\'inertie. Les résultats montrent une supériorité constante sur plusieurs mesures.',
@@ -2148,15 +2148,15 @@
                 hero_sub: 'Domov elektronických komutátorů (eCom) Remora pro bezkartáčové motory autodráhových aut a špičkové závodní techniky',
                 hero_cta: 'Prohlédnout produkty',
                 sec_products: 'Naše produkty',
-                products_intro: 'Navrhujeme a vyrábíme open-source desky regulátorů (eComy) pro bezkartáčové motory autodráhových aut. Všechny návrhy a informace najdete na našem',
+                products_intro: 'Navrhujeme a vyrábíme desky regulátorů (eComy) pro bezkartáčové motory autodráhových aut. Remora 1.x je zcela otevřená, hardware i software; ostatní naše návrhy lze získat v licenci a vyrobit si vlastní. Všechny desky používají open-source firmware ESCape32. Návody a informace najdete na našem',
                 card_esc_title: 'Desky regulátorů',
                 card_esc_desc: 'Elektronické komutátory (eComy) pro bezkartáčové motory v autodráhových autech. Rychlé, odolné a všestranné.',
                 esc_li1: 'Remora 1.2 - oboustranná deska', esc_li2: 'Remora 2 - jednostranná deska',
                 esc_li3: 'Remora 1/g - deska Genesis (jen u MidAmerica)', esc_li4: 'Remora IT - exkluzivně pro SLOT.IT',
                 card_wifi_title: 'Programátor WiFi Link',
                 card_wifi_desc: 'Nezbytný nástroj pro programování a nastavení desek Remora.',
-                wifi_li1: 'Programuje Remoru 1.2 a Remoru 2', wifi_li2: 'Nastaví všechny parametry eComu bezdrátově',
-                wifi_li3: 'Kompletní sada nebo jednotlivé díly', wifi_li4: 'Jeden programátor pro všechny desky',
+                wifi_li1: 'Programuje Remoru 1, Remoru 2, Remoru IT (Slot.it) a Trixie od MidAmerica', wifi_li2: 'Nastaví všechny parametry eComu bezdrátově',
+                wifi_li3: 'Kompletní sada nebo jednotlivé díly', wifi_li4: 'Remora 3 a 4: brzy přijde programátor založený na tomto návrhu',
                 card_motor_desc: 'Výkonné bezkartáčové motory pro závody autodráhových aut.',
                 motor_li2: 'Osvědčený v závodech Eurosport', motor_li3: 'Skvěle běží s Remorou 1.2',
                 sec_remora: 'Desky regulátorů Remora',
@@ -2164,7 +2164,7 @@
                 remora_intro_bold: 'Nejrychlejší, nejlevnější, nejodolnější a nejvšestrannější',
                 remora_intro2: 'regulátory pro bezkartáčové motory autodráhových aut.',
                 oss_title: 'Open-source technologie',
-                oss_desc: 'Všechny hardwarové návrhy jsou open source. Firmware využívá ESCape32, výjimečný kód pro elektronické regulátory.',
+                oss_desc: 'Remora 1.x je otevřený hardware: všechny návrhové soubory jsou veřejné. Ostatní naše desky lze získat v licenci a vyrobit si vlastní. Všechny používají ESCape32, open-source firmware a výjimečný kód pro elektronické regulátory.',
                 btn_github: 'Repozitář na GitHubu', btn_wiki: 'Otevřít wiki',
                 sec_comparison: 'Srovnání výkonu',
                 comparison_intro: 'Nezávislé testy srovnávající Remoru 1 s konkurenčními deskami regulátorů. Všechny testy proběhly s motorem 3000 Kv za stejných podmínek.',
@@ -2183,7 +2183,7 @@
                 adv_1: '<strong>Nejlehčí:</strong> se svými 1,51 g je Remora 1 nejlehčí testovaný regulátor',
                 adv_2: '<strong>Nejmenší rozměry:</strong> plocha desky 380 mm², nejkompaktnější návrh',
                 adv_3: '<strong>Nejrychlejší rozběh:</strong> počáteční zpoždění 6 ms a 30 ms do plné rotace',
-                adv_4: '<strong>Nejnižší provozní napětí:</strong> spolehlivě se rozběhne už od 1,5 V',
+                adv_4: '<strong>Nejnižší provozní napětí:</strong> spolehlivě se rozběhne už od 1,2 V, níž než kterákoli jiná deska',
                 adv_5: '<strong>Nejlepší účinnost:</strong> nižší proud naprázdno a lepší odpor MOSFETů (1,2 mΩ)',
                 adv_6: '<strong>Nejklidnější rozběh:</strong> špička 14 A oproti 20 A a více u konkurence',
                 adv_note: 'Poznámka: všechny testy proběhly nezávisle se stejným motorem 3000 Kv a setrvačníkem. Výsledky ukazují trvale lepší výkon v řadě měření.',

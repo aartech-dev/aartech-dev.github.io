@@ -97,7 +97,7 @@ footer svg{width:180px;color:#fff}footer p{margin:0}
 <div>
 <span class="script">Made in Britain</span>
 <h1>Electronics for the thinking slot racer</h1>
-<p>Remora speed controllers put a brushless motor in your slot car. Tiny, quick, open source, and built by Brits with soldering irons and firm opinions about tea.</p>
+<p>Remora speed controllers put a brushless motor in your slot car. Tiny, quick, open-source firmware, and built by Brits with soldering irons and firm opinions about tea.</p>
 <div class="row"><a class="btn" href="#products">See the boards</a><a class="btn ghost" href="#start">New to racing?</a></div>
 </div>
 <div class="flag">
@@ -125,7 +125,7 @@ footer svg{width:180px;color:#fff}footer p{margin:0}
 <div class="panel"><h2>Why AART?</h2>
 <ul class="med" id="why"></ul></div>
 <div class="panel" id="products"><h2>On the bench, ready to race</h2>
-<p>Every Remora runs ESCape32, and one WiFi Link sets them all up.</p>
+<p>Every Remora runs open-source ESCape32. A WiFi Link sets up Remora 1 and 2, and boards 3 and 4 get their own programmer soon.</p>
 <div class="goods" id="goods"></div></div>
 </section>
 
@@ -159,8 +159,8 @@ footer svg{width:180px;color:#fff}footer p{margin:0}
 const $=i=>document.getElementById(i),N='http://www.w3.org/2000/svg';
 const ic={scale:'<path d="M6 20h22l-3-12H9zM17 8V4M12 4h10"/>',bolt:'<path d="M19 2 7 18h9l-2 14 12-17h-9z"/>',chip:'<rect x="9" y="9" width="16" height="16" rx="2"/><path d="M13 4v5M21 4v5M13 25v5M21 25v5M4 13h5M4 21h5M25 13h5M25 21h5"/>',wifi:'<path d="M4 13a19 19 0 0 1 26 0M8 18a13 13 0 0 1 18 0M12 23a7 7 0 0 1 10 0"/><circle cx="17" cy="28" r="1.5"/>',pin:'<path d="M17 31s-10-9-10-17a10 10 0 0 1 20 0c0 8-10 17-10 17z"/><circle cx="17" cy="14" r="3.5"/>',car:'<path d="M4 22h26l-3-7-8-3H11l-5 4zM9 22a3 3 0 1 0 6 0M21 22a3 3 0 1 0 6 0"/>',tag:'<path d="M4 4h12l14 14-12 12L4 16z"/><circle cx="10" cy="10" r="2"/>',cup:'<path d="M10 4h14v8a7 7 0 0 1-14 0zM10 7H5a5 5 0 0 0 5 6M24 7h5a5 5 0 0 1-5 6M17 19v6M11 30h12l-1-5H12z"/>'};
 const svg=k=>`<i><svg viewBox="0 0 34 34" aria-hidden="true">${ic[k]}</svg></i>`;
-$('why').innerHTML=[['scale','Lightest we tested','Remora 1 weighs 1.51g, the lightest of five boards on our scales.'],['bolt','Starts at 1.5 volts','And reaches proper rotation in 30 milliseconds.'],['chip','Open firmware','ESCape32 on every board, so you can see what it does.'],['wifi','Set up over WiFi','One small programmer for Remora 1 and 2.']].map(([k,h,p])=>`<li>${svg(k)}<div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
-$('goods').innerHTML=[['r4.jpg','Remora 4','The long board: 200-lap runs without a shutdown','£49.95',1],['r1.jpg','Remora 1.2','Double-sided, 2,000 to 22,500Kv','£30.00'],['r2.jpg','Remora 2','Single-sided, same motor range','£39.95'],['link.jpg','WiFi Link','Programmer with adapter, cable, box and clip','£27.50'],['motor.jpg','22,000Kv motor','Proven in Eurosport, 13.68mm across','£22.00']].map(([s,h,p,c,w])=>`<a href="#products"${w?' class="wide"':''}><img src="${s}" alt="${h}"><h3>${h}</h3><p>${p}</p><span class="price">${c}</span></a>`).join('');
+$('why').innerHTML=[['scale','Lightest we tested','Remora 1 weighs 1.51g, the lightest of five boards on our scales.'],['bolt','Starts at 1.2 volts','The lowest of any board, and spinning properly in 30 milliseconds.'],['chip','Open firmware','ESCape32 on every board, so you can see what it does. Remora 1 is open hardware too.'],['wifi','Set up over WiFi','One small programmer for Remora 1, 2 and IT, and the MidAmerica Trixie.']].map(([k,h,p])=>`<li>${svg(k)}<div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+$('goods').innerHTML=[['r4.jpg','Remora 4','Single-sided long board: 200-lap runs without a shutdown','£49.95',1],['r1.jpg','Remora 1.2','Double-sided, 2,000 to 22,500Kv','£30.00'],['r2.jpg','Remora 2','Single-sided, same motor range','£39.95'],['link.jpg','WiFi Link','Programmer with adapter, cable, box and clip','£27.50'],['motor.jpg','22,000Kv motor','Proven in Eurosport, 13.68mm across','£22.00']].map(([s,h,p,c,w])=>`<a href="#products"${w?' class="wide"':''}><img src="${s}" alt="${h}"><h3>${h}</h3><p>${p}</p><span class="price">${c}</span></a>`).join('');
 $('steps').innerHTML=[['pin','Find a club','Search the track directory for somewhere near you.'],['car','Have a go','Borrow a car and controller. Fall off a lot. Everyone does.'],['tag','Pick a class','What each one means, what it costs and which car to buy.'],['cup','Enter a race','From club night to the UK series and the ISRA Worlds.']].map(([k,h,p])=>`<li>${svg(k)}<h3>${h}</h3><p>${p}</p></li>`).join('');
 $('times').innerHTML=[['Saturday 20 February',[['09:30','Doors open for practice'],['14:30','Saloon qualifying and race'],['17:30','OG12 Sports practice and qualifying']]],['Sunday 21 February',[['08:00','Doors open for OG12 practice'],['10:00','OG12 Sports race'],['13:20','Eurosports practice'],['15:00','Eurosports race']]]].map(([d,r])=>`<em>${d}</em>`+r.map(([t,x])=>`<b>${t}</b><span>${x}</span>`).join('')).join('');
 $('serv').innerHTML=[['Custom electronics','Boards and firmware for your car, class or club.'],['Controllers','Repairs, upgrades and new ideas.'],['Motors','Balancing, and winds made for a particular job.'],['3D printing','One-off parts, jigs and fixtures.']].map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');

@@ -3,7 +3,7 @@
     {
       "id": "remora1",
       "name": "Remora 1.2",
-      "description": "Double-sided speed controller board, pre-flashed with ESCape32. Works with motors from 2,000Kv to 22,500Kv+",
+      "description": "Double-sided speed controller board, pre-flashed with ESCape32. Works with motors from 2,000Kv to 22,500Kv+. Fully open: hardware and firmware",
       "price_gbp": 30,
       "weight_grams": 1,
       "category": "speed_controller",
@@ -32,9 +32,9 @@
     {
       "id": "remora4",
       "name": "Remora 4",
-      "description": "Long speed controller board, pre-flashed with ESCape32. In independent back-to-back tests every motor completed a 200-lap run on it with no shutdowns, and the board ran noticeably cooler than the Remora 1.2",
+      "description": "Single-sided long speed controller board, pre-flashed with ESCape32. In independent back-to-back tests every motor completed a 200-lap run on it with no shutdowns, and the board ran noticeably cooler than the Remora 1.2. Pin pads for a programmer based on the WiFi Link design, coming soon",
       "price_gbp": 49.95,
-      "weight_grams": 3,
+      "weight_grams": 2,
       "category": "speed_controller",
       "images": ["Remora4_top.jpg"]
     },
@@ -51,7 +51,7 @@
     {
       "id": "wifilink",
       "name": "WiFi Link",
-      "description": "Programmer for Remora 1 and 2. Fully flashed with 1.4 firmware. Includes adapter, cable, box, and clip",
+      "description": "Programmer for Remora 1, Remora 2, Remora IT (Slot.it) and the MidAmerica Trixie. Fully flashed with 1.4 firmware. Includes adapter, cable, box, and clip",
       "price_gbp": 27.50,
       "weight_grams": 25,
       "category": "programmer",
