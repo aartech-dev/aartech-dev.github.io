@@ -117,6 +117,7 @@ T = {
 "See you at Corby!": ["Wir sehen uns in Corby!", "Rendez-vous à Corby !", "Ci vediamo a Corby!", "Uvidíme se v Corby!", "¡Nos vemos en Corby!", "Até Corby!"],
 "Services": ["Leistungen", "Services", "Servizi", "Služby", "Servicios", "Serviços"],
 "Set up over WiFi": ["Einrichtung per WLAN", "Réglage en WiFi", "Configurazione via WiFi", "Nastavení přes WiFi", "Configuración por WiFi", "Configuração por WiFi"],
+"The long board: 200-lap runs without a shutdown": ["Die lange Platine: 200-Runden-Läufe ohne Abschaltung", "La carte longue : des séries de 200 tours sans coupure", "La scheda lunga: 200 giri di fila senza uno spegnimento", "Dlouhá deska: 200 kol v kuse bez vypnutí", "La placa larga: tandas de 200 vueltas sin un corte", "A placa longa: 200 voltas seguidas sem desligar"],
 "Single-sided, same motor range": ["Einseitig, gleicher Motorbereich", "Simple face, même plage de moteurs", "Faccia singola, stessa gamma di motori", "Jednostranná, stejný rozsah motorů", "Una cara, mismo rango de motores", "Face única, mesma faixa de motores"],
 "Slot racing, start here": ["Slotracing: hier geht's los", "Le slot racing, ça commence ici", "Slot racing: si parte da qui", "Autodráhy: začněte tady", "Slot racing: empieza aquí", "Slot racing: comece aqui"],
 "Start racing": ["Einsteigen", "Débuter", "Inizia a correre", "Začít závodit", "Empieza a correr", "Comece a correr"],

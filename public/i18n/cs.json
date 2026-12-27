@@ -45,6 +45,7 @@
 "Required for the site to work. Always on.": "Nutné pro fungování webu. Vždy zapnuto.",
 "Save Settings": "Uložit nastavení",
 "Single-sided Remora Genesis board designed for the BSCRA brushless Genesis class. Drives 3,000Kv spec motors": "Jednostranná deska Remora Genesis pro bezkartáčovou třídu Genesis BSCRA. Pohání předepsané motory 3 000 Kv",
+"Long speed controller board, pre-flashed with ESCape32. In independent back-to-back tests every motor completed a 200-lap run on it with no shutdowns, and the board ran noticeably cooler than the Remora 1.2": "Dlouhá deska regulátoru, z výroby nahraná s ESCape32. V nezávislých srovnávacích testech na ní každý motor odjel 200 kol bez jediného vypnutí a deska zůstala znatelně chladnější než Remora 1.2",
 "Single-sided speed controller board, innovation of Remora 1. Pre-flashed with ESCape32. Works with motors from 2,000Kv to 22,500Kv+": "Jednostranná deska regulátoru, nástupkyně Remory 1. S nahraným ESCape32. Pro motory od 2 000 Kv do více než 22 500 Kv",
 "Specifications": "Parametry",
 "Standard for most countries. Electronic speed controller classification.": "Standard pro většinu zemí. Zařazení jako elektronický regulátor otáček.",

@@ -30,6 +30,15 @@
       "images": ["Remora2_top.png", "Remora2_bot.png"]
     },
     {
+      "id": "remora4",
+      "name": "Remora 4",
+      "description": "Long speed controller board, pre-flashed with ESCape32. In independent back-to-back tests every motor completed a 200-lap run on it with no shutdowns, and the board ran noticeably cooler than the Remora 1.2",
+      "price_gbp": 49.95,
+      "weight_grams": 3,
+      "category": "speed_controller",
+      "images": ["Remora4_top.jpg"]
+    },
+    {
       "id": "remorait",
       "name": "Remora IT",
       "description": "Double-sided speed controller board, specifically for SLOT.IT spec. motors and designed to fit their chassis.",

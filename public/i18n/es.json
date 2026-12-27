@@ -45,6 +45,7 @@
 "Required for the site to work. Always on.": "Necesarias para que el sitio funcione. Siempre activas.",
 "Save Settings": "Guardar ajustes",
 "Single-sided Remora Genesis board designed for the BSCRA brushless Genesis class. Drives 3,000Kv spec motors": "Placa Remora Genesis de una cara, diseñada para la categoría brushless Genesis de la BSCRA. Mueve los motores spec de 3.000 Kv",
+"Long speed controller board, pre-flashed with ESCape32. In independent back-to-back tests every motor completed a 200-lap run on it with no shutdowns, and the board ran noticeably cooler than the Remora 1.2": "Placa de variador larga, con ESCape32 ya grabado. En pruebas comparativas independientes, todos los motores completaron en ella tandas de 200 vueltas sin un corte, y la placa se calentó bastante menos que la Remora 1.2",
 "Single-sided speed controller board, innovation of Remora 1. Pre-flashed with ESCape32. Works with motors from 2,000Kv to 22,500Kv+": "Placa controladora de una cara, evolución de la Remora 1. Con ESCape32 ya cargado. Para motores de 2.000 Kv a más de 22.500 Kv",
 "Specifications": "Especificaciones",
 "Standard for most countries. Electronic speed controller classification.": "Estándar para la mayoría de países. Clasificación como controlador electrónico de velocidad.",
