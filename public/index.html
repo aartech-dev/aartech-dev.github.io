@@ -88,7 +88,7 @@
 
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: 1.5rem;
             list-style: none;
         }
 
@@ -541,6 +541,21 @@
         }
 
         /* Comparison Table */
+        .badge { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin: 0 0 .6rem; }
+        .badge-open { background: #ffd400; color: #111; }
+        .badge-race { background: #c8102e; color: #fff; }
+        .badge-partner { background: #334155; color: #e2e8f0; }
+        .chooser { max-width: 1100px; margin: 0 auto 3rem; }
+        .chooser h3 { text-align: center; margin-bottom: .5rem; }
+        .chooser > p { text-align: center; color: var(--text-muted); margin: 0 auto 1.5rem; max-width: 800px; }
+        .chooser td:first-child { white-space: nowrap; }
+        .chooser td .badge { margin: 0; white-space: nowrap; }
+        .site-links { display: flex; justify-content: center; gap: 1.5rem; font-size: .85rem; padding: .3rem 1rem; background: #03103f; border-bottom: 1px solid #ffffff1a; }
+        .nav-links a { white-space: nowrap; }
+        .chooser td a { color: #ffd400; font-weight: 700; text-decoration: none; }
+        @media (max-width: 700px) { .chooser th:nth-child(3), .chooser td:nth-child(3), .chooser th:nth-child(8), .chooser td:nth-child(8) { display: none; } }
+        .site-links a { color: var(--text-muted); text-decoration: none; }
+        .site-links a:hover, .site-links a[aria-current] { color: #fff; }
         .comparison-table {
             width: 100%;
             overflow-x: auto;
@@ -667,6 +682,7 @@
 <body>
     <!-- Navigation -->
     <nav>
+        <div class="site-links"><a href="/">AART home</a><a href="/shop/" aria-current="page">Shop</a><a href="https://motors.a10y.workers.dev/">Motors</a><a href="https://slotcar-directory.a10y.workers.dev/">Tracks</a></div>
         <div class="nav-container">
             <div class="logo">
                 <img src="assets/images/aart-logo-transparent-invert.png" alt="AART Logo" class="logo-img">
@@ -746,6 +762,12 @@
         <p style="text-align: center; max-width: 900px; margin: 0 auto 3rem; font-size: 1.1rem;">
             <span data-i18n="remora_intro">The world's best electronic commutators (eComs).</span> <strong data-i18n="remora_intro_bold">Fastest, cheapest, most robust, and most flexible</strong> <span data-i18n="remora_intro2">speed controllers for slot car brushless motors.</span>
         </p>
+
+        <div class="chooser" id="choose">
+            <h3>Which board is right for me?</h3>
+            <p>Every board runs open-source ESCape32 firmware. Remora 1 is open hardware; our other designs are available under licence.</p>
+            <div class="comparison-table"><table id="chooserTable"></table></div>
+        </div>
 
         <div class="product-grid" id="speedControllerGrid">
             <!-- Products will be loaded here dynamically -->
@@ -1348,6 +1370,41 @@
             return '<p class="product-size">' + (window.aartT ? window.aartT('Size: {0}', txt) : 'Size: ' + txt) + '</p>';
         }
 
+        // How each board is grouped and set up. Weights only where measured (all to be re-weighed).
+        var BOARD_INFO = {
+            remora1:  { group: 'open',    label: 'Remora 1.2', sides: 'Double-sided', setup: 'WiFi Link',         design: 'Open hardware', grams: 2 },
+            remora2:  { group: 'race',    label: 'Remora 2',   sides: 'Single-sided', setup: 'WiFi Link',         design: 'Licensable',    grams: 3 },
+            remora3:  { group: 'race',    label: 'Remora 3',   sides: 'Double-sided', setup: 'Programmer coming', design: 'Licensable',    grams: 1 },
+            remora4:  { group: 'race',    label: 'Remora 4',   sides: 'Single-sided', setup: 'Programmer coming', design: 'Licensable',    grams: 2 },
+            remora1g: { group: 'partner', label: 'Trixie 2.0', sides: 'Single-sided', setup: 'WiFi Link',         design: 'Licensed',      where: 'From MidAmerica' },
+            remorait: { group: 'partner', label: 'Remora IT',  sides: 'Double-sided', setup: 'WiFi Link',         design: 'Licensed',      where: 'From Slot.it' }
+        };
+        var GROUPS = { open: ['badge-open', 'Open hardware'], race: ['badge-race', 'Race ready'], partner: ['badge-partner', 'Made by partners'] };
+        var GROUP_FOR = { open: 'Hobbyists, makers and clubs', race: 'Racers who want a tested board', partner: 'Genesis class and Slot.it racers' };
+
+        function badgeHTML(id) {
+            var info = BOARD_INFO[id]; if (!info) return '';
+            var g = GROUPS[info.group];
+            return '<span class="badge ' + g[0] + '">' + g[1] + '</span>';
+        }
+
+        function renderChooser(boards) {
+            var table = document.getElementById('chooserTable');
+            if (!table) return;
+            var lang = window.AART_LANG || 'en';
+            var num = function(n) { return Number(n).toLocaleString(lang, { maximumFractionDigits: 2 }); };
+            var byId = {}; boards.forEach(function(b) { byId[b.id] = b; });
+            var rows = ['remora1', 'remora2', 'remora3', 'remora4', 'remora1g', 'remorait'].filter(function(id) { return byId[id]; }).map(function(id) {
+                var b = byId[id], info = BOARD_INFO[id];
+                var size = b.dimensions_mm && b.dimensions_mm.length ? b.dimensions_mm.map(num).join(' × ') : 'To come';
+                var price = info.where ? info.where : b.price_gbp > 0 ? '<a href="#ordering">£' + Number(b.price_gbp).toFixed(2) + '</a>' : info.where;
+                return '<tr><td><strong>' + info.label + '</strong></td><td>' + badgeHTML(id) + '</td><td>' + GROUP_FOR[info.group] +
+                    '</td><td>' + info.sides + '</td><td>' + size + '</td><td>' + (info.grams ? num(info.grams) + ' g' : '') +
+                    '</td><td>' + info.setup + '</td><td>' + info.design + '</td><td>' + price + '</td></tr>';
+            });
+            table.innerHTML = '<thead><tr><th>Board</th><th>Type</th><th>Best for</th><th>Sides</th><th>Size (mm)</th><th>Weight</th><th>Set up with</th><th>Design</th><th>Price</th></tr></thead><tbody>' + rows.join('') + '</tbody>';
+        }
+
         function renderSpeedControllers() {
             var speedControllers = [];
             for (var i = 0; i < productsData.length; i++) {
@@ -1376,6 +1433,7 @@
                 }
                 
                 html += '<div class="product-card">' +
+                    badgeHTML(product.id) +
                     '<h3>' + product.name + '</h3>' +
                     priceHTML +
                     renderProductImages(product.images) +
@@ -1385,6 +1443,7 @@
                     '</div>';
             }
             grid.innerHTML = html;
+            renderChooser(speedControllers);
         }
 
         function renderMotor() {

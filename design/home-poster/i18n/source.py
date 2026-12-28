@@ -3,6 +3,10 @@
 import json, os, re
 L = ["de", "fr", "it", "cs", "es", "pt"]
 T = {
+"Shop": ["Shop", "Boutique", "Negozio", "Obchod", "Tienda", "Loja"],
+"Open hardware": ["Offene Hardware", "Matériel libre", "Hardware aperto", "Otevřený hardware", "Hardware abierto", "Hardware aberto"],
+"Race ready": ["Rennfertig", "Prête à courir", "Pronta per la gara", "Připravená k závodu", "Lista para competir", "Pronta para correr"],
+"Compare the boards": ["Platinen vergleichen", "Comparer les cartes", "Confronta le schede", "Porovnat desky", "Comparar las placas", "Comparar as placas"],
 "New form factor for the most demanding racers.": ["Eine neue Bauform für die anspruchsvollsten Racer.", "Un nouveau format pour les pilotes les plus exigeants.", "Un nuovo formato per i piloti più esigenti.", "Nový tvar pro nejnáročnější závodníky.", "Un nuevo formato para los pilotos más exigentes.", "Um novo formato para os pilotos mais exigentes."],
 "10 mm": ["10 mm", "10 mm", "10 mm", "10 mm", "10 mm", "10 mm"],
 "Boards shown to scale": ["Platinen maßstabsgetreu", "Cartes à l'échelle", "Schede in scala", "Desky ve skutečném poměru velikostí", "Placas a escala", "Placas em escala"],

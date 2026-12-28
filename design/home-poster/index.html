@@ -29,7 +29,7 @@ header>a{color:#fff;filter:drop-shadow(0 0 10px #3d7bff)}header>a svg{width:150p
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
 nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;color:#fff;text-decoration:none;font:700 italic 18px "Barlow Condensed",sans-serif;background:#00000055;border:2px solid #ffffff40;border-radius:999px}
 .lang-select{min-height:44px;padding:0 12px;font:700 italic 18px "Barlow Condensed",sans-serif;color:#fff;background:#00000055;border:2px solid #ffffff40;border-radius:999px}.lang-select option{color:#111}
-nav a:hover{background:var(--red);border-color:#fff}
+nav a:hover{background:var(--red);border-color:#fff}nav a.shop{background:var(--yel);color:#111;border-color:var(--yel)}nav a.shop:hover{background:#fff;border-color:#fff}
 .hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px;align-items:center;padding-block:20px 10px}
 .hero p{font-size:19px;color:#e8edff;max-width:46ch;margin:22px 0}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;font:700 italic 21px "Barlow Condensed",sans-serif;text-decoration:none;color:#111;background:linear-gradient(#ffe44d,#f5b800);border-radius:8px;box-shadow:0 4px 0 #8a6400,0 8px 18px #0008;transform:skewX(-8deg)}
@@ -59,6 +59,9 @@ nav a:hover{background:var(--red);border-color:#fff}
 .bench a:hover img{transform:scale(1.04)}
 .bench a.long{width:100%;display:flex;gap:18px;align-items:center}.bench a.long .pic{height:auto;flex:none}.bench a.long .t{flex:1}
 .bench a.long h3{margin-top:0}
+.tag{display:inline-block;margin-top:10px;font:700 12px "Barlow",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px}.tag.open{background:var(--yel);color:#111}.tag.race{background:var(--red);color:#fff}
+.bench a.long .tag{margin-top:0}
+.ruler a{margin-left:auto;color:var(--yel);font-weight:700}
 .ruler{width:100%;display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px}
 .ruler i{display:block;flex:none;width:calc(var(--mm) * 10);height:8px;border:2px solid #fff;border-top:0}
 @container (max-width:520px){
@@ -109,7 +112,7 @@ footer svg{width:180px;color:#fff}footer p{margin:0}
 <div class="w">
 <header>
 <a href="#top" aria-label="AART home"><svg viewBox="112 34 804 304" aria-hidden="true"><use href="#logo" x="112" y="34" width="804" height="304"/></svg></a>
-<nav aria-label="Main"><a href="#products">Products</a><a href="#services">Services</a><a href="#start">Start racing</a><a href="#race">Races</a><a href="#tracks">Tracks</a><a href="#touch">Stay in touch</a><span data-lang-switch></span></nav>
+<nav aria-label="Main"><a class="shop" href="/shop/">Shop</a><a href="#products">Products</a><a href="#services">Services</a><a href="#start">Start racing</a><a href="#race">Races</a><a href="#tracks">Tracks</a><a href="https://motors.a10y.workers.dev/">Motors</a><a href="#touch">Stay in touch</a><span data-lang-switch></span></nav>
 </header>
 <main id="top">
 <section class="hero">
@@ -183,8 +186,8 @@ const ic={scale:'<path d="M6 20h22l-3-12H9zM17 8V4M12 4h10"/>',bolt:'<path d="M1
 const svg=k=>`<i><svg viewBox="0 0 34 34" aria-hidden="true">${ic[k]}</svg></i>`;
 $('why').innerHTML=[['scale','Lightest yet','Remora 3 weighs just 1g. Remora 1.2, at 1.51g, was the lightest of five boards we tested.'],['bolt','Starts at 1.2 volts','The lowest of any board, and spinning properly in 30 milliseconds.'],['chip','Open firmware','ESCape32 on every board, so you can see what it does. Remora 1 is open hardware too.'],['wifi','Set up over WiFi','One small programmer for Remora 1, 2 and IT, and the MidAmerica Trixie.']].map(([k,h,p])=>`<li>${svg(k)}<div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
 // Boards are drawn to one scale: --w is each board's length in mm (Remora 4's is estimated from its parts until measured).
-$('bench').innerHTML=[['b-r4.jpg','Remora 4','New form factor for the most demanding racers.','£49.95',44,'long'],['b-r3.jpg','Remora 3','Double-sided, smallest and lightest yet: 1g, 22.45 × 12.95mm','£49.95',22.45],['b-r1.jpg','Remora 1.2','Double-sided, 2,000 to 22,500Kv','£30.00',23.18],['b-r2.jpg','Remora 2','Single-sided, same motor range','£39.95',27.95]].map(([s,h,p,c,w,k])=>`<a href="#products"${k?` class="${k}"`:''} style="--w:${w}"><div class="pic"><img src="${s}" alt="${h}"></div><div class="t"><h3>${h}</h3><p>${p}</p><span class="price">${c}</span></div></a>`).join('')+'<div class="ruler"><i></i><span>10 mm</span><span>Boards shown to scale</span></div>';
-$('kit').innerHTML=[['link.jpg','WiFi Link','Programmer with adapter, cable, box and clip','£27.50'],['motor.jpg','22,000Kv motor','Proven in Eurosport, 13.68mm across','£22.00']].map(([s,h,p,c])=>`<a href="#products"><img src="${s}" alt="${h}"><h3>${h}</h3><p>${p}</p><span class="price">${c}</span></a>`).join('');
+$('bench').innerHTML=[['b-r4.jpg','Remora 4','New form factor for the most demanding racers.','£49.95',44,'long','race'],['b-r3.jpg','Remora 3','Double-sided, smallest and lightest yet: 1g, 22.45 × 12.95mm','£49.95',22.45,'','race'],['b-r1.jpg','Remora 1.2','Double-sided, 2,000 to 22,500Kv','£30.00',23.18,'','open'],['b-r2.jpg','Remora 2','Single-sided, same motor range','£39.95',27.95,'','race']].map(([s,h,p,c,w,k,g])=>`<a href="/shop/#choose"${k?` class="${k}"`:''} style="--w:${w}"><div class="pic"><img src="${s}" alt="${h}"></div><div class="t"><span class="tag ${g}">${g=='open'?'Open hardware':'Race ready'}</span><h3>${h}</h3><p>${p}</p><span class="price">${c}</span></div></a>`).join('')+'<div class="ruler"><i></i><span>10 mm</span><span>Boards shown to scale</span><a href="/shop/#choose">Compare the boards</a></div>';
+$('kit').innerHTML=[['link.jpg','WiFi Link','Programmer with adapter, cable, box and clip','£27.50'],['motor.jpg','22,000Kv motor','Proven in Eurosport, 13.68mm across','£22.00']].map(([s,h,p,c])=>`<a href="/shop/#products"><img src="${s}" alt="${h}"><h3>${h}</h3><p>${p}</p><span class="price">${c}</span></a>`).join('');
 $('steps').innerHTML=[['pin','Find a club','Search the track directory for somewhere near you.'],['car','Have a go','Borrow a car and controller. Fall off a lot. Everyone does.'],['tag','Pick a class','What each one means, what it costs and which car to buy.'],['cup','Enter a race','From club night to the UK series and the ISRA Worlds.']].map(([k,h,p])=>`<li>${svg(k)}<h3>${h}</h3><p>${p}</p></li>`).join('');
 $('times').innerHTML=[['Saturday 20 February',[['09:30','Doors open for practice'],['14:30','Saloon qualifying and race'],['17:30','OG12 Sports practice and qualifying']]],['Sunday 21 February',[['08:00','Doors open for OG12 practice'],['10:00','OG12 Sports race'],['13:20','Eurosports practice'],['15:00','Eurosports race']]]].map(([d,r])=>`<em>${d}</em>`+r.map(([t,x])=>`<b>${t}</b><span>${x}</span>`).join('')).join('');
 $('serv').innerHTML=[['Custom electronics','Boards and firmware for your car, class or club.'],['Controllers','Repairs, upgrades and new ideas.'],['Motors','Balancing, and winds made for a particular job.'],['3D printing','One-off parts, jigs and fixtures.']].map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
