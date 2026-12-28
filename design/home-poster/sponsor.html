@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for AART sponsorship</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;1,700&family=Barlow+Condensed:ital,wght@0,600;1,700&family=Kaushan+Script&family=Russo+One&display=swap">
+<script src="i18n.js"></script>
+<style>
+:root{color-scheme:dark;--blue:#012169;--red:#c8102e;--yel:#ffd400;--ink:#fff;--soft:#c9d4ff;--panel:#060b22e6;--edge:#2f6bff}
+*,:before,:after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip;background:#03103f radial-gradient(circle at 72% 14%,#3d7bff 0,#1340c8 18%,#0a2486 40%,#03103f 75%) fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 72% 14%,#ffffff10 0 1.2deg,transparent 1.2deg 7deg);-webkit-mask:radial-gradient(circle at 72% 14%,#000 10%,transparent 70%);mask:radial-gradient(circle at 72% 14%,#000 10%,transparent 70%)}
+img,svg{max-width:100%;display:block}
+a{color:var(--yel)}a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+p{margin:0 0 12px;max-width:62ch}
+h1,h2,h3{font-family:"Russo One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.2vw,76px);transform:skewX(-8deg);text-shadow:0 4px 0 #000,0 0 30px #3d7bff}
+h2{font-size:clamp(30px,3.8vw,46px);hyphens:auto;overflow-wrap:break-word;color:var(--yel);transform:skewX(-8deg);text-shadow:3px 3px 0 #000;margin-bottom:16px}
+h3{font-size:21px;margin-bottom:4px}
+.w{position:relative;padding:0 max(4vw,16px,(100vw - 1240px)/2)}
+.note{background:#000;color:#fff;font-size:14px;padding:8px max(4vw,16px,(100vw - 1240px)/2)}
+.script{font-family:"Kaushan Script",cursive;color:var(--yel);font-size:clamp(28px,3.4vw,44px);line-height:1.1;text-shadow:3px 3px 0 #000;transform:rotate(-4deg);display:inline-block}
+.chq{height:22px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/22px 22px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding-block:16px}
+header>a{color:#fff;filter:drop-shadow(0 0 10px #3d7bff)}header>a svg{width:150px;height:auto}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;color:#fff;text-decoration:none;font:700 italic 18px "Barlow Condensed",sans-serif;background:#00000055;border:2px solid #ffffff40;border-radius:999px}
+.lang-select{min-height:44px;padding:0 12px;font:700 italic 18px "Barlow Condensed",sans-serif;color:#fff;background:#00000055;border:2px solid #ffffff40;border-radius:999px}.lang-select option{color:#111}
+nav a:hover{background:var(--red);border-color:#fff}nav a.shop{background:var(--yel);color:#111;border-color:var(--yel)}nav a.shop:hover{background:#fff;border-color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px;align-items:center;padding-block:20px 10px}
+.hero p{font-size:19px;color:#e8edff;max-width:46ch;margin:22px 0}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;font:700 italic 21px "Barlow Condensed",sans-serif;text-decoration:none;color:#111;background:linear-gradient(#ffe44d,#f5b800);border-radius:8px;box-shadow:0 4px 0 #8a6400,0 8px 18px #0008;transform:skewX(-8deg)}
+.btn.ghost{color:#fff;background:linear-gradient(#e8202f,#9e0a19);box-shadow:0 4px 0 #5a0610,0 8px 18px #0008}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.flag{position:relative}.flag svg{width:100%;height:auto;overflow:visible}
+.flag img{position:absolute;width:38%;right:4%;bottom:2%;border:5px solid #fff;border-radius:6px;transform:rotate(7deg);box-shadow:0 12px 24px #000a}
+.stamp{position:absolute;left:8%;bottom:6%;background:var(--red);color:#fff;font:700 italic 18px "Barlow Condensed",sans-serif;padding:6px 14px;border:3px solid #fff;border-radius:6px;transform:rotate(-6deg);box-shadow:0 6px 14px #0009}
+.rib{position:relative;margin:18px 0 34px;padding:16px max(4vw,16px,(100vw - 1240px)/2);background:linear-gradient(#e8202f,#a00a18);box-shadow:0 0 0 4px #000,0 0 0 7px #fff3;transform:skewY(-1.5deg)}
+.rib>div{transform:skewY(1.5deg);display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
+.rib b{font:400 clamp(22px,2.8vw,34px) "Russo One",sans-serif;font-style:italic;text-shadow:2px 2px 0 #000}
+.rib span{font:700 italic clamp(18px,2vw,24px) "Barlow Condensed",sans-serif;color:var(--yel);text-shadow:2px 2px 0 #000}
+.rib a{margin-left:auto;color:#fff;font:700 italic 19px "Barlow Condensed",sans-serif}
+.board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;margin-bottom:26px}
+.panel{background:var(--panel);border:2px solid #ffffff2e;border-radius:16px;box-shadow:0 0 0 3px var(--edge),0 16px 40px #000a;padding:clamp(20px,3vw,34px)}
+.med{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.med li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;align-items:center}
+.med i{width:70px;height:70px;border-radius:50%;border:4px solid var(--yel);background:radial-gradient(circle at 35% 30%,#2a4fd0,#061450);display:grid;place-items:center;box-shadow:0 4px 0 #000}
+.med i svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.med h3{color:var(--yel);font:700 italic 22px "Barlow Condensed",sans-serif;margin:0}.med p{margin:0;color:var(--soft)}
+.big{font:400 clamp(48px,6vw,72px)/1 "Russo One",sans-serif;color:#fff;text-shadow:3px 3px 0 var(--red)}
+.goods{container-type:inline-size}
+.bench{--mm:calc((100cqw - 36px) / 73.58);display:flex;flex-wrap:wrap;align-items:flex-start;gap:22px 18px;margin-bottom:28px}
+.bench a{flex:none;width:calc(var(--mm) * var(--w));display:block;color:#fff;text-decoration:none}
+.bench .pic{height:calc(var(--mm) * 20.19);display:flex;align-items:flex-end}
+.bench img{display:block;width:calc(var(--mm) * var(--w));height:auto;border-radius:3px;box-shadow:0 10px 18px #000c}
+.bench .fl{position:relative;perspective:900px;transition:transform .2s}
+.bench a:hover .fl{transform:scale(1.04)}
+.bench .fi{position:relative;transition:transform .6s;transform-style:preserve-3d}
+.bench .fi img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bench .fi img.back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:rotateY(180deg)}
+.bench a:hover .fi.two,.bench a:focus-visible .fi.two{transform:rotateY(180deg)}
+.bench a.long{width:100%;display:flex;gap:18px;align-items:center}.bench a.long .pic{height:auto;flex:none}.bench a.long .t{flex:1}
+.bench a.long h3{margin-top:0}
+.tag{display:inline-block;margin-top:10px;font:700 12px "Barlow",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px}.tag.open{background:var(--yel);color:#111}.tag.race{background:var(--red);color:#fff}
+.bench a.long .tag{margin-top:0}
+.ruler a{margin-left:auto;color:var(--yel);font-weight:700}
+.ruler{width:100%;display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px}
+.ruler i{display:block;flex:none;width:calc(var(--mm) * 10);height:8px;border:2px solid #fff;border-top:0}
+@container (max-width:520px){
+  .bench{--mm:calc(100cqw / 62)}
+  .bench a{width:100%;display:flex;gap:14px;align-items:center}
+  .bench .pic{height:auto;flex:none;width:calc(var(--mm) * 27.95)}
+  .bench a.long{flex-direction:column;align-items:flex-start}.bench a.long .pic{width:auto}
+  .bench h3{margin-top:0}
+}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.kit a{display:block;color:#fff;text-decoration:none}
+.kit img,.made img{width:100%;aspect-ratio:3/2;object-fit:cover;border:5px solid #fff;border-radius:6px;box-shadow:0 8px 16px #000a;transition:transform .2s}
+.kit a:nth-child(odd) img,.made figure:nth-of-type(odd) img{transform:rotate(-2.5deg)}.kit a:nth-child(even) img,.made figure:nth-of-type(even) img{transform:rotate(2deg)}
+.kit a:hover img{transform:rotate(0) scale(1.04)}
+.kit img.whole{object-fit:contain;background:#4a4a4a}
+.made{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px;align-items:center;margin-top:26px}
+.made figure{margin:0}.made img{aspect-ratio:auto}.made figcaption{margin-top:12px;color:var(--soft);font-size:15px}.made figcaption b{display:block;color:#fff;font:400 18px "Russo One",sans-serif}
+.made h3{color:var(--yel);font:700 italic 24px "Barlow Condensed",sans-serif;margin:0 0 6px}.made p{margin:0;color:var(--soft)}
+.goods h3{font-size:18px;margin-top:14px}.goods p{font-size:15px;color:var(--soft);margin:2px 0 8px}
+.price{display:inline-block;background:var(--yel);color:#111;font:700 italic 20px "Barlow Condensed",sans-serif;padding:1px 10px;border-radius:4px;transform:skewX(-8deg)}
+.price.soon{background:var(--red);color:#fff}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-bottom:26px}
+.trio .panel{display:flex;flex-direction:column}.trio .panel>a:last-child{margin-top:auto;align-self:flex-start}
+.tbl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 10px;margin:6px 0 14px;font-size:16px}
+.tbl b{color:var(--yel);font-family:"Barlow Condensed",sans-serif;font-size:18px}.tbl em{grid-column:1/-1;font:700 italic 19px "Barlow Condensed",sans-serif;color:#fff;background:var(--red);padding:2px 10px;border-radius:4px;margin-top:6px}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+.steps:before{content:"";position:absolute;left:35px;right:10%;top:33px;border-top:6px dashed #ffffff55}
+.steps li{position:relative;display:block}.steps i{margin-bottom:12px}.steps p{color:var(--soft);font-size:16px}
+.classes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.classes span{border:2px solid var(--yel);border-radius:999px;padding:3px 14px;font:700 italic 18px "Barlow Condensed",sans-serif}
+.serv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.serv div{background:#ffffff0d;border-radius:10px;padding:16px;border-top:5px solid var(--red)}.serv div:nth-child(even){border-color:#fff}.serv p{color:var(--soft);font-size:16px;margin:0}
+.touch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{font:600 16px Barlow,sans-serif}
+input,select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 12px;font:16px Barlow,sans-serif;border:2px solid #ffffff66;border-radius:6px;background:#000a;color:#fff}
+footer{margin-top:40px;background:#000c}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;padding-block:26px;color:#cfd6f5;font-size:16px}
+footer svg{width:180px;color:#fff}footer p{margin:0}
+@media(max-width:900px){.hero,.board,.touch{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}.serv{grid-template-columns:repeat(2,minmax(0,1fr))}.made{grid-template-columns:1fr 1fr}.made>div{grid-column:1/-1}nav{margin-left:0}.flag{max-width:560px}}
+@media(max-width:640px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps:before{display:none}.rib a{margin-left:0}}
+@media(max-width:440px){.steps,fieldset{grid-template-columns:minmax(0,1fr)}.kit,.serv{gap:14px}nav a{font-size:16px;padding:0 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bench .fl,.bench .fi,.kit img{transition:none}}
+
+textarea{display:block;width:100%;min-height:110px;margin-top:4px;padding:10px 12px;font:16px/1.4 Barlow,sans-serif;border:2px solid #ffffff66;border-radius:6px;background:#000a;color:#fff;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--yel);outline-offset:1px;border-color:var(--yel)}
+.form{display:grid;gap:26px}
+.form fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form legend{font:400 24px "Russo One",sans-serif;color:var(--yel);transform:skewX(-8deg);margin-bottom:10px;padding:0}
+.full{grid-column:1/-1}
+.hint{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:2px}
+.req{color:var(--yel)}
+.form .checks,.checks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 10px;border:0;padding:0;margin:0}
+.checks>span{width:100%;font:600 16px Barlow,sans-serif}
+.checks label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid #ffffff40;border-radius:999px;background:#0006;font-weight:600;cursor:pointer}
+.checks input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--yel)}
+.checks label:has(input:checked){border-color:var(--yel);background:#ffd40022}
+.agree{display:flex;gap:12px;align-items:flex-start;font-weight:400}
+.agree input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--yel)}
+.sent{border:2px solid var(--yel);border-radius:10px;padding:16px;background:#ffd40018}.sent[hidden]{display:none}
+.err{color:#ff8a8a;font-weight:600}.err:empty{display:none}
+@media(max-width:640px){.form fieldset{grid-template-columns:minmax(0,1fr)}}
+.small{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="112 34 804 304"><g fill="none" stroke="currentColor" stroke-width="13.5" stroke-miterlimit="8"><circle cx="292.5" cy="60" r="16.3"/><path d="M275 72 127.500 314H566"/><circle cx="577.7" cy="317" r="11.8" stroke-width="10.5"/><path d="M856 143H826L796 290 775 309Q769 314 759 313"/><circle cx="743" cy="311.5" r="16.3"/><path d="M727 312H710L694 297Q690 293 682 293H662Q653 293 648 284L615 222H566L554 283H503L490 245H414L393 283H345L332.500 245H249L224 283H185L292 108H320L372.500 252 453 108H480L518 224"/><path d="M508 283 544 108H675C717 112 722 208 655 221L677 259H757Q768 259 771 246L790 143H728L735 108H897L904 70H480"/><circle cx="465" cy="62.800" r="16.300"/><path d="M449 64H441Q438 64 436 66L373 127Q368.500 131 368.500 138V180Q368.500 188 365 193L358 205"/><path d="M300.600 163 268 212.500H319ZM462.500 166.500 435 212.500H478ZM579 143H650Q671 143 667 162 663 188 642 188H571Z"/></g></symbol></svg>
+<div class="note">Design draft for review. The form is a preview: it checks your answers but sends nothing yet.</div>
+<div class="chq" aria-hidden="true"></div>
+<div class="w">
+<header>
+<a href="./" aria-label="AART home"><svg viewBox="112 34 804 304" aria-hidden="true"><use href="#logo" x="112" y="34" width="804" height="304"/></svg></a>
+<nav aria-label="Main"><a class="shop" href="/shop/">Shop</a><a href="./">AART home</a><a href="./#race">Races</a><span data-lang-switch></span></nav>
+</header>
+<main>
+<div class="hero2" style="padding-block:10px 26px"><span class="script">Race with us</span><h1>Apply for sponsorship</h1>
+<p style="font-size:19px;color:#e8edff;max-width:60ch;margin-top:18px">Win with us, or run an event, and we may put boards in your car or on your prize table. In return: test new boards honestly, share your settings and lap times, send photos we can publish, and say we sponsor you.</p></div>
+
+<form class="panel form" id="sponsor" novalidate>
+<fieldset><legend>About you</legend>
+<label for="s-name">Name <span class="req">*</span><input id="s-name" name="name" autocomplete="name" required></label>
+<label for="s-email">Email <span class="req">*</span><input id="s-email" name="email" type="email" autocomplete="email" required></label>
+<label for="s-country">Country<input id="s-country" name="country" autocomplete="country-name"></label>
+<label for="s-club">Club or raceway<input id="s-club" name="club"></label>
+<label for="s-as" class="full">Applying as<select id="s-as" name="applying_as"><option>A racer</option><option>A team</option><option>An event or club organiser</option></select></label>
+</fieldset>
+
+<fieldset><legend>Why you?</legend>
+<label for="s-classes" class="full">Classes you race<input id="s-classes" name="classes" placeholder="For example: 1/24 Eurosport, BSCRA Genesis, Saloon"></label>
+<label for="s-results" class="full">Recent results <span class="req">*</span><span class="hint">Event, class, date and where you finished. Wins, podiums and lap records all count.</span><textarea id="s-results" name="results" required></textarea></label>
+<label for="s-links" class="full">Links to results or race reports<span class="hint">Results pages, timing sheets or forum threads. One per line.</span><textarea id="s-links" name="result_links" style="min-height:70px"></textarea></label>
+<label for="s-events" class="full">Events you plan to race this year<textarea id="s-events" name="events" style="min-height:70px"></textarea></label>
+</fieldset>
+
+<fieldset><legend>How you'll share AART</legend>
+<fieldset class="checks"><span>Where you post</span>
+<label><input type="checkbox" name="channels" value="Instagram">Instagram</label>
+<label><input type="checkbox" name="channels" value="Facebook">Facebook</label>
+<label><input type="checkbox" name="channels" value="YouTube">YouTube</label>
+<label><input type="checkbox" name="channels" value="TikTok">TikTok</label>
+<label><input type="checkbox" name="channels" value="X">X</label>
+<label><input type="checkbox" name="channels" value="Forums">Forums</label>
+<label><input type="checkbox" name="channels" value="Club newsletter">Club newsletter</label>
+<label><input type="checkbox" name="channels" value="Car livery">Stickers on my car</label>
+</fieldset>
+<label for="s-handles" class="full">Your accounts or pages<span class="hint">Handles or links, so we can see what you post.</span><textarea id="s-handles" name="handles" style="min-height:70px"></textarea></label>
+<label for="s-reach">Followers, roughly<input id="s-reach" name="followers" inputmode="numeric" placeholder="All accounts together"></label>
+<label for="s-share" class="full">What you'll share <span class="req">*</span><span class="hint">Setups, lap times, videos, race reports, honest reviews: tell us your plan.</span><textarea id="s-share" name="share_plan" required></textarea></label>
+</fieldset>
+
+<fieldset><legend>What you'd like</legend>
+<fieldset class="checks"><span>Boards and kit</span>
+<label><input type="checkbox" name="wants" value="Remora 1.2">Remora 1.2</label>
+<label><input type="checkbox" name="wants" value="Remora 2">Remora 2</label>
+<label><input type="checkbox" name="wants" value="Remora 3">Remora 3</label>
+<label><input type="checkbox" name="wants" value="Remora 4">Remora 4</label>
+<label><input type="checkbox" name="wants" value="WiFi Link">WiFi Link</label>
+<label><input type="checkbox" name="wants" value="Motors">Motors</label>
+<label><input type="checkbox" name="wants" value="Prize table">Prizes for an event</label>
+</fieldset>
+<label for="s-notes" class="full">Anything else?<textarea id="s-notes" name="notes" style="min-height:70px"></textarea></label>
+</fieldset>
+
+<label class="agree"><input type="checkbox" name="agree" required><span>If you sponsor me, I'll test boards honestly, share my settings and lap times, send photos you can publish, and say AART sponsors me. <span class="req">*</span></span></label>
+<p class="small" style="margin:0">We only use your answers to consider your application. We never sell your details.</p>
+<p class="err" id="sponsor-err" role="alert"></p>
+<div class="row"><button class="btn" type="submit">Send my application</button></div>
+<div class="sent" id="sponsor-sent" hidden role="status"><b>Thanks, your application is ready.</b> This page is a preview, so nothing was sent. In the live site, it goes to the AART team and we reply within two weeks.</div>
+</form>
+</main>
+</div>
+<footer><div class="chq" aria-hidden="true"></div><div class="w"><svg viewBox="112 34 804 304" role="img" aria-label="AART"><use href="#logo" x="112" y="34" width="804" height="304"/></svg><p>Boards for brushless slot cars, wherever you race them.<br>sales@aart.dev</p><span class="script" style="font-size:30px">See you at Corby!</span></div></footer>
+<script>{
+// Both AART forms: check the answers, then show the confirmation. Nothing is sent until a delivery address is set up.
+const T=(s,...a)=>window.aartT?window.aartT(s,...a):s;
+document.querySelectorAll('form[data-demo], #sponsor').forEach(f=>f.addEventListener('submit',e=>{
+ e.preventDefault();const err=f.querySelector('.err');
+ const bad=[...f.querySelectorAll('[required]')].find(i=>!i.checkValidity());
+ if(bad){err.textContent=bad.type==='email'&&bad.value?T('Please check your email address.'):bad.type==='checkbox'?T('Please tick the box to agree.'):T('Please fill in the fields marked *.');bad.focus();return}
+ err.textContent='';const out=f.querySelector('.sent');out.hidden=false;out.scrollIntoView({block:'nearest'});
+}));
+}</script>
+
+</body>
+</html>

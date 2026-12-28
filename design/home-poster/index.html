@@ -99,7 +99,7 @@ nav a:hover{background:var(--red);border-color:#fff}nav a.shop{background:var(--
 .serv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .serv div{background:#ffffff0d;border-radius:10px;padding:16px;border-top:5px solid var(--red)}.serv div:nth-child(even){border-color:#fff}.serv p{color:var(--soft);font-size:16px;margin:0}
 .touch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
-fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}textarea{display:block;width:100%;min-height:110px;margin-top:4px;padding:10px 12px;font:16px/1.4 Barlow,sans-serif;border:2px solid #ffffff66;border-radius:6px;background:#000a;color:#fff;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid var(--yel);outline-offset:1px;border-color:var(--yel)}.form{display:grid;gap:26px}.form fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.form legend{font:400 24px "Russo One",sans-serif;color:var(--yel);transform:skewX(-8deg);margin-bottom:10px;padding:0}.full{grid-column:1/-1}.hint{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:2px}.req{color:var(--yel)}.form .checks,.checks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 10px;border:0;padding:0;margin:0}.checks>span{width:100%;font:600 16px Barlow,sans-serif}.checks label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid #ffffff40;border-radius:999px;background:#0006;font-weight:600;cursor:pointer}.checks input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--yel)}.checks label:has(input:checked){border-color:var(--yel);background:#ffd40022}.agree{display:flex;gap:12px;align-items:flex-start;font-weight:400}.agree input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--yel)}.sent{border:2px solid var(--yel);border-radius:10px;padding:16px;background:#ffd40018}.sent[hidden]{display:none}.err{color:#ff8a8a;font-weight:600}.err:empty{display:none}@media(max-width:640px){.form fieldset{grid-template-columns:minmax(0,1fr)}}
 label{font:600 16px Barlow,sans-serif}
 input,select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 12px;font:16px Barlow,sans-serif;border:2px solid #ffffff66;border-radius:6px;background:#000a;color:#fff}
 footer{margin-top:40px;background:#000c}
@@ -113,7 +113,7 @@ footer svg{width:180px;color:#fff}footer p{margin:0}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="112 34 804 304"><g fill="none" stroke="currentColor" stroke-width="13.5" stroke-miterlimit="8"><circle cx="292.5" cy="60" r="16.3"/><path d="M275 72 127.500 314H566"/><circle cx="577.7" cy="317" r="11.8" stroke-width="10.5"/><path d="M856 143H826L796 290 775 309Q769 314 759 313"/><circle cx="743" cy="311.5" r="16.3"/><path d="M727 312H710L694 297Q690 293 682 293H662Q653 293 648 284L615 222H566L554 283H503L490 245H414L393 283H345L332.500 245H249L224 283H185L292 108H320L372.500 252 453 108H480L518 224"/><path d="M508 283 544 108H675C717 112 722 208 655 221L677 259H757Q768 259 771 246L790 143H728L735 108H897L904 70H480"/><circle cx="465" cy="62.800" r="16.300"/><path d="M449 64H441Q438 64 436 66L373 127Q368.500 131 368.500 138V180Q368.500 188 365 193L358 205"/><path d="M300.600 163 268 212.500H319ZM462.500 166.500 435 212.500H478ZM579 143H650Q671 143 667 162 663 188 642 188H571Z"/></g></symbol></svg>
-<div class="note">Design draft for review. Photos, prices and test figures are from the current site; the race times are from the British Open poster. The form is a preview and sends nothing.</div>
+<div class="note">Design draft for review. Photos, prices and test figures are from the current site; the race times are from the British Open poster. The forms are previews and send nothing.</div>
 <div class="chq" aria-hidden="true"></div>
 <div class="w">
 <header>
@@ -178,14 +178,30 @@ footer svg{width:180px;color:#fff}footer p{margin:0}
 <figure><img src="s-it.jpg" alt="Remora IT"><figcaption><b>Remora IT</b>Built for Slot.it motors and chassis, sold only by Slot.it.</figcaption></figure></div></section>
 
 <section class="touch">
-<div class="panel"><h2>We back racers who share</h2><p>Win with us, or run an event, and we may put boards in your car or on your prize table. In return: test new boards honestly, share your settings and lap times, send photos we can publish, and say we sponsor you.</p><a class="btn" href="#touch">Apply for sponsorship</a></div>
+<div class="panel"><h2>We back racers who share</h2><p>Win with us, or run an event, and we may put boards in your car or on your prize table. In return: test new boards honestly, share your settings and lap times, send photos we can publish, and say we sponsor you.</p><a class="btn" href="sponsor.html">Apply for sponsorship</a></div>
 <div class="panel" id="touch"><h2>Stay in touch</h2><p>News you ask for, nothing else. We never sell your details.</p>
-<fieldset disabled><label for="n">Name<input id="n" placeholder="Your name"></label><label for="e">Email<input id="e" placeholder="you@example.com"></label><label for="c">Club or raceway<input id="c" placeholder="Or none yet"></label><label for="r">What do you race?<select id="r"><option>1/24 scale</option></select></label></fieldset></div>
+<form class="form" id="keep" data-demo novalidate>
+<fieldset><label for="n">Name<input id="n" name="name" autocomplete="name" placeholder="Your name"></label><label for="e">Email <span class="req">*</span><input id="e" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label><label for="c">Club or raceway<input id="c" name="club" placeholder="Or none yet"></label><label for="r">What do you race?<select id="r" name="scale"><option>1/24 scale</option><option>1/32 scale</option><option>Both</option><option>Not yet</option></select></label>
+<fieldset class="checks"><span>Tell me about</span><label><input type="checkbox" name="topics" value="boards" checked>New boards</label><label><input type="checkbox" name="topics" value="races" checked>Races and results</label><label><input type="checkbox" name="topics" value="sponsorship">Sponsorship</label></fieldset></fieldset>
+<p class="err" role="alert"></p>
+<div class="row"><button class="btn" type="submit">Keep me posted</button></div>
+<div class="sent" hidden role="status"><b>Thanks, you're on the list.</b> This page is a preview, so nothing was sent.</div>
+</form></div>
 </section>
 </div>
 
 <footer><div class="chq" aria-hidden="true"></div><div class="w"><svg viewBox="112 34 804 304" role="img" aria-label="AART"><use href="#logo" x="112" y="34" width="804" height="304"/></svg><p>Boards for brushless slot cars, wherever you race them.<br>sales@aart.dev</p><span class="script" style="font-size:30px">See you at Corby!</span></div></footer>
 
+<script>{
+// Both AART forms: check the answers, then show the confirmation. Nothing is sent until a delivery address is set up.
+const T=(s,...a)=>window.aartT?window.aartT(s,...a):s;
+document.querySelectorAll('form[data-demo], #sponsor').forEach(f=>f.addEventListener('submit',e=>{
+ e.preventDefault();const err=f.querySelector('.err');
+ const bad=[...f.querySelectorAll('[required]')].find(i=>!i.checkValidity());
+ if(bad){err.textContent=bad.type==='email'&&bad.value?T('Please check your email address.'):bad.type==='checkbox'?T('Please tick the box to agree.'):T('Please fill in the fields marked *.');bad.focus();return}
+ err.textContent='';const out=f.querySelector('.sent');out.hidden=false;out.scrollIntoView({block:'nearest'});
+}));
+}</script>
 <script>{
 const $=i=>document.getElementById(i),N='http://www.w3.org/2000/svg';
 const ic={scale:'<path d="M6 20h22l-3-12H9zM17 8V4M12 4h10"/>',bolt:'<path d="M19 2 7 18h9l-2 14 12-17h-9z"/>',chip:'<rect x="9" y="9" width="16" height="16" rx="2"/><path d="M13 4v5M21 4v5M13 25v5M21 25v5M4 13h5M4 21h5M25 13h5M25 21h5"/>',wifi:'<path d="M4 13a19 19 0 0 1 26 0M8 18a13 13 0 0 1 18 0M12 23a7 7 0 0 1 10 0"/><circle cx="17" cy="28" r="1.5"/>',pin:'<path d="M17 31s-10-9-10-17a10 10 0 0 1 20 0c0 8-10 17-10 17z"/><circle cx="17" cy="14" r="3.5"/>',car:'<path d="M4 22h26l-3-7-8-3H11l-5 4zM9 22a3 3 0 1 0 6 0M21 22a3 3 0 1 0 6 0"/>',tag:'<path d="M4 4h12l14 14-12 12L4 16z"/><circle cx="10" cy="10" r="2"/>',cup:'<path d="M10 4h14v8a7 7 0 0 1-14 0zM10 7H5a5 5 0 0 0 5 6M24 7h5a5 5 0 0 1-5 6M17 19v6M11 30h12l-1-5H12z"/>'};
