@@ -55,7 +55,6 @@
       "id": "remorait",
       "name": "Remora IT",
       "description": "Double-sided speed controller board, specifically for SLOT.IT spec. motors and designed to fit their chassis.",
-      "price_gbp": 30,
       "weight_grams": 1,
       "category": "speed_controller",
       "note": "Available soon from SLOT.IT",

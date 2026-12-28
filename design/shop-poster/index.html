@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AART shop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;1,700&family=Barlow+Condensed:ital,wght@0,600;1,700&family=Kaushan+Script&family=Russo+One&display=swap">
+<script src="i18n.js"></script>
+<style>
+:root{color-scheme:dark;--blue:#012169;--red:#c8102e;--yel:#ffd400;--ink:#fff;--soft:#c9d4ff;--panel:#060b22e6;--edge:#2f6bff}
+*,:before,:after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip;background:#03103f radial-gradient(circle at 72% 14%,#3d7bff 0,#1340c8 18%,#0a2486 40%,#03103f 75%) fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 72% 14%,#ffffff10 0 1.2deg,transparent 1.2deg 7deg);-webkit-mask:radial-gradient(circle at 72% 14%,#000 10%,transparent 70%);mask:radial-gradient(circle at 72% 14%,#000 10%,transparent 70%)}
+img,svg{max-width:100%;display:block}
+a{color:var(--yel)}a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+p{margin:0 0 12px;max-width:62ch}
+h1,h2,h3{font-family:"Russo One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.2vw,76px);transform:skewX(-8deg);text-shadow:0 4px 0 #000,0 0 30px #3d7bff}
+h2{font-size:clamp(30px,3.8vw,46px);hyphens:auto;overflow-wrap:break-word;color:var(--yel);transform:skewX(-8deg);text-shadow:3px 3px 0 #000;margin-bottom:16px}
+h3{font-size:21px;margin-bottom:4px}
+.w{position:relative;padding:0 max(4vw,16px,(100vw - 1240px)/2)}
+.note{background:#000;color:#fff;font-size:14px;padding:8px max(4vw,16px,(100vw - 1240px)/2)}
+.script{font-family:"Kaushan Script",cursive;color:var(--yel);font-size:clamp(28px,3.4vw,44px);line-height:1.1;text-shadow:3px 3px 0 #000;transform:rotate(-4deg);display:inline-block}
+.chq{height:22px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/22px 22px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding-block:16px}
+header>a{color:#fff;filter:drop-shadow(0 0 10px #3d7bff)}header>a svg{width:150px;height:auto}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;color:#fff;text-decoration:none;font:700 italic 18px "Barlow Condensed",sans-serif;background:#00000055;border:2px solid #ffffff40;border-radius:999px}
+.lang-select{min-height:44px;padding:0 12px;font:700 italic 18px "Barlow Condensed",sans-serif;color:#fff;background:#00000055;border:2px solid #ffffff40;border-radius:999px}.lang-select option{color:#111}
+nav a:hover{background:var(--red);border-color:#fff}nav a.shop{background:var(--yel);color:#111;border-color:var(--yel)}nav a.shop:hover{background:#fff;border-color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px;align-items:center;padding-block:20px 10px}
+.hero p{font-size:19px;color:#e8edff;max-width:46ch;margin:22px 0}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;font:700 italic 21px "Barlow Condensed",sans-serif;text-decoration:none;color:#111;background:linear-gradient(#ffe44d,#f5b800);border-radius:8px;box-shadow:0 4px 0 #8a6400,0 8px 18px #0008;transform:skewX(-8deg)}
+.btn.ghost{color:#fff;background:linear-gradient(#e8202f,#9e0a19);box-shadow:0 4px 0 #5a0610,0 8px 18px #0008}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.flag{position:relative}.flag svg{width:100%;height:auto;overflow:visible}
+.flag img{position:absolute;width:38%;right:4%;bottom:2%;border:5px solid #fff;border-radius:6px;transform:rotate(7deg);box-shadow:0 12px 24px #000a}
+.stamp{position:absolute;left:8%;bottom:6%;background:var(--red);color:#fff;font:700 italic 18px "Barlow Condensed",sans-serif;padding:6px 14px;border:3px solid #fff;border-radius:6px;transform:rotate(-6deg);box-shadow:0 6px 14px #0009}
+.rib{position:relative;margin:18px 0 34px;padding:16px max(4vw,16px,(100vw - 1240px)/2);background:linear-gradient(#e8202f,#a00a18);box-shadow:0 0 0 4px #000,0 0 0 7px #fff3;transform:skewY(-1.5deg)}
+.rib>div{transform:skewY(1.5deg);display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
+.rib b{font:400 clamp(22px,2.8vw,34px) "Russo One",sans-serif;font-style:italic;text-shadow:2px 2px 0 #000}
+.rib span{font:700 italic clamp(18px,2vw,24px) "Barlow Condensed",sans-serif;color:var(--yel);text-shadow:2px 2px 0 #000}
+.rib a{margin-left:auto;color:#fff;font:700 italic 19px "Barlow Condensed",sans-serif}
+.board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;margin-bottom:26px}
+.panel{background:var(--panel);border:2px solid #ffffff2e;border-radius:16px;box-shadow:0 0 0 3px var(--edge),0 16px 40px #000a;padding:clamp(20px,3vw,34px)}
+.med{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.med li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;align-items:center}
+.med i{width:70px;height:70px;border-radius:50%;border:4px solid var(--yel);background:radial-gradient(circle at 35% 30%,#2a4fd0,#061450);display:grid;place-items:center;box-shadow:0 4px 0 #000}
+.med i svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.med h3{color:var(--yel);font:700 italic 22px "Barlow Condensed",sans-serif;margin:0}.med p{margin:0;color:var(--soft)}
+.big{font:400 clamp(48px,6vw,72px)/1 "Russo One",sans-serif;color:#fff;text-shadow:3px 3px 0 var(--red)}
+.goods{container-type:inline-size}
+.bench{--mm:calc((100cqw - 36px) / 73.58);display:flex;flex-wrap:wrap;align-items:flex-start;gap:22px 18px;margin-bottom:28px}
+.bench a{flex:none;width:calc(var(--mm) * var(--w));display:block;color:#fff;text-decoration:none}
+.bench .pic{height:calc(var(--mm) * 20.19);display:flex;align-items:flex-end}
+.bench img{display:block;width:calc(var(--mm) * var(--w));height:auto;border-radius:3px;box-shadow:0 10px 18px #000c;transition:transform .2s}
+.bench a:hover img{transform:scale(1.04)}
+.bench a.long{width:100%;display:flex;gap:18px;align-items:center}.bench a.long .pic{height:auto;flex:none}.bench a.long .t{flex:1}
+.bench a.long h3{margin-top:0}
+.tag{display:inline-block;margin-top:10px;font:700 12px "Barlow",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px}.tag.open{background:var(--yel);color:#111}.tag.race{background:var(--red);color:#fff}
+.bench a.long .tag{margin-top:0}
+.ruler a{margin-left:auto;color:var(--yel);font-weight:700}
+.ruler{width:100%;display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px}
+.ruler i{display:block;flex:none;width:calc(var(--mm) * 10);height:8px;border:2px solid #fff;border-top:0}
+@container (max-width:520px){
+  .bench{--mm:calc(100cqw / 62)}
+  .bench a{width:100%;display:flex;gap:14px;align-items:center}
+  .bench .pic{height:auto;flex:none;width:calc(var(--mm) * 27.95)}
+  .bench a.long{flex-direction:column;align-items:flex-start}.bench a.long .pic{width:auto}
+  .bench h3{margin-top:0}
+}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.kit a{display:block;color:#fff;text-decoration:none}
+.kit img,.made img{width:100%;aspect-ratio:3/2;object-fit:cover;border:5px solid #fff;border-radius:6px;box-shadow:0 8px 16px #000a;transition:transform .2s}
+.kit a:nth-child(odd) img,.made figure:nth-of-type(odd) img{transform:rotate(-2.5deg)}.kit a:nth-child(even) img,.made figure:nth-of-type(even) img{transform:rotate(2deg)}
+.kit a:hover img{transform:rotate(0) scale(1.04)}
+.kit img.whole{object-fit:contain;background:#4a4a4a}
+.made{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px;align-items:center;margin-top:26px}
+.made figure{margin:0}.made img{aspect-ratio:auto}.made figcaption{margin-top:12px;color:var(--soft);font-size:15px}.made figcaption b{display:block;color:#fff;font:400 18px "Russo One",sans-serif}
+.made h3{color:var(--yel);font:700 italic 24px "Barlow Condensed",sans-serif;margin:0 0 6px}.made p{margin:0;color:var(--soft)}
+.goods h3{font-size:18px;margin-top:14px}.goods p{font-size:15px;color:var(--soft);margin:2px 0 8px}
+.price{display:inline-block;background:var(--yel);color:#111;font:700 italic 20px "Barlow Condensed",sans-serif;padding:1px 10px;border-radius:4px;transform:skewX(-8deg)}
+.price.soon{background:var(--red);color:#fff}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-bottom:26px}
+.trio .panel{display:flex;flex-direction:column}.trio .panel>a:last-child{margin-top:auto;align-self:flex-start}
+.tbl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 10px;margin:6px 0 14px;font-size:16px}
+.tbl b{color:var(--yel);font-family:"Barlow Condensed",sans-serif;font-size:18px}.tbl em{grid-column:1/-1;font:700 italic 19px "Barlow Condensed",sans-serif;color:#fff;background:var(--red);padding:2px 10px;border-radius:4px;margin-top:6px}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+.steps:before{content:"";position:absolute;left:35px;right:10%;top:33px;border-top:6px dashed #ffffff55}
+.steps li{position:relative;display:block}.steps i{margin-bottom:12px}.steps p{color:var(--soft);font-size:16px}
+.classes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.classes span{border:2px solid var(--yel);border-radius:999px;padding:3px 14px;font:700 italic 18px "Barlow Condensed",sans-serif}
+.serv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.serv div{background:#ffffff0d;border-radius:10px;padding:16px;border-top:5px solid var(--red)}.serv div:nth-child(even){border-color:#fff}.serv p{color:var(--soft);font-size:16px;margin:0}
+.touch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{font:600 16px Barlow,sans-serif}
+input,select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 12px;font:16px Barlow,sans-serif;border:2px solid #ffffff66;border-radius:6px;background:#000a;color:#fff}
+footer{margin-top:40px;background:#000c}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;padding-block:26px;color:#cfd6f5;font-size:16px}
+footer svg{width:180px;color:#fff}footer p{margin:0}
+@media(max-width:900px){.hero,.board,.touch{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}.serv{grid-template-columns:repeat(2,minmax(0,1fr))}.made{grid-template-columns:1fr 1fr}.made>div{grid-column:1/-1}nav{margin-left:0}.flag{max-width:560px}}
+@media(max-width:640px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps:before{display:none}.rib a{margin-left:0}}
+@media(max-width:440px){.steps,fieldset{grid-template-columns:minmax(0,1fr)}.kit,.serv{gap:14px}nav a{font-size:16px;padding:0 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bench img,.kit img{transition:none}}
+
+.hero2{padding-block:18px 26px}.hero2 p{font-size:19px;color:#e8edff;max-width:56ch;margin:18px 0 0}
+.basket-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:700 italic 18px "Barlow Condensed",sans-serif;color:#111;background:var(--yel);border:2px solid var(--yel);border-radius:999px;cursor:pointer}
+.basket-btn b{background:#111;color:var(--yel);border-radius:999px;padding:0 8px;font-style:normal}
+section.panel{margin-bottom:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;background:#0b1440;border:2px solid #ffffff22;border-radius:12px;overflow:hidden}
+.card .ph{background:#fff;aspect-ratio:3/2;display:grid;place-items:center;padding:12px}
+.card .ph{overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px #0006)}
+.card .ph.dark{background:#4a4a4a}
+.card .bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card p{font-size:15px;color:var(--soft);margin:0}
+.card .size{font-size:14px;color:#9fb0ee}
+.card .buy{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.add{min-height:44px;padding:0 18px;font:700 italic 19px "Barlow Condensed",sans-serif;color:#fff;background:linear-gradient(#e8202f,#9e0a19);border:0;border-radius:8px;box-shadow:0 3px 0 #5a0610;cursor:pointer}
+.add:hover{filter:brightness(1.15)}.add.done{background:#1f7a3a;box-shadow:0 3px 0 #0d3a1a}
+.where{font:700 italic 18px "Barlow Condensed",sans-serif;color:var(--yel)}
+.tag{display:inline-block;align-self:flex-start;font:700 12px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px}
+.tag.open{background:var(--yel);color:#111}.tag.race{background:var(--red);color:#fff}.tag.partner{background:#334155;color:#e2e8f0}
+.tw{overflow-x:auto;border-radius:10px;border:2px solid #ffffff22}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #ffffff1a;vertical-align:middle}
+th{font:700 italic 17px "Barlow Condensed",sans-serif;color:var(--yel);background:#0b1440}
+td:first-child{font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#ffffff0a}
+td .tag{white-space:nowrap}td a{font-weight:700;text-decoration:none}
+.win{color:var(--yel);font-weight:700}
+.us{background:#1340c833}
+.small{font-size:14px;color:var(--soft);margin-top:10px}
+.parts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.parts li{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;gap:14px;align-items:center;background:#0b1440;border-radius:10px;padding:8px 12px}
+.parts img{width:64px;height:48px;object-fit:contain;background:#fff;border-radius:6px}
+.parts .noimg{width:64px;height:48px;border-radius:6px;background:#ffffff14}
+.parts b{display:block}.parts div span{font-size:14px;color:var(--soft)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-bottom:26px}
+.duo section.panel{margin-bottom:0}
+#basket{position:fixed;inset:0 0 0 auto;width:min(420px,100vw);background:#060b22;border-left:3px solid var(--yel);box-shadow:-20px 0 40px #000a;z-index:50;padding:22px;display:flex;flex-direction:column;gap:14px;transform:translateX(105%);transition:transform .25s;overflow-y:auto}
+#basket.open{transform:none}
+#basket h2{margin:0}
+.x{margin-left:auto;background:none;border:2px solid #ffffff40;color:#fff;border-radius:999px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#0b1440;border-radius:8px;padding:10px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{min-width:36px;min-height:36px;border-radius:6px;border:2px solid #ffffff40;background:none;color:#fff;font-size:18px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font:400 22px "Russo One",sans-serif;border-top:2px solid #ffffff22;padding-top:12px}
+.demo{background:#ffd40018;border:2px dashed var(--yel);border-radius:10px;padding:14px;font-size:15px}
+.demo[hidden]{display:none}
+#scrim{position:fixed;inset:0;background:#0008;z-index:40}#scrim[hidden]{display:none}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.parts li{grid-template-columns:48px minmax(0,1fr);}.parts img,.parts .noimg{width:48px;height:40px}.parts .price,.parts .add{grid-column:2}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="112 34 804 304"><g fill="none" stroke="currentColor" stroke-width="13.5" stroke-miterlimit="8"><circle cx="292.5" cy="60" r="16.3"/><path d="M275 72 127.500 314H566"/><circle cx="577.7" cy="317" r="11.8" stroke-width="10.5"/><path d="M856 143H826L796 290 775 309Q769 314 759 313"/><circle cx="743" cy="311.5" r="16.3"/><path d="M727 312H710L694 297Q690 293 682 293H662Q653 293 648 284L615 222H566L554 283H503L490 245H414L393 283H345L332.500 245H249L224 283H185L292 108H320L372.500 252 453 108H480L518 224"/><path d="M508 283 544 108H675C717 112 722 208 655 221L677 259H757Q768 259 771 246L790 143H728L735 108H897L904 70H480"/><circle cx="465" cy="62.800" r="16.300"/><path d="M449 64H441Q438 64 436 66L373 127Q368.500 131 368.500 138V180Q368.500 188 365 193L358 205"/><path d="M300.600 163 268 212.500H319ZM462.500 166.500 435 212.500H478ZM579 143H650Q671 143 667 162 663 188 642 188H571Z"/></g></symbol></svg>
+<div class="note">Demo of the new shop for review. Prices and photos are from the current site. The basket works, but checkout is a preview: nothing is ordered or charged.</div>
+<div class="chq" aria-hidden="true"></div>
+<div class="w">
+<header>
+<a href="/" aria-label="AART home"><svg viewBox="112 34 804 304" aria-hidden="true"><use href="#logo" x="112" y="34" width="804" height="304"/></svg></a>
+<nav aria-label="Main"><a href="#boards">Boards</a><a href="#choose">Which board?</a><a href="#kit">Programmer</a><a href="#motor">Motor</a><a href="/">AART home</a><a href="https://motors.a10y.workers.dev/">Motors</a><a href="https://slotcar-directory.a10y.workers.dev/">Tracks</a><button class="basket-btn" id="openBasket" type="button"><span>Basket</span><b id="count">0</b></button><span data-lang-switch></span></nav>
+</header>
+<main>
+<div class="hero2"><span class="script">Made in Britain</span><h1>The AART shop</h1>
+<p>Speed controllers, programmers and motors for brushless slot cars. Every board comes pre-flashed with open-source ESCape32.</p></div>
+
+<section class="panel" id="boards"><h2>Speed controllers</h2>
+<div class="cards" id="boardCards"></div></section>
+
+<section class="panel" id="choose"><h2>Which board is right for me?</h2>
+<p>Every board runs open-source ESCape32 firmware. Remora 1 is open hardware; our other designs are available under licence.</p>
+<div class="tw"><table id="chooser"></table></div>
+<p class="small">Weights are being re-measured. Remora 4's size is to come.</p></section>
+
+<section class="panel" id="compare"><h2>Tested against other boards</h2>
+<p>Remora 1 against four other boards, tested independently with the same 3000Kv motor and flywheel.</p>
+<div class="tw"><table id="tested"></table></div></section>
+
+<div class="duo">
+<section class="panel" id="kit"><h2>WiFi Link programmer</h2>
+<div class="cards" id="kitCard"></div>
+<h3 style="margin-top:22px">Spare parts</h3>
+<ul class="parts" id="parts"></ul></section>
+<section class="panel" id="motor"><h2>AART motor</h2>
+<div class="cards" id="motorCard"></div></section>
+</div>
+
+<section class="panel" id="partners"><h2>Made by our partners</h2>
+<p>Our designs, built and sold by others.</p>
+<div class="cards" id="partnerCards"></div></section>
+
+<section class="panel" id="help"><h2>Questions before you buy?</h2>
+<p>Not sure which board suits your car or class? Email sales@aart.dev and we'll help you choose. We ship from the UK.</p></section>
+</main>
+</div>
+
+<div id="scrim" hidden></div>
+<aside id="basket" aria-label="Basket" aria-hidden="true">
+<div class="row"><h2>Your basket</h2><button class="x" id="closeBasket" type="button" aria-label="Close basket">×</button></div>
+<p id="empty">Your basket is empty.</p>
+<ul class="lines" id="lines"></ul>
+<div class="total"><span>Total</span><span id="total">£0.00</span></div>
+<p class="small">Shipping is added at checkout.</p>
+<button class="btn" id="checkout" type="button">Checkout</button>
+<div class="demo" id="demo" hidden><b>This is a demo.</b> In the live shop, Checkout opens a secure card payment page from Stripe, with Apple Pay and Google Pay. Nothing is ordered or charged here.</div>
+</aside>
+
+<footer><div class="chq" aria-hidden="true"></div><div class="w"><svg viewBox="112 34 804 304" role="img" aria-label="AART"><use href="#logo" x="112" y="34" width="804" height="304"/></svg><p>Boards for brushless slot cars, wherever you race them.<br>sales@aart.dev</p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i);
+const T=(s,...a)=>window.aartT?window.aartT(s,...a):s.replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const gbp=n=>'£'+Number(n).toFixed(2);
+const num=n=>Number(n).toLocaleString(window.AART_LANG||'en',{maximumFractionDigits:2});
+// Shop details not in products.json: photo, group, sides, set-up and design.
+const INFO={
+ remora1:{img:'b-r1.jpg',group:'open',label:'Remora 1.2',sides:'Double-sided',setup:'WiFi Link',design:'Open hardware',grams:2},
+ remora2:{img:'b-r2.jpg',group:'race',label:'Remora 2',sides:'Single-sided',setup:'WiFi Link',design:'Licensable',grams:3},
+ remora3:{img:'b-r3.jpg',group:'race',label:'Remora 3',sides:'Double-sided',setup:'Programmer coming',design:'Licensable',grams:1},
+ remora4:{img:'b-r4.jpg',group:'race',label:'Remora 4',sides:'Single-sided',setup:'Programmer coming',design:'Licensable',grams:2,blurb:'New form factor for the most demanding racers.'},
+ remora1g:{img:'s-trixie.jpg',group:'partner',label:'Trixie 2.0',sides:'Single-sided',setup:'WiFi Link',design:'Licensed',where:'From MidAmerica'},
+ remorait:{img:'s-it.jpg',group:'partner',label:'Remora IT',sides:'Double-sided',setup:'WiFi Link',design:'Licensed',where:'From Slot.it'},
+ wifilink:{img:'link.jpg',dark:1},motor_22k:{img:'motor.jpg',dark:1},
+ wifilink_clamp:{img:'clamp.jpg'},wifilink_adapter:{img:'aart-adapter.jpg'},wifilink_clip:{img:'croc.jpg'}};
+const GROUP={open:'Open hardware',race:'Race ready',partner:'Made by partners'};
+const FOR={open:'Hobbyists, makers and clubs',race:'Racers who want a tested board',partner:'Genesis class and Slot.it racers'};
+const tag=id=>INFO[id]&&INFO[id].group?`<span class="tag ${INFO[id].group}">${GROUP[INFO[id].group]}</span>`:'';
+let P={},cart={};
+try{cart=JSON.parse(localStorage.getItem('aart-cart')||'{}')}catch{}
+const save=()=>{try{localStorage.setItem('aart-cart',JSON.stringify(cart))}catch{}};
+function card(p){
+ const i=INFO[p.id]||{},d=p.dimensions_mm;
+ const buy=i.where?`<span class="where">${i.where}</span>`:`<span class="price">${gbp(p.price_gbp)}</span><button class="add" type="button" data-add="${p.id}">Add to basket</button>`;
+ return `<article class="card"><div class="ph${i.dark?' dark':''}"><img src="img/${i.img}" alt="${i.label||p.name}"></div><div class="bd">${tag(p.id)}<h3>${i.label||p.name}</h3>${i.blurb?`<p>${i.blurb}</p>`:''}<p>${p.description}</p>${d&&d.length?`<p class="size">${T('Size: {0}',d.map(num).join(' × ')+' mm')}</p>`:''}<div class="buy">${buy}</div></div></article>`;
+}
+function render(){
+ const list=Object.values(P);
+ $('boardCards').innerHTML=['remora1','remora2','remora3','remora4'].map(id=>P[id]).filter(Boolean).map(card).join('');
+ $('partnerCards').innerHTML=['remora1g','remorait'].map(id=>P[id]).filter(Boolean).map(card).join('');
+ $('kitCard').innerHTML=P.wifilink?card(P.wifilink):'';
+ $('motorCard').innerHTML=P.motor_22k?card(P.motor_22k):'';
+ $('parts').innerHTML=list.filter(p=>p.category==='programmer_part').map(p=>{const i=INFO[p.id]||{};return `<li>${i.img?`<img src="img/${i.img}" alt="">`:'<span class="noimg"></span>'}<div><b>${p.name}</b><span>${p.description}</span></div><span class="price">${gbp(p.price_gbp)}</span><button class="add" type="button" data-add="${p.id}">Add</button></li>`}).join('');
+ $('chooser').innerHTML='<thead><tr><th>Board</th><th>Type</th><th>Best for</th><th>Sides</th><th>Size (mm)</th><th>Weight</th><th>Set up with</th><th>Design</th><th>Price</th></tr></thead><tbody>'+
+  ['remora1','remora2','remora3','remora4','remora1g','remorait'].filter(id=>P[id]).map(id=>{const p=P[id],i=INFO[id],d=p.dimensions_mm;
+   return `<tr><td>${i.label}</td><td>${tag(id)}</td><td>${FOR[i.group]}</td><td>${i.sides}</td><td>${d&&d.length?d.map(num).join(' × '):'To come'}</td><td>${i.grams?num(i.grams)+' g':''}</td><td>${i.setup}</td><td>${i.design}</td><td>${i.where||`<a href="#boards">${gbp(p.price_gbp)}</a>`}</td></tr>`}).join('')+'</tbody>';
+ drawBasket();
+}
+const TESTED=[['Weight','1.51g','1.90g','2.35g','2.31g','2.00g'],['PCB Area','380mm²','437mm²','532mm²','529mm²','394mm²'],['Board Type','Double-sided','Single-sided','Single-sided','Single-sided','Single-sided'],['Start Voltage','1.505V','2.348V','2.193V','1.978V','1.957V'],['Time to Proper Rotation','30ms','75ms','68ms','68ms','Would not start'],['Peak Current (Start)','14A','20A','20A','20A','11A (could not start)'],['Auto Brake','No','No','Yes','Yes','No']];
+$('tested').innerHTML='<thead><tr><th></th><th class="us">Remora 1</th><th>Raivis Edition A</th><th>Latvian V2.10</th><th>Latvian V2.8</th><th>Do Slot</th></tr></thead><tbody>'+TESTED.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map((c,k)=>`<td${k?'':' class="us"'}>${c}</td>`).join('')}</tr>`).join('')+'</tbody>';
+function drawBasket(){
+ const ids=Object.keys(cart).filter(id=>P[id]&&cart[id]>0);let n=0,t=0;
+ $('lines').innerHTML=ids.map(id=>{const p=P[id],q=cart[id];n+=q;t+=q*p.price_gbp;return `<li><div><b>${(INFO[id]||{}).label||p.name}</b><br><span class="small">${gbp(p.price_gbp)}</span></div><div class="qty"><button type="button" data-q="${id}" data-d="-1" aria-label="${T('One fewer {0}',p.name)}">−</button><span>${q}</span><button type="button" data-q="${id}" data-d="1" aria-label="${T('One more {0}',p.name)}">+</button></div><b>${gbp(q*p.price_gbp)}</b></li>`}).join('');
+ $('count').textContent=n;$('total').textContent=gbp(t);$('empty').hidden=n>0;$('checkout').disabled=n===0;$('checkout').style.opacity=n?1:.5;
+}
+function openB(o){$('basket').classList.toggle('open',o);$('basket').setAttribute('aria-hidden',!o);$('scrim').hidden=!o;if(!o)$('demo').hidden=true;}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');
+ if(a){const id=a.dataset.add;cart[id]=(cart[id]||0)+1;save();drawBasket();a.classList.add('done');a.dataset.was=a.dataset.was||a.textContent;a.textContent=T('Added');setTimeout(()=>{a.classList.remove('done');a.textContent=T(a.dataset.was)},1200);return}
+ const q=e.target.closest('[data-q]');
+ if(q){const id=q.dataset.q;cart[id]=Math.max(0,(cart[id]||0)+ +q.dataset.d);if(!cart[id])delete cart[id];save();drawBasket()}
+});
+$('openBasket').onclick=()=>openB(true);$('closeBasket').onclick=()=>openB(false);$('scrim').onclick=()=>openB(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openB(false)});
+$('checkout').onclick=()=>{$('demo').hidden=false};
+fetch('products.json').then(r=>r.json()).then(d=>{d.products.forEach(p=>P[p.id]=p);render()});
+}</script>
+
+</body>
+</html>
