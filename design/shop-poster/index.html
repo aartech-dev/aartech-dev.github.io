@@ -113,6 +113,18 @@ section.panel{margin-bottom:26px}
 .card .ph{background:#fff;aspect-ratio:3/2;display:grid;place-items:center;padding:12px}
 .card .ph{overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px #0006)}
 .card .ph.dark{background:#4a4a4a}
+.ph{position:relative}
+.flip{perspective:900px;cursor:pointer}
+.flipper{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flipper img,.series img{position:absolute;inset:0}
+.flipper img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flipper img.back{transform:rotateY(180deg)}
+.card:hover .flipper,.flip:focus-visible .flipper,.flip.on .flipper{transform:rotateY(180deg)}
+.series{cursor:pointer}.series img{opacity:0;transition:opacity .4s}.series img.on{opacity:1}
+.hint{position:absolute;right:8px;bottom:8px;z-index:2;font:700 12px Barlow,sans-serif;letter-spacing:.04em;background:#000b;color:#fff;padding:2px 8px;border-radius:999px;pointer-events:none}
+.dots{position:absolute;left:0;right:0;bottom:8px;z-index:2;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:8px;height:8px;border-radius:50%;background:#fff6}.dots i.on{background:var(--yel)}
+@media(prefers-reduced-motion:reduce){.flipper,.series img{transition:none}}
 .card .bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card p{font-size:15px;color:var(--soft);margin:0}
 .card .size{font-size:14px;color:#9fb0ee}
@@ -218,14 +230,14 @@ const gbp=n=>'£'+Number(n).toFixed(2);
 const num=n=>Number(n).toLocaleString(window.AART_LANG||'en',{maximumFractionDigits:2});
 // Shop details not in products.json: photo, group, sides, set-up and design.
 const INFO={
- remora1:{img:'b-r1.jpg',group:'open',label:'Remora 1.2',sides:'Double-sided',setup:'WiFi Link',design:'Open hardware',grams:2},
- remora2:{img:'b-r2.jpg',group:'race',label:'Remora 2',sides:'Single-sided',setup:'WiFi Link',design:'Licensable',grams:3},
+ remora1:{img:'b-r1.jpg',back:'b-r1-bot.jpg',group:'open',label:'Remora 1.2',sides:'Double-sided',setup:'WiFi Link',design:'Open hardware',grams:2},
+ remora2:{img:'b-r2.jpg',back:'b-r2-bot.jpg',group:'race',label:'Remora 2',sides:'Single-sided',setup:'WiFi Link',design:'Licensable',grams:3},
  remora3:{img:'b-r3.jpg',group:'race',label:'Remora 3',sides:'Double-sided',setup:'Programmer coming',design:'Licensable',grams:1},
  remora4:{img:'b-r4.jpg',group:'race',label:'Remora 4',sides:'Single-sided',setup:'Programmer coming',design:'Licensable',grams:2,blurb:'New form factor for the most demanding racers.'},
  remora1ma:{img:'s-ma-r1.jpg',group:'partner',label:'Remora 1',sides:'Double-sided',setup:'WiFi Link',design:'Open hardware',where:'From MidAmerica',for:'Racers buying from MidAmerica'},
- remora1g:{img:'s-trixie.jpg',group:'partner',label:'Trixie 2.0',for:'BSCRA Genesis class racers',sides:'Single-sided',setup:'WiFi Link',design:'Licensed',where:'From MidAmerica'},
- remorait:{img:'s-it.jpg',group:'partner',label:'Remora IT',for:'Slot.it racers',sides:'Double-sided',setup:'WiFi Link',design:'Licensed',where:'From Slot.it'},
- wifilink:{img:'link-top.jpg',dark:1},motor_22k:{img:'motor.jpg',dark:1},
+ remora1g:{img:'s-trixie.jpg',back:'s-trixie-bot.jpg',group:'partner',label:'Trixie 2.0',for:'BSCRA Genesis class racers',sides:'Single-sided',setup:'WiFi Link',design:'Licensed',where:'From MidAmerica'},
+ remorait:{img:'s-it.jpg',back:'s-it-bot.jpg',group:'partner',label:'Remora IT',for:'Slot.it racers',sides:'Double-sided',setup:'WiFi Link',design:'Licensed',where:'From Slot.it'},
+ wifilink:{img:'link-top.jpg',dark:1},motor_22k:{img:'motor.jpg',dark:1,series:['m-aart-motor-sideon.jpg','m-aart-motor-half.jpg','m-aart-motor-shaft.jpg','m-aart-motor.jpg']},
  wifilink_clamp:{img:'clamp.jpg'},wifilink_adapter:{img:'aart-adapter.jpg'},wifilink_clip:{img:'croc.jpg'}};
 const GROUP={open:'Open hardware',race:'Race ready',partner:'Made by partners'};
 const FOR={open:'Hobbyists, makers and clubs',race:'Racers who want a tested board',partner:'Genesis class and Slot.it racers'};
@@ -236,7 +248,11 @@ const save=()=>{try{localStorage.setItem('aart-cart',JSON.stringify(cart))}catch
 function card(p){
  const i=INFO[p.id]||{},d=p.dimensions_mm;
  const buy=i.where?(p.url?`<a class="where" href="${p.url}" rel="noopener">${i.where}</a>`:`<span class="where">${i.where}</span>`):`<span class="price">${gbp(p.price_gbp)}</span><button class="add" type="button" data-add="${p.id}">Add to basket</button>`;
- return `<article class="card"><div class="ph${i.dark?' dark':''}"><img src="img/${i.img}" alt="${i.label||p.name}"></div><div class="bd">${tag(p.id)}<h3>${i.label||p.name}</h3>${i.blurb?`<p>${i.blurb}</p>`:''}<p>${p.description}</p>${d&&d.length?`<p class="size">${T('Size: {0}',d.map(num).join(' × ')+' mm')}</p>`:''}${p.part_number?`<p class="size">${T('Part no. {0}',p.part_number)}</p>`:''}<div class="buy">${buy}</div></div></article>`;
+ const name=i.label||p.name;
+ const ph=i.back?`<div class="ph flip" tabindex="0" role="button" aria-label="${T('Turn over {0}',name)}"><div class="flipper"><img src="img/${i.img}" alt="${T('{0}, top',name)}"><img class="back" src="img/${i.back}" alt="${T('{0}, underside',name)}"></div><span class="hint">${T('Turn over')}</span></div>`
+  :i.series?`<div class="ph series${i.dark?' dark':''}" tabindex="0" role="button" aria-label="${T('More photos of {0}',name)}">${i.series.map((f,k)=>`<img src="img/${f}" alt="${name}"${k?'':' class="on"'}>`).join('')}<span class="dots">${i.series.map((f,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</span></div>`
+  :`<div class="ph${i.dark?' dark':''}"><img src="img/${i.img}" alt="${name}"></div>`;
+ return `<article class="card">${ph}<div class="bd">${tag(p.id)}<h3>${i.label||p.name}</h3>${i.blurb?`<p>${i.blurb}</p>`:''}<p>${p.description}</p>${d&&d.length?`<p class="size">${T('Size: {0}',d.map(num).join(' × ')+' mm')}</p>`:''}${p.part_number?`<p class="size">${T('Part no. {0}',p.part_number)}</p>`:''}<div class="buy">${buy}</div></div></article>`;
 }
 function render(){
  const list=Object.values(P);
@@ -264,6 +280,19 @@ document.addEventListener('click',e=>{
  const q=e.target.closest('[data-q]');
  if(q){const id=q.dataset.q;cart[id]=Math.max(0,(cart[id]||0)+ +q.dataset.d);if(!cart[id])delete cart[id];save();drawBasket()}
 });
+// Board photos turn over on hover or keyboard focus, and on a tap for touch screens.
+document.addEventListener('click',e=>{const f=e.target.closest('.flip');if(f)f.classList.toggle('on')});
+document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.closest('.flip');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f.classList.toggle('on')}});
+// The motor's photos play in turn while the pointer or focus is on them.
+let timer=null;
+const show=(el,n)=>{el.querySelectorAll('img').forEach((m,k)=>m.classList.toggle('on',k===n));el.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===n))};
+const play=el=>{if(timer)return;let n=0;const len=el.querySelectorAll('img').length;timer=setInterval(()=>{n=(n+1)%len;show(el,n)},1100)};
+const stop=el=>{clearInterval(timer);timer=null;show(el,0)};
+document.addEventListener('mouseover',e=>{const el=e.target.closest('.card');const sr=el&&el.querySelector('.series');if(sr)play(sr)});
+document.addEventListener('mouseout',e=>{const el=e.target.closest('.card');const sr=el&&el.querySelector('.series');if(sr&&!el.contains(e.relatedTarget))stop(sr)});
+document.addEventListener('focusin',e=>{const sr=e.target.closest&&e.target.closest('.series');if(sr)play(sr)});
+document.addEventListener('focusout',e=>{const sr=e.target.closest&&e.target.closest('.series');if(sr)stop(sr)});
+document.addEventListener('click',e=>{const sr=e.target.closest('.series');if(sr){timer?stop(sr):play(sr)}});
 $('openBasket').onclick=()=>openB(true);$('closeBasket').onclick=()=>openB(false);$('scrim').onclick=()=>openB(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openB(false)});
 $('checkout').onclick=()=>{$('demo').hidden=false};
