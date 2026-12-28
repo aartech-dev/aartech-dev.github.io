@@ -55,8 +55,13 @@ nav a:hover{background:var(--red);border-color:#fff}nav a.shop{background:var(--
 .bench{--mm:calc((100cqw - 36px) / 73.58);display:flex;flex-wrap:wrap;align-items:flex-start;gap:22px 18px;margin-bottom:28px}
 .bench a{flex:none;width:calc(var(--mm) * var(--w));display:block;color:#fff;text-decoration:none}
 .bench .pic{height:calc(var(--mm) * 20.19);display:flex;align-items:flex-end}
-.bench img{display:block;width:calc(var(--mm) * var(--w));height:auto;border-radius:3px;box-shadow:0 10px 18px #000c;transition:transform .2s}
-.bench a:hover img{transform:scale(1.04)}
+.bench img{display:block;width:calc(var(--mm) * var(--w));height:auto;border-radius:3px;box-shadow:0 10px 18px #000c}
+.bench .fl{position:relative;perspective:900px;transition:transform .2s}
+.bench a:hover .fl{transform:scale(1.04)}
+.bench .fi{position:relative;transition:transform .6s;transform-style:preserve-3d}
+.bench .fi img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bench .fi img.back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:rotateY(180deg)}
+.bench a:hover .fi.two,.bench a:focus-visible .fi.two{transform:rotateY(180deg)}
 .bench a.long{width:100%;display:flex;gap:18px;align-items:center}.bench a.long .pic{height:auto;flex:none}.bench a.long .t{flex:1}
 .bench a.long h3{margin-top:0}
 .tag{display:inline-block;margin-top:10px;font:700 12px "Barlow",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px}.tag.open{background:var(--yel);color:#111}.tag.race{background:var(--red);color:#fff}
@@ -103,7 +108,7 @@ footer svg{width:180px;color:#fff}footer p{margin:0}
 @media(max-width:900px){.hero,.board,.touch{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}.serv{grid-template-columns:repeat(2,minmax(0,1fr))}.made{grid-template-columns:1fr 1fr}.made>div{grid-column:1/-1}nav{margin-left:0}.flag{max-width:560px}}
 @media(max-width:640px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps:before{display:none}.rib a{margin-left:0}}
 @media(max-width:440px){.steps,fieldset{grid-template-columns:minmax(0,1fr)}.kit,.serv{gap:14px}nav a{font-size:16px;padding:0 12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bench img,.kit img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bench .fl,.bench .fi,.kit img{transition:none}}
 </style>
 </head>
 <body>
@@ -187,7 +192,7 @@ const ic={scale:'<path d="M6 20h22l-3-12H9zM17 8V4M12 4h10"/>',bolt:'<path d="M1
 const svg=k=>`<i><svg viewBox="0 0 34 34" aria-hidden="true">${ic[k]}</svg></i>`;
 $('why').innerHTML=[['scale','Lightest yet','Remora 3 weighs just 1g. Remora 1.2, at 1.51g, was the lightest of five boards we tested.'],['bolt','Starts at 1.2 volts','The lowest of any board, and spinning properly in 30 milliseconds.'],['chip','Open firmware','ESCape32 on every board, so you can see what it does. Remora 1 is open hardware too.'],['wifi','Set up over WiFi','One small programmer for Remora 1, 2 and IT, and the MidAmerica Trixie.']].map(([k,h,p])=>`<li>${svg(k)}<div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
 // Boards are drawn to one scale: --w is each board's length in mm (Remora 4's is estimated from its parts until measured).
-$('bench').innerHTML=[['b-r4.jpg','Remora 4','New form factor for the most demanding racers.','£49.95',44,'long','race'],['b-r3.jpg','Remora 3','Double-sided, smallest and lightest yet: 1g, 22.45 × 12.95mm','£49.95',22.45,'','race'],['b-r1.jpg','Remora 1.2','Double-sided, 2,000 to 22,500Kv','£30.00',23.18,'','open'],['b-r2.jpg','Remora 2','Single-sided, same motor range','£39.95',27.95,'','race']].map(([s,h,p,c,w,k,g])=>`<a href="/shop/#choose"${k?` class="${k}"`:''} style="--w:${w}"><div class="pic"><img src="${s}" alt="${h}"></div><div class="t"><span class="tag ${g}">${g=='open'?'Open hardware':'Race ready'}</span><h3>${h}</h3><p>${p}</p><span class="price">${c}</span></div></a>`).join('')+'<div class="ruler"><i></i><span>10 mm</span><span>Boards shown to scale</span><a href="/shop/#choose">Compare the boards</a></div>';
+$('bench').innerHTML=[['b-r4.jpg','Remora 4','New form factor for the most demanding racers.','£49.95',44,'long','race','b-r4-bot.jpg'],['b-r3.jpg','Remora 3','Double-sided, smallest and lightest yet: 1g, 22.45 × 12.95mm','£49.95',22.45,'','race'],['b-r1.jpg','Remora 1.2','Double-sided, 2,000 to 22,500Kv','£30.00',23.18,'','open','b-r1-bot.jpg'],['b-r2.jpg','Remora 2','Single-sided, same motor range','£39.95',27.95,'','race','b-r2-bot.jpg']].map(([s,h,p,c,w,k,g,b])=>`<a href="/shop/#choose"${k?` class="${k}"`:''} style="--w:${w}"><div class="pic"><div class="fl"><div class="fi${b?' two':''}"><img src="${s}" alt="${h}">${b?`<img class="back" src="${b}" alt="">`:''}</div></div></div><div class="t"><span class="tag ${g}">${g=='open'?'Open hardware':'Race ready'}</span><h3>${h}</h3><p>${p}</p><span class="price">${c}</span></div></a>`).join('')+'<div class="ruler"><i></i><span>10 mm</span><span>Boards shown to scale</span><a href="/shop/#choose">Compare the boards</a></div>';
 $('kit').innerHTML=[['link-top.jpg','WiFi Link','Programmer with adapter, cable, box and clip','£27.50','','kit'],['motor.jpg','22,000Kv motor','Proven in Eurosport, 13.68mm across','£26.95','','motor']].map(([s,h,p,c,k,go])=>`<a href="/shop/#${go}"><img src="${s}" alt="${h}"${k?` class="${k}"`:''}><h3>${h}</h3><p>${p}</p><span class="price">${c}</span></a>`).join('');
 $('steps').innerHTML=[['pin','Find a club','Search the track directory for somewhere near you.'],['car','Have a go','Borrow a car and controller. Fall off a lot. Everyone does.'],['tag','Pick a class','What each one means, what it costs and which car to buy.'],['cup','Enter a race','From club night to the UK series and the ISRA Worlds.']].map(([k,h,p])=>`<li>${svg(k)}<h3>${h}</h3><p>${p}</p></li>`).join('');
 $('times').innerHTML=[['Saturday 20 February',[['09:30','Doors open for practice'],['14:30','Saloon qualifying and race'],['17:30','OG12 Sports practice and qualifying']]],['Sunday 21 February',[['08:00','Doors open for OG12 practice'],['10:00','OG12 Sports race'],['13:20','Eurosports practice'],['15:00','Eurosports race']]]].map(([d,r])=>`<em>${d}</em>`+r.map(([t,x])=>`<b>${t}</b><span>${x}</span>`).join('')).join('');

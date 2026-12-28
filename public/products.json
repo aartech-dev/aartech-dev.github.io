@@ -64,7 +64,7 @@
       "price_gbp": 49.95,
       "weight_grams": 2,
       "category": "speed_controller",
-      "images": ["Remora4_top.jpg"]
+      "images": ["Remora4_top.jpg", "Remora4_bot.jpg"]
     },
     {
       "id": "remorait",
