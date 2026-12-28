@@ -13,7 +13,6 @@
     },
     {
       "id": "remora1ma",
-      "part_number": "R0010",
       "name": "Remora 1",
       "description": "Remora 1 built and sold by MidAmerica, with the newest firmware. For motors up to 22,000Kv, and drag-strip safe.",
       "weight_grams": 2,
@@ -21,7 +20,7 @@
       "category": "speed_controller",
       "note": "Available from MidAmerica",
       "url": "https://slotcarstore.net/pages/Remora-ESC-Board-For-Brushless-Motors-Newest-Firmware-W139868.html",
-      "images": ["Remora1_top.png"]
+      "images": ["MidAmerica_Remora1.jpg"]
     },
     {
       "id": "remora1g",
