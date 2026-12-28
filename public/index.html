@@ -1335,7 +1335,7 @@
                     { id: "remora1", name: "Remora 1.2", price_gbp: 30, weight_grams: 2, dimensions_mm: [23.18, 16.32], images: ["Remora1_top.png", "Remora1_bot.png"], category: "speed_controller", description: "Double-sided speed controller board" },
                     { id: "remora2", name: "Remora 2", price_gbp: 39.95, weight_grams: 3, dimensions_mm: [27.95, 20.19], images: ["Remora2_top.png", "Remora2_bot.png"], category: "speed_controller", description: "Single-sided speed controller board" },
                     { id: "remora3", name: "Remora 3", price_gbp: 49.95, weight_grams: 1, dimensions_mm: [22.45, 12.95], images: ["Remora3_top.jpg"], category: "speed_controller", description: "Double-sided, and our smallest and lightest board yet at just 1g. Pre-flashed with ESCape32. Pin pads for a programmer based on the WiFi Link design, coming soon" },
-                    { id: "remora4", name: "Remora 4", price_gbp: 49.95, weight_grams: 2, images: ["Remora4_top.jpg"], category: "speed_controller", description: "Single-sided long speed controller board, pre-flashed with ESCape32. In independent back-to-back tests every motor completed a 200-lap run on it with no shutdowns, and the board ran noticeably cooler than the Remora 1.2. Pin pads for a programmer based on the WiFi Link design, coming soon" },
+                    { id: "remora4", name: "Remora 4", price_gbp: 49.95, weight_grams: 2, images: ["Remora4_top.jpg"], category: "speed_controller", description: "Single-sided long speed controller board, pre-flashed with ESCape32. Runs noticeably cooler than the Remora 1.2. Pin pads for a programmer based on the WiFi Link design, coming soon" },
                     { id: "remorait", name: "Remora™ IT", price_gbp: 0, note: "Available exclusively from SLOT.IT", weight_grams: 1, images: [], category: "speed_controller", description: "Scale model racing eCom, exclusively distributed by SLOT.IT at their own pricing." },
                     { id: "wifilink", name: "WiFi Link", price_gbp: 27.50, weight_grams: 25, images: ["wifi-link.jpg"], category: "programmer", description: "Complete programmer for Remora" },
                     { id: "wifilink_clamp", name: "WiFi Link Clamp", price_gbp: 5, weight_grams: 10, images: ["clamp.jpg"], category: "programmer_part", description: "Replacement clamp" },
@@ -1376,6 +1376,7 @@
             remora2:  { group: 'race',    label: 'Remora 2',   sides: 'Single-sided', setup: 'WiFi Link',         design: 'Licensable',    grams: 3 },
             remora3:  { group: 'race',    label: 'Remora 3',   sides: 'Double-sided', setup: 'Programmer coming', design: 'Licensable',    grams: 1 },
             remora4:  { group: 'race',    label: 'Remora 4',   sides: 'Single-sided', setup: 'Programmer coming', design: 'Licensable',    grams: 2 },
+            remora1ma: { group: 'partner', label: 'Remora 1', sides: 'Double-sided', setup: 'WiFi Link', design: 'Open hardware', where: 'From MidAmerica' },
             remora1g: { group: 'partner', label: 'Trixie 2.0', sides: 'Single-sided', setup: 'WiFi Link',         design: 'Licensed',      where: 'From MidAmerica' },
             remorait: { group: 'partner', label: 'Remora IT',  sides: 'Double-sided', setup: 'WiFi Link',         design: 'Licensed',      where: 'From Slot.it' }
         };
@@ -1394,7 +1395,7 @@
             var lang = window.AART_LANG || 'en';
             var num = function(n) { return Number(n).toLocaleString(lang, { maximumFractionDigits: 2 }); };
             var byId = {}; boards.forEach(function(b) { byId[b.id] = b; });
-            var rows = ['remora1', 'remora2', 'remora3', 'remora4', 'remora1g', 'remorait'].filter(function(id) { return byId[id]; }).map(function(id) {
+            var rows = ['remora1', 'remora2', 'remora3', 'remora4', 'remora1ma', 'remora1g', 'remorait'].filter(function(id) { return byId[id]; }).map(function(id) {
                 var b = byId[id], info = BOARD_INFO[id];
                 var size = b.dimensions_mm && b.dimensions_mm.length ? b.dimensions_mm.map(num).join(' × ') : 'To come';
                 var price = info.where ? info.where : b.price_gbp > 0 ? '<a href="#ordering">£' + Number(b.price_gbp).toFixed(2) + '</a>' : info.where;
@@ -1426,7 +1427,7 @@
                 var buttonHTML = '';
                 if (product.id === 'remora1' || product.id === 'remora2' || product.id === 'remora3' || product.id === 'remora4') {
                     buttonHTML = '<a href="#ordering" class="button">Order Now</a>';
-                } else if (product.id === 'remora1g' || product.id === 'remorait') {
+                } else if (product.id === 'remora1ma' || product.id === 'remora1g' || product.id === 'remorait') {
                     buttonHTML = '';
                 } else {
                     buttonHTML = '<a href="mailto:sales@aart.dev?subject=[' + product.name + ' Inquiry]" class="button">Contact Us</a>';
@@ -1439,6 +1440,7 @@
                     renderProductImages(product.images) +
                     '<p>' + product.description + '</p>' +
                     sizeHTML(product) +
+                    (product.part_number ? '<p class="product-size">' + (window.aartT ? window.aartT('Part no. {0}', product.part_number) : 'Part no. ' + product.part_number) + '</p>' : '') +
                     buttonHTML +
                     '</div>';
             }

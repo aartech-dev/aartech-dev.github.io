@@ -2,6 +2,7 @@
   "products": [
     {
       "id": "remora1",
+      "part_number": "R0012",
       "name": "Remora 1.2",
       "description": "Double-sided speed controller board, pre-flashed with ESCape32. Works with motors from 2,000Kv to 22,500Kv+. Fully open: hardware and firmware",
       "price_gbp": 30,
@@ -9,6 +10,18 @@
       "dimensions_mm": [23.18, 16.32],
       "category": "speed_controller",
       "images": ["Remora1_top.png", "Remora1_bot.png"]
+    },
+    {
+      "id": "remora1ma",
+      "part_number": "R0010",
+      "name": "Remora 1",
+      "description": "Remora 1 built and sold by MidAmerica, with the newest firmware. For motors up to 22,000Kv, and drag-strip safe.",
+      "weight_grams": 2,
+      "dimensions_mm": [23.18, 16.32],
+      "category": "speed_controller",
+      "note": "Available from MidAmerica",
+      "url": "https://slotcarstore.net/pages/Remora-ESC-Board-For-Brushless-Motors-Newest-Firmware-W139868.html",
+      "images": ["Remora1_top.png"]
     },
     {
       "id": "remora1g",
@@ -24,6 +37,7 @@
     },
     {
       "id": "remora2",
+      "part_number": "R0020",
       "name": "Remora 2",
       "description": "Single-sided speed controller board, innovation of Remora 1. Pre-flashed with ESCape32. Works with motors from 2,000Kv to 22,500Kv+",
       "price_gbp": 39.95,
@@ -34,6 +48,7 @@
     },
     {
       "id": "remora3",
+      "part_number": "R0030",
       "name": "Remora 3",
       "description": "Double-sided, and our smallest and lightest board yet at just 1g. Pre-flashed with ESCape32. Pin pads for a programmer based on the WiFi Link design, coming soon",
       "price_gbp": 49.95,
@@ -44,8 +59,9 @@
     },
     {
       "id": "remora4",
+      "part_number": "R0040",
       "name": "Remora 4",
-      "description": "Single-sided long speed controller board, pre-flashed with ESCape32. In independent back-to-back tests every motor completed a 200-lap run on it with no shutdowns, and the board ran noticeably cooler than the Remora 1.2. Pin pads for a programmer based on the WiFi Link design, coming soon",
+      "description": "Single-sided long speed controller board, pre-flashed with ESCape32. Runs noticeably cooler than the Remora 1.2. Pin pads for a programmer based on the WiFi Link design, coming soon",
       "price_gbp": 49.95,
       "weight_grams": 2,
       "category": "speed_controller",
@@ -62,6 +78,7 @@
     },
     {
       "id": "wifilink",
+      "part_number": "W0010",
       "name": "WiFi Link",
       "description": "Programmer for Remora 1, Remora 2, Remora IT (Slot.it) and the MidAmerica Trixie. Fully flashed with 1.4 firmware. Includes adapter, cable, box, and clip",
       "price_gbp": 27.50,
@@ -71,6 +88,7 @@
     },
     {
       "id": "wifilink_clamp",
+      "part_number": "W0011",
       "name": "WiFi Link Clamp",
       "description": "Power clamp for WiFi Link programmer. Safely alter a Remora while a motor is attached",
       "price_gbp": 5,
@@ -80,6 +98,7 @@
     },
     {
       "id": "wifilink_adapter",
+      "part_number": "W0012",
       "name": "WiFi Link Adapter",
       "description": "Replacement adapter for ESP32 S2 mini for WiFi Link programmer",
       "price_gbp": 7,
@@ -89,6 +108,7 @@
     },
     {
       "id": "wifilink_cable",
+      "part_number": "W0013",
       "name": "WiFi Link Cable",
       "description": "Replacement cable for WiFi Link programmer",
       "price_gbp": 2.0,
@@ -98,6 +118,7 @@
     },
     {
       "id": "wifilink_box",
+      "part_number": "W0014",
       "name": "WiFi Link Box",
       "description": "Replacement enclosure/box for WiFi Link programmer",
       "price_gbp": 2.0,
@@ -107,6 +128,7 @@
     },
     {
       "id": "wifilink_clip",
+      "part_number": "W0015",
       "name": "WiFi Link Clip",
       "description": "Replacement crocodile clip for WiFi Link programmer",
       "price_gbp": 1.0,
@@ -116,6 +138,7 @@
     },
     {
       "id": "motor_22k",
+      "part_number": "M0010",
       "name": "22,000Kv Motor",
       "description": "1105, 6 magnet motor (9N6P), 13.68mm diameter, 1.5mm shaft with 110mm lead wires. 5 turns of 0.38mm wire, Delta termination",
       "price_gbp": 22,

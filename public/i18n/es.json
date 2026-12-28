@@ -1,4 +1,12 @@
 {
+"Single-sided long speed controller board, pre-flashed with ESCape32. Runs noticeably cooler than the Remora 1.2. Pin pads for a programmer based on the WiFi Link design, coming soon": "Placa controladora larga de una cara, con ESCape32 ya instalado. Se calienta bastante menos que la Remora 1.2. Pads para un programador basado en el WiFi Link, que llegará pronto",
+"Remora 1 built and sold by MidAmerica, with the newest firmware. For motors up to 22,000Kv, and drag-strip safe.": "Remora 1 fabricada y vendida por MidAmerica, con el firmware más reciente. Para motores de hasta 22.000 Kv, y segura en drag.",
+"Part no. {0}": "Ref. {0}",
+"Part no.": "Ref.",
+"Racers buying from MidAmerica": "Pilotos que compran en MidAmerica",
+"BSCRA Genesis class racers": "Pilotos de la clase Genesis de la BSCRA",
+"Slot.it racers": "Pilotos de Slot.it",
+"Available from MidAmerica": "Disponible en MidAmerica",
 "AART home": "Inicio de AART",
 "Shop": "Tienda",
 "Open hardware": "Hardware abierto",

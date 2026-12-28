@@ -1,4 +1,12 @@
 {
+"Single-sided long speed controller board, pre-flashed with ESCape32. Runs noticeably cooler than the Remora 1.2. Pin pads for a programmer based on the WiFi Link design, coming soon": "Dlouhá jednostranná deska regulátoru s předem nahraným ESCape32. Hřeje znatelně méně než Remora 1.2. Plošky pro programátor založený na WiFi Link, který brzy vyjde",
+"Remora 1 built and sold by MidAmerica, with the newest firmware. For motors up to 22,000Kv, and drag-strip safe.": "Remora 1, kterou vyrábí a prodává MidAmerica, s nejnovějším firmwarem. Pro motory do 22 000 Kv a bezpečná i pro drag.",
+"Part no. {0}": "Kat. č. {0}",
+"Part no.": "Kat. č.",
+"Racers buying from MidAmerica": "Jezdci, kteří nakupují u MidAmerica",
+"BSCRA Genesis class racers": "Jezdci třídy Genesis BSCRA",
+"Slot.it racers": "Jezdci Slot.it",
+"Available from MidAmerica": "K dostání u MidAmerica",
 "AART home": "Domů na AART",
 "Shop": "Obchod",
 "Open hardware": "Otevřený hardware",
