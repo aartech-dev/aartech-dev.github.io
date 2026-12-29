@@ -165,18 +165,20 @@ td .tag{white-space:nowrap}td a{font-weight:700;text-decoration:none}
 #scrim{position:fixed;inset:0;background:#0008;z-index:40}#scrim[hidden]{display:none}
 @media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.parts li{grid-template-columns:48px minmax(0,1fr);}.parts img,.parts .noimg{width:48px;height:40px}.parts .price,.parts .add{grid-column:2}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:10000;background:#ffd400;color:#03103f;font:700 16px "Barlow",sans-serif;padding:10px 16px;border-radius:6px;text-decoration:none}.skip:focus{left:8px}main:focus{outline:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="112 34 804 304"><g fill="none" stroke="currentColor" stroke-width="13.5" stroke-miterlimit="8"><circle cx="292.5" cy="60" r="16.3"/><path d="M275 72 127.500 314H566"/><circle cx="577.7" cy="317" r="11.8" stroke-width="10.5"/><path d="M856 143H826L796 290 775 309Q769 314 759 313"/><circle cx="743" cy="311.5" r="16.3"/><path d="M727 312H710L694 297Q690 293 682 293H662Q653 293 648 284L615 222H566L554 283H503L490 245H414L393 283H345L332.500 245H249L224 283H185L292 108H320L372.500 252 453 108H480L518 224"/><path d="M508 283 544 108H675C717 112 722 208 655 221L677 259H757Q768 259 771 246L790 143H728L735 108H897L904 70H480"/><circle cx="465" cy="62.800" r="16.300"/><path d="M449 64H441Q438 64 436 66L373 127Q368.500 131 368.500 138V180Q368.500 188 365 193L358 205"/><path d="M300.600 163 268 212.500H319ZM462.500 166.500 435 212.500H478ZM579 143H650Q671 143 667 162 663 188 642 188H571Z"/></g></symbol></svg>
-<div class="note">Demo of the new shop for review. Prices and photos are from the current site. The basket works, but checkout is a preview: nothing is ordered or charged.</div>
+<aside class="note" aria-label="About this demo">Demo of the new shop for review. Prices and photos are from the current site. The basket works, but checkout is a preview: nothing is ordered or charged.</aside>
 <div class="chq" aria-hidden="true"></div>
 <div class="w">
 <header>
 <a href="/" aria-label="AART home"><svg viewBox="112 34 804 304" aria-hidden="true"><use href="#logo" x="112" y="34" width="804" height="304"/></svg></a>
 <nav aria-label="Main"><a href="#boards">Boards</a><a href="#choose">Which board?</a><a href="#kit">Programmer</a><a href="#motor">Motor</a><a href="/">AART home</a><a href="https://motors.a10y.workers.dev/">Motors</a><a href="https://slotcar-directory.a10y.workers.dev/">Tracks</a><button class="basket-btn" id="openBasket" type="button"><span>Basket</span><b id="count">0</b></button><span data-lang-switch></span></nav>
 </header>
-<main>
+<main id="main" tabindex="-1">
 <div class="hero2"><span class="script">Designed in Britain</span><h1>The AART shop</h1>
 <p>Speed controllers, programmers and motors for brushless slot cars. Every board comes pre-flashed with open-source ESCape32.</p></div>
 
@@ -211,7 +213,7 @@ td .tag{white-space:nowrap}td a{font-weight:700;text-decoration:none}
 </div>
 
 <div id="scrim" hidden></div>
-<aside id="basket" aria-label="Basket" aria-hidden="true">
+<aside id="basket" aria-label="Basket" aria-hidden="true" inert>
 <div class="row"><h2>Your basket</h2><button class="x" id="closeBasket" type="button" aria-label="Close basket">×</button></div>
 <p id="empty">Your basket is empty.</p>
 <ul class="lines" id="lines"></ul>
@@ -267,13 +269,13 @@ function render(){
  drawBasket();
 }
 const TESTED=[['Weight','1.51g','1.90g','2.35g','2.31g','2.00g'],['PCB Area','380mm²','437mm²','532mm²','529mm²','394mm²'],['Board Type','Double-sided','Single-sided','Single-sided','Single-sided','Single-sided'],['Start Voltage','1.505V','2.348V','2.193V','1.978V','1.957V'],['Time to Proper Rotation','30ms','75ms','68ms','68ms','Would not start'],['Peak Current (Start)','14A','20A','20A','20A','11A (could not start)'],['Auto Brake','No','No','Yes','Yes','No']];
-$('tested').innerHTML='<thead><tr><th></th><th class="us">Remora 1</th><th>Raivis Edition A</th><th>Latvian V2.10</th><th>Latvian V2.8</th><th>Do Slot</th></tr></thead><tbody>'+TESTED.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map((c,k)=>`<td${k?'':' class="us"'}>${c}</td>`).join('')}</tr>`).join('')+'</tbody>';
+$('tested').innerHTML='<thead><tr><th scope="col"><span class="vh">Measure</span></th><th class="us">Remora 1</th><th>Raivis Edition A</th><th>Latvian V2.10</th><th>Latvian V2.8</th><th>Do Slot</th></tr></thead><tbody>'+TESTED.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map((c,k)=>`<td${k?'':' class="us"'}>${c}</td>`).join('')}</tr>`).join('')+'</tbody>';
 function drawBasket(){
  const ids=Object.keys(cart).filter(id=>P[id]&&cart[id]>0);let n=0,t=0;
  $('lines').innerHTML=ids.map(id=>{const p=P[id],q=cart[id];n+=q;t+=q*p.price_gbp;return `<li><div><b>${(INFO[id]||{}).label||p.name}</b><br><span class="small">${p.part_number?p.part_number+' · ':''}${gbp(p.price_gbp)}</span></div><div class="qty"><button type="button" data-q="${id}" data-d="-1" aria-label="${T('One fewer {0}',p.name)}">−</button><span>${q}</span><button type="button" data-q="${id}" data-d="1" aria-label="${T('One more {0}',p.name)}">+</button></div><b>${gbp(q*p.price_gbp)}</b></li>`}).join('');
  $('count').textContent=n;$('total').textContent=gbp(t);$('empty').hidden=n>0;$('checkout').disabled=n===0;$('checkout').style.opacity=n?1:.5;
 }
-function openB(o){$('basket').classList.toggle('open',o);$('basket').setAttribute('aria-hidden',!o);$('scrim').hidden=!o;if(!o)$('demo').hidden=true;}
+function openB(o){const b=$('basket'),was=b.classList.contains('open');b.classList.toggle('open',o);b.setAttribute('aria-hidden',!o);b.inert=!o;$('scrim').hidden=!o;if(!o)$('demo').hidden=true;if(o)$('closeBasket').focus();else if(was)$('openBasket').focus();}
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-add]');
  if(a){const id=a.dataset.add;cart[id]=(cart[id]||0)+1;save();drawBasket();a.classList.add('done');a.dataset.was=a.dataset.was||a.textContent;a.textContent=T('Added');setTimeout(()=>{a.classList.remove('done');a.textContent=T(a.dataset.was)},1200);return}

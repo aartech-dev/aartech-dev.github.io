@@ -6,6 +6,10 @@ L = ["de", "fr", "it", "cs", "es", "pt"]
 here = os.path.dirname(os.path.abspath(__file__))
 T = dict(runpy.run_path(os.path.join(here, "../../../public/i18n/source.py"))["T"])
 T.update({
+"Skip to content": ["Zum Inhalt springen", "Aller au contenu", "Vai al contenuto", "Přejít na obsah", "Saltar al contenido", "Pular para o conteúdo"],
+"About this draft": ["Über diesen Entwurf", "À propos de ce brouillon", "Informazioni su questa bozza", "O tomto návrhu", "Sobre este borrador", "Sobre este rascunho"],
+"About this demo": ["Über diese Demo", "À propos de cette démo", "Informazioni su questa demo", "O této ukázce", "Sobre esta demo", "Sobre esta demonstração"],
+"Measure": ["Messwert", "Mesure", "Misura", "Měření", "Medida", "Medida"],
 "Turn over": ["Umdrehen", "Retourner", "Gira", "Otočit", "Dar la vuelta", "Virar"],
 "Turn over {0}": ["{0} umdrehen", "Retourner la {0}", "Gira la {0}", "Otočit {0}", "Dar la vuelta a la {0}", "Virar a {0}"],
 "{0}, top": ["{0}, Oberseite", "{0}, face avant", "{0}, lato superiore", "{0}, horní strana", "{0}, cara superior", "{0}, lado de cima"],
