@@ -177,7 +177,7 @@ td .tag{white-space:nowrap}td a{font-weight:700;text-decoration:none}
 <nav aria-label="Main"><a href="#boards">Boards</a><a href="#choose">Which board?</a><a href="#kit">Programmer</a><a href="#motor">Motor</a><a href="/">AART home</a><a href="https://motors.a10y.workers.dev/">Motors</a><a href="https://slotcar-directory.a10y.workers.dev/">Tracks</a><button class="basket-btn" id="openBasket" type="button"><span>Basket</span><b id="count">0</b></button><span data-lang-switch></span></nav>
 </header>
 <main>
-<div class="hero2"><span class="script">Made in Britain</span><h1>The AART shop</h1>
+<div class="hero2"><span class="script">Designed in Britain</span><h1>The AART shop</h1>
 <p>Speed controllers, programmers and motors for brushless slot cars. Every board comes pre-flashed with open-source ESCape32.</p></div>
 
 <section class="panel" id="boards"><h2>Speed controllers</h2>
@@ -186,7 +186,7 @@ td .tag{white-space:nowrap}td a{font-weight:700;text-decoration:none}
 <section class="panel" id="choose"><h2>Which board is right for me?</h2>
 <p>Every board runs open-source ESCape32 firmware. Remora 1 is open hardware; our other designs are available under licence.</p>
 <div class="tw"><table id="chooser"></table></div>
-<p class="small">Weights are being re-measured. Remora 4's size is to come.</p></section>
+<p class="small">Remora 3 and 4 are newly measured; the other weights are being re-measured.</p></section>
 
 <section class="panel" id="compare"><h2>Tested against other boards</h2>
 <p>Remora 1 against four other boards, tested independently with the same 3000Kv motor and flywheel.</p>
@@ -232,8 +232,8 @@ const num=n=>Number(n).toLocaleString(window.AART_LANG||'en',{maximumFractionDig
 const INFO={
  remora1:{img:'b-r1.jpg',back:'b-r1-bot.jpg',group:'open',label:'Remora 1.2',sides:'Double-sided',setup:'WiFi Link',design:'Open hardware',grams:2},
  remora2:{img:'b-r2.jpg',back:'b-r2-bot.jpg',group:'race',label:'Remora 2',sides:'Single-sided',setup:'WiFi Link',design:'Licensable',grams:3},
- remora3:{img:'b-r3.jpg',group:'race',label:'Remora 3',sides:'Double-sided',setup:'Programmer coming',design:'Licensable',grams:1},
- remora4:{img:'b-r4.jpg',back:'b-r4-bot.jpg',group:'race',label:'Remora 4',sides:'Single-sided',setup:'Programmer coming',design:'Licensable',grams:2,blurb:'New form factor for the most demanding racers.'},
+ remora3:{img:'b-r3.jpg',group:'race',label:'Remora 3',sides:'Double-sided',setup:'Programmer coming',design:'Licensable',grams:1.37},
+ remora4:{img:'b-r4.jpg',back:'b-r4-bot.jpg',group:'race',label:'Remora 4',sides:'Single-sided',setup:'Programmer coming',design:'Licensable',grams:2.4,blurb:'New form factor for the most demanding racers.'},
  remora1ma:{img:'s-ma-r1.jpg',group:'partner',label:'Remora 1',sides:'Double-sided',setup:'WiFi Link',design:'Open hardware',where:'From MidAmerica',for:'Racers buying from MidAmerica'},
  remora1g:{img:'s-trixie.jpg',back:'s-trixie-bot.jpg',group:'partner',label:'Trixie 2.0',for:'BSCRA Genesis class racers',sides:'Single-sided',setup:'WiFi Link',design:'Licensed',where:'From MidAmerica'},
  remorait:{img:'s-it.jpg',back:'s-it-bot.jpg',group:'partner',label:'Remora IT',for:'Slot.it racers',sides:'Double-sided',setup:'WiFi Link',design:'Licensed',where:'From Slot.it'},
