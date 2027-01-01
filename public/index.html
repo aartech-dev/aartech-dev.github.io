@@ -1237,6 +1237,10 @@
                     <textarea id="additionalNotes" data-i18n-placeholder="ph_notes" placeholder="Any special requests or questions?"></textarea>
                 </div>
 
+                <div style="margin-top: 2rem; padding: 1rem 1.25rem; border-left: 4px solid var(--primary);">
+                    <h4 data-i18n="order_next_title" style="margin: 0 0 0.5rem;">What happens next</h4>
+                    <p data-i18n="order_next_text" style="margin: 0;">Your order is fulfilled by a member of our seller co-operative. We pass it to a member who has the parts, near you if possible. That seller emails you an invoice with the price, the postage and the ways to pay. The invoice can be in the seller's own currency. If your parts come from more than one seller, each one sends you an invoice.</p>
+                </div>
                 <div style="text-align: center; margin-top: 2rem;">
                     <button onclick="generateOrder()" class="cta-button" data-i18n="btn_generate">Generate Order File</button>
                 </div>
@@ -1244,6 +1248,7 @@
                 <div id="successMessage" style="display: none;" class="success-message">
                     <h4 data-i18n="order_success_title">✓ Order File Generated!</h4>
                     <p><span data-i18n="order_success_msg">Your order has been downloaded as "AART_Order.txt". Please attach this file to an email and send it to</span> <a href="mailto:sales@aart.dev" style="color: #4ade80; text-decoration: underline;">sales@aart.dev</a></p>
+                    <p data-i18n="order_next_pay">The seller will email you an invoice. Please do not pay before you get it.</p>
                 </div>
             </div>
         </div>
@@ -1629,15 +1634,11 @@
             }
 
             orderText += '\n========================\n' +
-                'Please respond with:\n' +
-                '- Order number\n' +
-                '- Price quote (parts + shipping)\n' +
-                '- Lead time\n\n' +
-                'Payment methods accepted:\n' +
-                '- PayPal (friends and family)\n' +
-                '- Direct debit (UK)\n' +
-                '- Zelle (US)\n\n' +
-                'Note: We do not sell your information.\n';
+                'What happens next:\n' +
+                '- We pass this order to a seller who has the parts.\n' +
+                '- The seller emails you an invoice with the price, the postage and the ways to pay.\n' +
+                '- Please do not pay before you get the invoice.\n\n' +
+                'Note: We give your details only to the seller who sends your order. We do not sell them.\n';
 
             var blob = new Blob([orderText], { type: 'text/plain' });
             var url = window.URL.createObjectURL(blob);
@@ -1788,6 +1789,9 @@
                 btn_generate: 'Generate Order File',
                 order_success_title: '✓ Order File Generated!',
                 order_success_msg: 'Your order has been downloaded as "AART_Order.txt". Please attach this file to an email and send it to',
+                order_next_title: 'What happens next',
+                order_next_text: 'Your order is fulfilled by a member of our seller co-operative. We pass it to a member who has the parts, near you if possible. That seller emails you an invoice with the price, the postage and the ways to pay. The invoice can be in the seller\'s own currency. If your parts come from more than one seller, each one sends you an invoice.',
+                order_next_pay: 'The seller will email you an invoice. Please do not pay before you get it.',
                 sec_contact: 'Contact Us', contact_title: 'Send Us a Message',
                 contact_intro: "Have a question or need assistance? Fill out the form below and we'll get back to you as soon as possible.",
                 lbl_yourname: 'Your Name *',
@@ -1872,6 +1876,9 @@
                 btn_generate: 'Generar Archivo de Pedido',
                 order_success_title: '✓ ¡Archivo de Pedido Generado!',
                 order_success_msg: 'Su pedido ha sido descargado como "AART_Order.txt". Por favor, adjunte este archivo a un correo electrónico y envíelo a',
+                order_next_title: 'Qué pasa después',
+                order_next_text: 'Su pedido lo gestiona un miembro de nuestra red de vendedores. Lo pasamos a un miembro que tenga las piezas, cerca de usted si es posible. Ese vendedor le envía por correo electrónico una factura con el precio, los gastos de envío y las formas de pago. La factura puede estar en la moneda del vendedor. Si sus piezas vienen de varios vendedores, cada uno le envía una factura.',
+                order_next_pay: 'El vendedor le enviará una factura por correo electrónico. Por favor, no pague antes de recibirla.',
                 sec_contact: 'Contáctenos', contact_title: 'Envíenos un Mensaje',
                 contact_intro: '¿Tiene alguna pregunta o necesita ayuda? Rellene el formulario a continuación y le responderemos lo antes posible.',
                 lbl_yourname: 'Su Nombre *',
@@ -1956,6 +1963,9 @@
                 btn_generate: 'Gerar Arquivo de Pedido',
                 order_success_title: '✓ Arquivo de Pedido Gerado!',
                 order_success_msg: 'Seu pedido foi baixado como "AART_Order.txt". Por favor, anexe este arquivo a um e-mail e envie para',
+                order_next_title: 'O que acontece depois',
+                order_next_text: 'Seu pedido é atendido por um membro da nossa rede de vendedores. Nós o passamos a um membro que tenha as peças, perto de você, se possível. Esse vendedor envia por e-mail uma fatura com o preço, o frete e as formas de pagamento. A fatura pode estar na moeda do vendedor. Se suas peças vierem de mais de um vendedor, cada um envia uma fatura.',
+                order_next_pay: 'O vendedor enviará uma fatura por e-mail. Por favor, não pague antes de recebê-la.',
                 sec_contact: 'Contate-nos', contact_title: 'Envie-nos uma Mensagem',
                 contact_intro: 'Tem alguma dúvida ou precisa de ajuda? Preencha o formulário abaixo e entraremos em contato o mais rápido possível.',
                 lbl_yourname: 'Seu Nome *',
@@ -2040,6 +2050,9 @@
                 btn_generate: 'Bestelldatei Erstellen',
                 order_success_title: '✓ Bestelldatei erstellt!',
                 order_success_msg: 'Ihre Bestellung wurde als "AART_Order.txt" heruntergeladen. Bitte hängen Sie diese Datei an eine E-Mail und senden Sie sie an',
+                order_next_title: 'So geht es weiter',
+                order_next_text: 'Ihre Bestellung wird von einem Mitglied unseres Verkäufernetzwerks ausgeführt. Wir geben sie an ein Mitglied weiter, das die Teile hat, möglichst in Ihrer Nähe. Dieser Verkäufer schickt Ihnen per E-Mail eine Rechnung mit Preis, Versandkosten und Zahlungsmöglichkeiten. Die Rechnung kann in der Währung des Verkäufers sein. Kommen Ihre Teile von mehreren Verkäufern, schickt Ihnen jeder eine eigene Rechnung.',
+                order_next_pay: 'Der Verkäufer schickt Ihnen eine Rechnung per E-Mail. Bitte zahlen Sie erst, wenn Sie sie erhalten haben.',
                 sec_contact: 'Kontakt', contact_title: 'Senden Sie uns eine Nachricht',
                 contact_intro: 'Haben Sie eine Frage oder benötigen Sie Hilfe? Füllen Sie das nachstehende Formular aus und wir melden uns so bald wie möglich.',
                 lbl_yourname: 'Ihr Name *',
@@ -2124,6 +2137,9 @@
                 btn_generate: 'Genera File Ordine',
                 order_success_title: '✓ File Ordine Generato!',
                 order_success_msg: 'Il tuo ordine è stato scaricato come "AART_Order.txt". Allega questo file a un\'e-mail e invialo a',
+                order_next_title: 'Cosa succede dopo',
+                order_next_text: 'Il tuo ordine è gestito da un membro della nostra rete di venditori. Lo passiamo a un membro che ha i pezzi, se possibile vicino a te. Quel venditore ti invia via e-mail una fattura con il prezzo, le spese di spedizione e i modi per pagare. La fattura può essere nella valuta del venditore. Se i pezzi arrivano da più venditori, ognuno ti invia una fattura.',
+                order_next_pay: 'Il venditore ti invierà una fattura via e-mail. Non pagare prima di averla ricevuta.',
                 sec_contact: 'Contattaci', contact_title: 'Inviaci un Messaggio',
                 contact_intro: 'Hai una domanda o hai bisogno di assistenza? Compila il modulo sottostante e ti risponderemo il prima possibile.',
                 lbl_yourname: 'Il Tuo Nome *',
@@ -2208,6 +2224,9 @@
                 btn_generate: 'Créer le fichier de commande',
                 order_success_title: '✓ Fichier de commande créé !',
                 order_success_msg: 'Votre commande a été téléchargée sous le nom « AART_Order.txt ». Joignez ce fichier à un e-mail et envoyez-le à',
+                order_next_title: 'Et ensuite ?',
+                order_next_text: 'Votre commande est traitée par un membre de notre réseau de vendeurs. Nous la transmettons à un membre qui a les pièces, près de chez vous si possible. Ce vendeur vous envoie par e-mail une facture avec le prix, les frais de port et les moyens de paiement. La facture peut être dans la devise du vendeur. Si vos pièces viennent de plusieurs vendeurs, chacun vous envoie une facture.',
+                order_next_pay: 'Le vendeur vous enverra une facture par e-mail. Merci de ne pas payer avant de l\'avoir reçue.',
                 sec_contact: 'Contact', contact_title: 'Envoyez-nous un message',
                 contact_intro: 'Une question ou besoin d\'aide ? Remplissez le formulaire ci-dessous et nous vous répondrons dès que possible.',
                 lbl_yourname: 'Votre nom *',
@@ -2292,6 +2311,9 @@
                 btn_generate: 'Vytvořit soubor objednávky',
                 order_success_title: '✓ Soubor objednávky vytvořen!',
                 order_success_msg: 'Objednávka se stáhla jako „AART_Order.txt“. Přiložte tento soubor k e-mailu a pošlete ho na',
+                order_next_title: 'Co bude dál',
+                order_next_text: 'Vaši objednávku vyřídí člen naší sítě prodejců. Předáme ji členovi, který má díly skladem, pokud možno blízko vás. Tento prodejce vám e-mailem pošle fakturu s cenou, poštovným a možnostmi platby. Faktura může být v měně prodejce. Pokud díly pošle více prodejců, každý vám pošle vlastní fakturu.',
+                order_next_pay: 'Prodejce vám pošle fakturu e-mailem. Neplaťte prosím, dokud ji nedostanete.',
                 sec_contact: 'Kontakt', contact_title: 'Napište nám',
                 contact_intro: 'Máte dotaz nebo potřebujete pomoc? Vyplňte formulář níže a ozveme se co nejdřív.',
                 lbl_yourname: 'Vaše jméno *',

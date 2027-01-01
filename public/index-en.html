@@ -1179,6 +1179,10 @@
                     <textarea id="additionalNotes" placeholder="Any special requests or questions?"></textarea>
                 </div>
 
+                <div style="margin-top: 2rem; padding: 1rem 1.25rem; border-left: 4px solid var(--primary);">
+                    <h4 style="margin: 0 0 0.5rem;">What happens next</h4>
+                    <p style="margin: 0;">Your order is fulfilled by a member of our seller co-operative. We pass it to a member who has the parts, near you if possible. That seller emails you an invoice with the price, the postage and the ways to pay. The invoice can be in the seller's own currency. If your parts come from more than one seller, each one sends you an invoice.</p>
+                </div>
                 <div style="text-align: center; margin-top: 2rem;">
                     <button onclick="generateOrder()" class="cta-button">Generate Order File</button>
                 </div>
@@ -1186,6 +1190,7 @@
                 <div id="successMessage" style="display: none;" class="success-message">
                     <h4>✓ Order File Generated!</h4>
                     <p>Your order has been downloaded as "AART_Order.txt". Please attach this file to an email and send it to <a href="mailto:sales@aart.dev" style="color: #4ade80; text-decoration: underline;">sales@aart.dev</a></p>
+                    <p>The seller will email you an invoice. Please do not pay before you get it.</p>
                 </div>
             </div>
         </div>
@@ -1534,15 +1539,11 @@
             }
 
             orderText += '\n========================\n' +
-                'Please respond with:\n' +
-                '- Order number\n' +
-                '- Price quote (parts + shipping)\n' +
-                '- Lead time\n\n' +
-                'Payment methods accepted:\n' +
-                '- PayPal (friends and family)\n' +
-                '- Direct debit (UK)\n' +
-                '- Zelle (US)\n\n' +
-                'Note: We do not sell your information.\n';
+                'What happens next:\n' +
+                '- We pass this order to a seller who has the parts.\n' +
+                '- The seller emails you an invoice with the price, the postage and the ways to pay.\n' +
+                '- Please do not pay before you get the invoice.\n\n' +
+                'Note: We give your details only to the seller who sends your order. We do not sell them.\n';
 
             var blob = new Blob([orderText], { type: 'text/plain' });
             var url = window.URL.createObjectURL(blob);
