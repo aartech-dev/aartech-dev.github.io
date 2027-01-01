@@ -220,7 +220,7 @@
 
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
             gap: 2rem;
             margin-top: 3rem;
         }
@@ -365,13 +365,13 @@
 
         .form-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
             gap: 1.5rem;
         }
 
         .checkbox-group {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
             gap: 1rem;
             margin-top: 1rem;
         }
@@ -670,6 +670,26 @@
             border-color: var(--primary);
             color: white;
         }
+        /* Too narrow for one row: logo and menu button first, languages below them */
+        @media (max-width: 1180px) {
+            .nav-container { flex-wrap: wrap; gap: 0.5rem; padding: 0.6rem 1rem; }
+            .mobile-toggle { display: block; order: 2; padding: 0.25rem 0.75rem; }
+            .lang-switcher { order: 3; width: 100%; margin-left: 0; justify-content: space-between; }
+            .lang-btn { flex: 1; max-width: 5rem; min-height: 34px; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(15, 23, 42, 0.98); flex-direction: column; padding: 1.5rem 2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+            .nav-links.active { display: flex; }
+            section { scroll-margin-top: 140px; }
+            .hero { padding-top: 9.5rem; }
+        }
+        .product-card { min-width: 0; }
+        .product-images, .specs-table { max-width: 100%; }
+        @media (max-width: 480px) {
+            .product-card { padding: 1.1rem; }
+            h1, h2, h3, h4 { overflow-wrap: anywhere; hyphens: auto; }
+            .site-links { gap: 0.9rem; font-size: 0.8rem; white-space: nowrap; }
+            .specs-table { padding: 0.9rem; }
+            .specs-table td { padding: 0.6rem 0.25rem; font-size: 0.9rem; }
+        }
         /* Smooth scroll */
         html {
             scroll-behavior: smooth;
@@ -698,7 +718,7 @@
                 <li><a href="#ordering" data-i18n="nav_order">Order Form</a></li>
                 <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
             </ul>
-            <div class="lang-switcher" id="langSwitcher"><button class="lang-btn active" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('es')">ES</button><button class="lang-btn" onclick="setLang('pt')">PT</button><button class="lang-btn" onclick="setLang('de')">DE</button><button class="lang-btn" onclick="setLang('it')">IT</button><button class="lang-btn" onclick="setLang('fr')">FR</button><button class="lang-btn" onclick="setLang('cs')">CS</button></div><button class="mobile-toggle" id="mobileToggle">☰</button>
+            <div class="lang-switcher" id="langSwitcher"><button class="lang-btn active" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('es')">ES</button><button class="lang-btn" onclick="setLang('pt')">PT</button><button class="lang-btn" onclick="setLang('de')">DE</button><button class="lang-btn" onclick="setLang('it')">IT</button><button class="lang-btn" onclick="setLang('fr')">FR</button><button class="lang-btn" onclick="setLang('cs')">CS</button></div><button class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-controls="navLinks">☰</button>
         </div>
     </nav>
 

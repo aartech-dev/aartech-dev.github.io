@@ -1,0 +1,4 @@
+# The shop is the front page for now. The tracks and motors sites, and the menu here, link to /shop/.
+# Remove these when the new homepage takes over / and the shop moves to /shop/.
+/shop / 302
+/shop/ / 302
