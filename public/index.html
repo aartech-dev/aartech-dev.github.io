@@ -16,6 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AART - Adrian & Richard's Technologies</title>
     <script src="i18n.js"></script>
+    <script src="shop.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -1168,22 +1169,22 @@
                     <div class="checkbox-group">
                         <div class="checkbox-item">
                             <input type="checkbox" id="remora1" value="Remora 1.2">
-                            <label for="remora1">Remora 1.2 (£30)</label>
+                            <label for="remora1"><span>Remora 1.2</span> (<span data-price="remora1" translate="no">£30</span>)</label>
                             <input type="number" class="quantity-input" id="remora1Qty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="remora2" value="Remora 2">
-                            <label for="remora2">Remora 2 (£39.95)</label>
+                            <label for="remora2"><span>Remora 2</span> (<span data-price="remora2" translate="no">£39.95</span>)</label>
                             <input type="number" class="quantity-input" id="remora2Qty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="remora3" value="Remora 3">
-                            <label for="remora3">Remora 3 (£49.95)</label>
+                            <label for="remora3"><span>Remora 3</span> (<span data-price="remora3" translate="no">£49.95</span>)</label>
                             <input type="number" class="quantity-input" id="remora3Qty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="remora4" value="Remora 4">
-                            <label for="remora4">Remora 4 (£49.95)</label>
+                            <label for="remora4"><span>Remora 4</span> (<span data-price="remora4" translate="no">£49.95</span>)</label>
                             <input type="number" class="quantity-input" id="remora4Qty" min="1" value="1" disabled>
                         </div>
                     </div>
@@ -1192,32 +1193,32 @@
                     <div class="checkbox-group">
                         <div class="checkbox-item">
                             <input type="checkbox" id="wifilink" value="WiFi Link">
-                            <label for="wifilink">WiFi Link Complete (£27.50)</label>
+                            <label for="wifilink"><span>WiFi Link Complete</span> (<span data-price="wifilink" translate="no">£27.50</span>)</label>
                             <input type="number" class="quantity-input" id="wifilinkQty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="wifilink_clamp" value="WiFi Link Clamp">
-                            <label for="wifilink_clamp">Clamp (£5)</label>
+                            <label for="wifilink_clamp"><span>Clamp</span> (<span data-price="wifilink_clamp" translate="no">£5</span>)</label>
                             <input type="number" class="quantity-input" id="wifilink_clampQty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="wifilink_adapter" value="WiFi Link Adapter">
-                            <label for="wifilink_adapter">Adapter (£7)</label>
+                            <label for="wifilink_adapter"><span>Adapter</span> (<span data-price="wifilink_adapter" translate="no">£7</span>)</label>
                             <input type="number" class="quantity-input" id="wifilink_adapterQty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="wifilink_cable" value="WiFi Link Cable">
-                            <label for="wifilink_cable">Cable (£2)</label>
+                            <label for="wifilink_cable"><span>Cable</span> (<span data-price="wifilink_cable" translate="no">£2</span>)</label>
                             <input type="number" class="quantity-input" id="wifilink_cableQty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="wifilink_box" value="WiFi Link Box">
-                            <label for="wifilink_box">Box (£2)</label>
+                            <label for="wifilink_box"><span>Box</span> (<span data-price="wifilink_box" translate="no">£2</span>)</label>
                             <input type="number" class="quantity-input" id="wifilink_boxQty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="wifilink_clip" value="WiFi Link Clip">
-                            <label for="wifilink_clip">Clip (£1)</label>
+                            <label for="wifilink_clip"><span>Clip</span> (<span data-price="wifilink_clip" translate="no">£1</span>)</label>
                             <input type="number" class="quantity-input" id="wifilink_clipQty" min="1" value="1" disabled>
                         </div>
                     </div>
@@ -1226,7 +1227,7 @@
                     <div class="checkbox-group">
                         <div class="checkbox-item">
                             <input type="checkbox" id="motor_22k" value="22,000Kv Motor">
-                            <label for="motor_22k">22,000Kv Motor (£26.95)</label>
+                            <label for="motor_22k"><span>22,000Kv Motor</span> (<span data-price="motor_22k" translate="no">£26.95</span>)</label>
                             <input type="number" class="quantity-input" id="motor_22kQty" min="1" value="1" disabled>
                         </div>
                     </div>
@@ -1243,6 +1244,7 @@
                 </div>
                 <div style="text-align: center; margin-top: 2rem;">
                     <button onclick="generateOrder()" class="cta-button" data-i18n="btn_generate">Generate Order File</button>
+                    <p data-i18n="order_note_privacy" style="margin: 1rem auto 0; max-width: 60ch; font-size: 0.85rem; color: var(--text-muted);">When you press the button, we also get a short note: your name, email, country and the items. If your order does not arrive, we can then write to you. We delete the note after 90 days.</p>
                 </div>
 
                 <div id="successMessage" style="display: none;" class="success-message">
@@ -1305,7 +1307,7 @@
 
             <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(99, 102, 241, 0.1); border-radius: 8px;">
                 <p data-i18n="contact_response"><strong>Response Time:</strong> We typically respond within 24-48 hours. This is a hobby project, so please be patient if we don't respond immediately.</p>
-                <p style="margin-top: 0.5rem;" data-i18n="contact_privacy"><strong>Privacy:</strong> We do not sell or share your information.</p>
+                <p style="margin-top: 0.5rem;" data-i18n="contact_privacy"><strong>Privacy:</strong> We do not sell your information. We give your order details only to the seller who sends your order.</p>
             </div>
         </div>
     </section>
@@ -1330,9 +1332,11 @@
             .then(function(data) {
                 productsData = data.products;
                 imageBasePath = data.image_base_path || 'assets/images/';
-                initializeOrderForm();
-                renderSpeedControllers();
-                renderMotor();
+                return aartPriced(productsData).then(function() {
+                    initializeOrderForm();
+                    renderSpeedControllers();
+                    renderMotor();
+                });
             })
             .catch(function(error) {
                 // products.json not present - using inline fallback data
@@ -1350,9 +1354,11 @@
                     { id: "wifilink_clip", name: "WiFi Link Clip", price_gbp: 1.0, weight_grams: 1, images: ["croc.jpg"], category: "programmer_part", description: "Replacement clip" },
                     { id: "motor_22k", name: "22,000Kv Motor", price_gbp: 26.95, weight_grams: 8, images: ["aart-motor-sideon.jpeg", "aart-motor-shaft.jpeg", "aart-motor.png"], category: "motor", description: "High performance motor" }
                 ];
-                initializeOrderForm();
-                renderSpeedControllers();
-                renderMotor();
+                return aartPriced(productsData).then(function() {
+                    initializeOrderForm();
+                    renderSpeedControllers();
+                    renderMotor();
+                });
             });
 
         function renderProductImages(images) {
@@ -1403,7 +1409,7 @@
             var rows = ['remora1', 'remora2', 'remora3', 'remora4', 'remora1ma', 'remora1g', 'remorait'].filter(function(id) { return byId[id]; }).map(function(id) {
                 var b = byId[id], info = BOARD_INFO[id];
                 var size = b.dimensions_mm && b.dimensions_mm.length ? b.dimensions_mm.map(num).join(' × ') : 'To come';
-                var price = info.where ? info.where : b.price_gbp > 0 ? '<a href="#ordering">£' + Number(b.price_gbp).toFixed(2) + '</a>' : info.where;
+                var price = info.where ? info.where : b.price_gbp > 0 ? '<a href="#ordering">' + aartGbp(b.price_gbp) + '</a>' : info.where;
                 return '<tr><td><strong>' + info.label + '</strong></td><td>' + badgeHTML(id) + '</td><td>' + GROUP_FOR[info.group] +
                     '</td><td>' + info.sides + '</td><td>' + size + '</td><td>' + (info.grams ? num(info.grams) + ' g' : '') +
                     '</td><td>' + info.setup + '</td><td>' + info.design + '</td><td>' + price + '</td></tr>';
@@ -1426,7 +1432,7 @@
             for (var i = 0; i < speedControllers.length; i++) {
                 var product = speedControllers[i];
                 var priceHTML = product.price_gbp > 0 
-                    ? '<p class="price">£' + product.price_gbp + '</p>'
+                    ? '<p class="price">' + aartGbp(product.price_gbp) + '</p>'
                     : (product.note ? '<p style="color: var(--text-muted); font-weight: 600; margin-bottom: 1rem;">' + product.note + '</p>' : '');
                 
                 var buttonHTML = '';
@@ -1469,7 +1475,7 @@
             
             motorDiv.innerHTML = '<div class="product-card" style="max-width: 800px; margin: 0 auto;">' +
                 '<h3>' + motor.name + '</h3>' +
-                '<p class="price">£' + motor.price_gbp + '</p>' +
+                '<p class="price">' + aartGbp(motor.price_gbp) + '</p>' +
                 imageHTML +
                 '<div class="specs-table" style="margin-top: 2rem;">' +
                     '<h3>Specifications</h3>' +
@@ -1592,7 +1598,8 @@
 
             var orderText = 'AART ORDER FORM\n' +
                 '========================\n' +
-                'Date: ' + new Date().toLocaleString() + '\n\n' +
+                'Date: ' + new Date().toLocaleString() + '\n' +
+                'Reference: ' + aartOrderRef + '\n\n' +
                 'CUSTOMER INFORMATION\n' +
                 '--------------------\n' +
                 'Name: ' + fullName + '\n' +
@@ -1622,7 +1629,7 @@
                 var quantity = qtyInput ? qtyInput.value : 1;
                 orderText += product.name + ' (ID: ' + product.id + ')\n' +
                     '  Quantity: ' + quantity + '\n' +
-                    '  Price: £' + product.price_gbp + '\n' +
+                    '  Price: ' + aartGbp(product.price_gbp) + '\n' +
                     '  Weight: ' + product.weight_grams + 'g each\n\n';
                 totalWeight += product.weight_grams * quantity;
             }
@@ -1639,6 +1646,13 @@
                 '- The seller emails you an invoice with the price, the postage and the ways to pay.\n' +
                 '- Please do not pay before you get the invoice.\n\n' +
                 'Note: We give your details only to the seller who sends your order. We do not sell them.\n';
+
+            // Tell AART to expect this order (shop.js)
+            aartNote({ name: fullName, email: email, country: shippingCountry, items: selectedProducts.map(function(p) {
+                var q = document.getElementById(p.id + 'Qty');
+                return { id: p.id, qty: q ? q.value : 1 };
+            }) });
+            document.querySelectorAll('#successMessage a[href^="mailto:"]').forEach(function(a) { a.href = 'mailto:sales@aart.dev?subject=' + encodeURIComponent('Order ' + aartOrderRef); });
 
             var blob = new Blob([orderText], { type: 'text/plain' });
             var url = window.URL.createObjectURL(blob);
@@ -1792,6 +1806,7 @@
                 order_next_title: 'What happens next',
                 order_next_text: 'Your order is fulfilled by a member of our seller co-operative. We pass it to a member who has the parts, near you if possible. That seller emails you an invoice with the price, the postage and the ways to pay. The invoice can be in the seller\'s own currency. If your parts come from more than one seller, each one sends you an invoice.',
                 order_next_pay: 'The seller will email you an invoice. Please do not pay before you get it.',
+                order_note_privacy: 'When you press the button, we also get a short note: your name, email, country and the items. If your order does not arrive, we can then write to you. We delete the note after 90 days.',
                 sec_contact: 'Contact Us', contact_title: 'Send Us a Message',
                 contact_intro: "Have a question or need assistance? Fill out the form below and we'll get back to you as soon as possible.",
                 lbl_yourname: 'Your Name *',
@@ -1806,7 +1821,7 @@
                 contact_email_label: 'Email us directly at:',
                 contact_community: 'Community & Resources',
                 contact_response: '<strong>Response Time:</strong> We typically respond within 24-48 hours. This is a hobby project, so please be patient if we don\'t respond immediately.',
-                contact_privacy: '<strong>Privacy:</strong> We do not sell or share your information.',
+                contact_privacy: '<strong>Privacy:</strong> We do not sell your information. We give your order details only to the seller who sends your order.',
                 footer_copy: '© Adrian & Richard\'s Technologies'
             },
             es: {
@@ -1879,6 +1894,7 @@
                 order_next_title: 'Qué pasa después',
                 order_next_text: 'Su pedido lo gestiona un miembro de nuestra red de vendedores. Lo pasamos a un miembro que tenga las piezas, cerca de usted si es posible. Ese vendedor le envía por correo electrónico una factura con el precio, los gastos de envío y las formas de pago. La factura puede estar en la moneda del vendedor. Si sus piezas vienen de varios vendedores, cada uno le envía una factura.',
                 order_next_pay: 'El vendedor le enviará una factura por correo electrónico. Por favor, no pague antes de recibirla.',
+                order_note_privacy: 'Cuando pulsa el botón, también recibimos una nota breve: su nombre, correo electrónico, país y los artículos. Así podemos escribirle si su pedido no llega. Borramos la nota después de 90 días.',
                 sec_contact: 'Contáctenos', contact_title: 'Envíenos un Mensaje',
                 contact_intro: '¿Tiene alguna pregunta o necesita ayuda? Rellene el formulario a continuación y le responderemos lo antes posible.',
                 lbl_yourname: 'Su Nombre *',
@@ -1893,7 +1909,7 @@
                 contact_email_label: 'Envíenos un correo directamente a:',
                 contact_community: 'Comunidad y Recursos',
                 contact_response: '<strong>Tiempo de Respuesta:</strong> Normalmente respondemos en 24-48 horas. Este es un proyecto de afición, así que tenga paciencia si no respondemos de inmediato.',
-                contact_privacy: '<strong>Privacidad:</strong> No vendemos ni compartimos su información.',
+                contact_privacy: '<strong>Privacidad:</strong> No vendemos su información. Solo damos los datos de su pedido al vendedor que lo envía.',
                 footer_copy: '© Adrian & Richard\'s Technologies'
             },
             pt: {
@@ -1966,6 +1982,7 @@
                 order_next_title: 'O que acontece depois',
                 order_next_text: 'Seu pedido é atendido por um membro da nossa rede de vendedores. Nós o passamos a um membro que tenha as peças, perto de você, se possível. Esse vendedor envia por e-mail uma fatura com o preço, o frete e as formas de pagamento. A fatura pode estar na moeda do vendedor. Se suas peças vierem de mais de um vendedor, cada um envia uma fatura.',
                 order_next_pay: 'O vendedor enviará uma fatura por e-mail. Por favor, não pague antes de recebê-la.',
+                order_note_privacy: 'Quando você clica no botão, também recebemos uma nota curta: seu nome, e-mail, país e os itens. Assim podemos escrever para você se o pedido não chegar. Apagamos a nota depois de 90 dias.',
                 sec_contact: 'Contate-nos', contact_title: 'Envie-nos uma Mensagem',
                 contact_intro: 'Tem alguma dúvida ou precisa de ajuda? Preencha o formulário abaixo e entraremos em contato o mais rápido possível.',
                 lbl_yourname: 'Seu Nome *',
@@ -1980,7 +1997,7 @@
                 contact_email_label: 'Envie-nos um e-mail diretamente para:',
                 contact_community: 'Comunidade e Recursos',
                 contact_response: '<strong>Tempo de Resposta:</strong> Normalmente respondemos em 24-48 horas. Este é um projeto de hobby, então tenha paciência se não respondermos imediatamente.',
-                contact_privacy: '<strong>Privacidade:</strong> Não vendemos nem compartilhamos suas informações.',
+                contact_privacy: '<strong>Privacidade:</strong> Não vendemos suas informações. Só passamos os dados do pedido ao vendedor que o envia.',
                 footer_copy: '© Adrian & Richard\'s Technologies'
             },
             de: {
@@ -2053,6 +2070,7 @@
                 order_next_title: 'So geht es weiter',
                 order_next_text: 'Ihre Bestellung wird von einem Mitglied unseres Verkäufernetzwerks ausgeführt. Wir geben sie an ein Mitglied weiter, das die Teile hat, möglichst in Ihrer Nähe. Dieser Verkäufer schickt Ihnen per E-Mail eine Rechnung mit Preis, Versandkosten und Zahlungsmöglichkeiten. Die Rechnung kann in der Währung des Verkäufers sein. Kommen Ihre Teile von mehreren Verkäufern, schickt Ihnen jeder eine eigene Rechnung.',
                 order_next_pay: 'Der Verkäufer schickt Ihnen eine Rechnung per E-Mail. Bitte zahlen Sie erst, wenn Sie sie erhalten haben.',
+                order_note_privacy: 'Wenn Sie auf die Schaltfläche klicken, erhalten wir auch eine kurze Notiz: Ihren Namen, Ihre E-Mail-Adresse, Ihr Land und die Artikel. So können wir Ihnen schreiben, falls Ihre Bestellung nicht ankommt. Wir löschen die Notiz nach 90 Tagen.',
                 sec_contact: 'Kontakt', contact_title: 'Senden Sie uns eine Nachricht',
                 contact_intro: 'Haben Sie eine Frage oder benötigen Sie Hilfe? Füllen Sie das nachstehende Formular aus und wir melden uns so bald wie möglich.',
                 lbl_yourname: 'Ihr Name *',
@@ -2067,7 +2085,7 @@
                 contact_email_label: 'Schreiben Sie uns direkt an:',
                 contact_community: 'Community & Ressourcen',
                 contact_response: '<strong>Antwortzeit:</strong> Wir antworten normalerweise innerhalb von 24-48 Stunden. Dies ist ein Hobbyprojekt, bitte haben Sie Geduld, wenn wir nicht sofort antworten.',
-                contact_privacy: '<strong>Datenschutz:</strong> Wir verkaufen oder teilen Ihre Daten nicht.',
+                contact_privacy: '<strong>Datenschutz:</strong> Wir verkaufen Ihre Daten nicht. Ihre Bestelldaten geben wir nur an den Verkäufer weiter, der Ihre Bestellung verschickt.',
                 footer_copy: '© Adrian & Richard\'s Technologies'
             },
             it: {
@@ -2140,6 +2158,7 @@
                 order_next_title: 'Cosa succede dopo',
                 order_next_text: 'Il tuo ordine è gestito da un membro della nostra rete di venditori. Lo passiamo a un membro che ha i pezzi, se possibile vicino a te. Quel venditore ti invia via e-mail una fattura con il prezzo, le spese di spedizione e i modi per pagare. La fattura può essere nella valuta del venditore. Se i pezzi arrivano da più venditori, ognuno ti invia una fattura.',
                 order_next_pay: 'Il venditore ti invierà una fattura via e-mail. Non pagare prima di averla ricevuta.',
+                order_note_privacy: 'Quando premi il pulsante, riceviamo anche una breve nota: il tuo nome, l\'e-mail, il paese e gli articoli. Così possiamo scriverti se l\'ordine non arriva. Cancelliamo la nota dopo 90 giorni.',
                 sec_contact: 'Contattaci', contact_title: 'Inviaci un Messaggio',
                 contact_intro: 'Hai una domanda o hai bisogno di assistenza? Compila il modulo sottostante e ti risponderemo il prima possibile.',
                 lbl_yourname: 'Il Tuo Nome *',
@@ -2154,7 +2173,7 @@
                 contact_email_label: 'Scrivici direttamente a:',
                 contact_community: 'Comunità e Risorse',
                 contact_response: '<strong>Tempi di Risposta:</strong> Rispondiamo tipicamente entro 24-48 ore. Questo è un progetto hobbystico, quindi sii paziente se non rispondiamo immediatamente.',
-                contact_privacy: '<strong>Privacy:</strong> Non vendiamo né condividiamo le tue informazioni.',
+                contact_privacy: '<strong>Privacy:</strong> Non vendiamo le tue informazioni. Diamo i dati dell\'ordine solo al venditore che lo spedisce.',
                 footer_copy: '© Adrian & Richard\'s Technologies'
             },
             fr: {
@@ -2227,6 +2246,7 @@
                 order_next_title: 'Et ensuite ?',
                 order_next_text: 'Votre commande est traitée par un membre de notre réseau de vendeurs. Nous la transmettons à un membre qui a les pièces, près de chez vous si possible. Ce vendeur vous envoie par e-mail une facture avec le prix, les frais de port et les moyens de paiement. La facture peut être dans la devise du vendeur. Si vos pièces viennent de plusieurs vendeurs, chacun vous envoie une facture.',
                 order_next_pay: 'Le vendeur vous enverra une facture par e-mail. Merci de ne pas payer avant de l\'avoir reçue.',
+                order_note_privacy: 'Quand vous appuyez sur le bouton, nous recevons aussi une courte note : votre nom, votre e-mail, votre pays et les articles. Nous pouvons ainsi vous écrire si votre commande n\'arrive pas. Nous supprimons la note après 90 jours.',
                 sec_contact: 'Contact', contact_title: 'Envoyez-nous un message',
                 contact_intro: 'Une question ou besoin d\'aide ? Remplissez le formulaire ci-dessous et nous vous répondrons dès que possible.',
                 lbl_yourname: 'Votre nom *',
@@ -2241,7 +2261,7 @@
                 contact_email_label: 'Écrivez-nous directement à :',
                 contact_community: 'Communauté et ressources',
                 contact_response: '<strong>Délai de réponse :</strong> nous répondons en général sous 24 à 48 heures. C\'est un projet de passionnés, merci de patienter si nous ne répondons pas tout de suite.',
-                contact_privacy: '<strong>Confidentialité :</strong> nous ne vendons ni ne partageons vos informations.',
+                contact_privacy: '<strong>Confidentialité :</strong> nous ne vendons pas vos informations. Nous transmettons votre commande uniquement au vendeur qui l\'expédie.',
                 footer_copy: '© Adrian & Richard\'s Technologies'
             },
             cs: {
@@ -2314,6 +2334,7 @@
                 order_next_title: 'Co bude dál',
                 order_next_text: 'Vaši objednávku vyřídí člen naší sítě prodejců. Předáme ji členovi, který má díly skladem, pokud možno blízko vás. Tento prodejce vám e-mailem pošle fakturu s cenou, poštovným a možnostmi platby. Faktura může být v měně prodejce. Pokud díly pošle více prodejců, každý vám pošle vlastní fakturu.',
                 order_next_pay: 'Prodejce vám pošle fakturu e-mailem. Neplaťte prosím, dokud ji nedostanete.',
+                order_note_privacy: 'Když stisknete tlačítko, dostaneme také krátkou zprávu: vaše jméno, e-mail, zemi a položky. Díky tomu vám můžeme napsat, pokud objednávka nedorazí. Zprávu po 90 dnech smažeme.',
                 sec_contact: 'Kontakt', contact_title: 'Napište nám',
                 contact_intro: 'Máte dotaz nebo potřebujete pomoc? Vyplňte formulář níže a ozveme se co nejdřív.',
                 lbl_yourname: 'Vaše jméno *',
@@ -2328,7 +2349,7 @@
                 contact_email_label: 'Napište nám přímo na:',
                 contact_community: 'Komunita a zdroje',
                 contact_response: '<strong>Doba odpovědi:</strong> obvykle odpovídáme do 24–48 hodin. Je to koníček, takže prosíme o trpělivost, pokud neodpovíme hned.',
-                contact_privacy: '<strong>Soukromí:</strong> vaše údaje neprodáváme ani nesdílíme.',
+                contact_privacy: '<strong>Soukromí:</strong> vaše údaje neprodáváme. Údaje z objednávky dáme jen prodejci, který ji posílá.',
                 footer_copy: '© Adrian & Richard\'s Technologies'
             }
 

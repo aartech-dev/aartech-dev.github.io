@@ -639,6 +639,7 @@
             scroll-margin-top: 80px;
         }
     </style>
+    <script src="shop.js"></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -1120,12 +1121,12 @@
                     <div class="checkbox-group">
                         <div class="checkbox-item">
                             <input type="checkbox" id="remora1" value="Remora 1.2">
-                            <label for="remora1">Remora 1.2 (£30)</label>
+                            <label for="remora1"><span>Remora 1.2</span> (<span data-price="remora1" translate="no">£30</span>)</label>
                             <input type="number" class="quantity-input" id="remora1Qty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="remora2" value="Remora 2">
-                            <label for="remora2">Remora 2 (£39.95)</label>
+                            <label for="remora2"><span>Remora 2</span> (<span data-price="remora2" translate="no">£39.95</span>)</label>
                             <input type="number" class="quantity-input" id="remora2Qty" min="1" value="1" disabled>
                         </div>
                     </div>
@@ -1134,32 +1135,32 @@
                     <div class="checkbox-group">
                         <div class="checkbox-item">
                             <input type="checkbox" id="wifilink" value="WiFi Link">
-                            <label for="wifilink">WiFi Link Complete (£27.50)</label>
+                            <label for="wifilink"><span>WiFi Link Complete</span> (<span data-price="wifilink" translate="no">£27.50</span>)</label>
                             <input type="number" class="quantity-input" id="wifilinkQty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="wifilink_clamp" value="WiFi Link Clamp">
-                            <label for="wifilink_clamp">Clamp (£5)</label>
+                            <label for="wifilink_clamp"><span>Clamp</span> (<span data-price="wifilink_clamp" translate="no">£5</span>)</label>
                             <input type="number" class="quantity-input" id="wifilink_clampQty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="wifilink_adapter" value="WiFi Link Adapter">
-                            <label for="wifilink_adapter">Adapter (£7)</label>
+                            <label for="wifilink_adapter"><span>Adapter</span> (<span data-price="wifilink_adapter" translate="no">£7</span>)</label>
                             <input type="number" class="quantity-input" id="wifilink_adapterQty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="wifilink_cable" value="WiFi Link Cable">
-                            <label for="wifilink_cable">Cable (£2)</label>
+                            <label for="wifilink_cable"><span>Cable</span> (<span data-price="wifilink_cable" translate="no">£2</span>)</label>
                             <input type="number" class="quantity-input" id="wifilink_cableQty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="wifilink_box" value="WiFi Link Box">
-                            <label for="wifilink_box">Box (£2)</label>
+                            <label for="wifilink_box"><span>Box</span> (<span data-price="wifilink_box" translate="no">£2</span>)</label>
                             <input type="number" class="quantity-input" id="wifilink_boxQty" min="1" value="1" disabled>
                         </div>
                         <div class="checkbox-item">
                             <input type="checkbox" id="wifilink_clip" value="WiFi Link Clip">
-                            <label for="wifilink_clip">Clip (£1)</label>
+                            <label for="wifilink_clip"><span>Clip</span> (<span data-price="wifilink_clip" translate="no">£1</span>)</label>
                             <input type="number" class="quantity-input" id="wifilink_clipQty" min="1" value="1" disabled>
                         </div>
                     </div>
@@ -1168,7 +1169,7 @@
                     <div class="checkbox-group">
                         <div class="checkbox-item">
                             <input type="checkbox" id="motor_22k" value="22,000Kv Motor">
-                            <label for="motor_22k">22,000Kv Motor (£22)</label>
+                            <label for="motor_22k"><span>22,000Kv Motor</span> (<span data-price="motor_22k" translate="no">£26.95</span>)</label>
                             <input type="number" class="quantity-input" id="motor_22kQty" min="1" value="1" disabled>
                         </div>
                     </div>
@@ -1185,6 +1186,7 @@
                 </div>
                 <div style="text-align: center; margin-top: 2rem;">
                     <button onclick="generateOrder()" class="cta-button">Generate Order File</button>
+                    <p style="margin: 1rem auto 0; max-width: 60ch; font-size: 0.85rem; color: var(--text-muted);">When you press the button, we also get a short note: your name, email, country and the items. If your order does not arrive, we can then write to you. We delete the note after 90 days.</p>
                 </div>
 
                 <div id="successMessage" style="display: none;" class="success-message">
@@ -1264,7 +1266,7 @@
 
             <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(99, 102, 241, 0.1); border-radius: 8px;">
                 <p><strong>Response Time:</strong> We typically respond within 24-48 hours. This is a hobby project, so please be patient if we don't respond immediately.</p>
-                <p style="margin-top: 0.5rem;"><strong>Privacy:</strong> We do not sell or share your information.</p>
+                <p style="margin-top: 0.5rem;"><strong>Privacy:</strong> We do not sell your information. We give your order details only to the seller who sends your order.</p>
             </div>
         </div>
     </section>
@@ -1286,9 +1288,11 @@
             .then(function(data) {
                 productsData = data.products;
                 imageBasePath = data.image_base_path || 'assets/images/';
-                initializeOrderForm();
-                renderSpeedControllers();
-                renderMotor();
+                return aartPriced(productsData).then(function() {
+                    initializeOrderForm();
+                    renderSpeedControllers();
+                    renderMotor();
+                });
             })
             .catch(function(error) {
                 console.error('Error loading products:', error);
@@ -1302,11 +1306,13 @@
                     { id: "wifilink_cable", name: "WiFi Link Cable", price_gbp: 2.0, weight_grams: 1, images: [], category: "programmer_part", description: "Replacement cable" },
                     { id: "wifilink_box", name: "WiFi Link Box", price_gbp: 2.0, weight_grams: 2, images: [], category: "programmer_part", description: "Replacement box" },
                     { id: "wifilink_clip", name: "WiFi Link Clip", price_gbp: 1.0, weight_grams: 1, images: ["croc.jpg"], category: "programmer_part", description: "Replacement clip" },
-                    { id: "motor_22k", name: "22,000Kv Motor", price_gbp: 22, weight_grams: 8, images: ["aart-motor-sideon.jpeg", "aart-motor-shaft.jpeg", "aart-motor.png"], category: "motor", description: "High performance motor" }
+                    { id: "motor_22k", name: "22,000Kv Motor", price_gbp: 26.95, weight_grams: 8, images: ["aart-motor-sideon.jpeg", "aart-motor-shaft.jpeg", "aart-motor.png"], category: "motor", description: "High performance motor" }
                 ];
-                initializeOrderForm();
-                renderSpeedControllers();
-                renderMotor();
+                return aartPriced(productsData).then(function() {
+                    initializeOrderForm();
+                    renderSpeedControllers();
+                    renderMotor();
+                });
             });
 
         function renderProductImages(images) {
@@ -1335,7 +1341,7 @@
             for (var i = 0; i < speedControllers.length; i++) {
                 var product = speedControllers[i];
                 var priceHTML = product.price_gbp > 0 
-                    ? '<p class="price">£' + product.price_gbp + '</p>'
+                    ? '<p class="price">' + aartGbp(product.price_gbp) + '</p>'
                     : (product.note ? '<p style="color: var(--text-muted); font-weight: 600; margin-bottom: 1rem;">' + product.note + '</p>' : '');
                 
                 var buttonHTML = '';
@@ -1374,7 +1380,7 @@
             
             motorDiv.innerHTML = '<div class="product-card" style="max-width: 800px; margin: 0 auto;">' +
                 '<h3>' + motor.name + '</h3>' +
-                '<p class="price">£' + motor.price_gbp + '</p>' +
+                '<p class="price">' + aartGbp(motor.price_gbp) + '</p>' +
                 imageHTML +
                 '<div class="specs-table" style="margin-top: 2rem;">' +
                     '<h3>Specifications</h3>' +
@@ -1497,7 +1503,8 @@
 
             var orderText = 'AART ORDER FORM\n' +
                 '========================\n' +
-                'Date: ' + new Date().toLocaleString() + '\n\n' +
+                'Date: ' + new Date().toLocaleString() + '\n' +
+                'Reference: ' + aartOrderRef + '\n\n' +
                 'CUSTOMER INFORMATION\n' +
                 '--------------------\n' +
                 'Name: ' + fullName + '\n' +
@@ -1527,7 +1534,7 @@
                 var quantity = qtyInput ? qtyInput.value : 1;
                 orderText += product.name + ' (ID: ' + product.id + ')\n' +
                     '  Quantity: ' + quantity + '\n' +
-                    '  Price: £' + product.price_gbp + '\n' +
+                    '  Price: ' + aartGbp(product.price_gbp) + '\n' +
                     '  Weight: ' + product.weight_grams + 'g each\n\n';
                 totalWeight += product.weight_grams * quantity;
             }
@@ -1544,6 +1551,13 @@
                 '- The seller emails you an invoice with the price, the postage and the ways to pay.\n' +
                 '- Please do not pay before you get the invoice.\n\n' +
                 'Note: We give your details only to the seller who sends your order. We do not sell them.\n';
+
+            // Tell AART to expect this order (shop.js)
+            aartNote({ name: fullName, email: email, country: shippingCountry, items: selectedProducts.map(function(p) {
+                var q = document.getElementById(p.id + 'Qty');
+                return { id: p.id, qty: q ? q.value : 1 };
+            }) });
+            document.querySelectorAll('#successMessage a[href^="mailto:"]').forEach(function(a) { a.href = 'mailto:sales@aart.dev?subject=' + encodeURIComponent('Order ' + aartOrderRef); });
 
             var blob = new Blob([orderText], { type: 'text/plain' });
             var url = window.URL.createObjectURL(blob);

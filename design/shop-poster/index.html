@@ -6,6 +6,7 @@
 <title>AART shop</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;1,700&family=Barlow+Condensed:ital,wght@0,600;1,700&family=Kaushan+Script&family=Russo+One&display=swap">
 <script src="i18n.js"></script>
+<script src="shop.js"></script>
 <style>
 :root{color-scheme:dark;--blue:#012169;--red:#c8102e;--yel:#ffd400;--ink:#fff;--soft:#c9d4ff;--panel:#060b22e6;--edge:#2f6bff}
 *,:before,:after{box-sizing:border-box;min-width:0}
@@ -298,7 +299,7 @@ document.addEventListener('click',e=>{const sr=e.target.closest('.series');if(sr
 $('openBasket').onclick=()=>openB(true);$('closeBasket').onclick=()=>openB(false);$('scrim').onclick=()=>openB(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openB(false)});
 $('checkout').onclick=()=>{$('demo').hidden=false};
-fetch('products.json').then(r=>r.json()).then(d=>{d.products.forEach(p=>P[p.id]=p);render()});
+fetch('products.json').then(r=>r.json()).then(d=>aartPriced(d.products)).then(l=>{l.forEach(p=>P[p.id]=p);render()});
 }</script>
 
 </body>
