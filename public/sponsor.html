@@ -4,8 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apply for AART sponsorship</title>
+<meta name="description" content="Apply for AART sponsorship for your slot car racing.">
+<link rel="canonical" href="https://www.aart.dev/sponsor">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<meta property="og:title" content="AART">
+<meta property="og:description" content="Apply for AART sponsorship for your slot car racing.">
+<meta property="og:image" content="https://www.aart.dev/img/b-r4.jpg">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6REDR6GS29"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-6REDR6GS29');
+    </script>
+    <script> window.acceptrics = {}; localStorage.setItem("__acceptrics_conf", JSON.stringify({"gcmAdvanced":false,"backgroundColor":"#333","fontColor":"#ffffff","geoArea":"worldwide","accountNum":"mq9bsn98","useTranslation":true,"bannerStyle":"","ec":false,"autoIncludeAllCookies":true})); document.addEventListener("__acceptrics_loaded", () =>{window.acceptrics.initializeSettings();}); </script> <script src="https://cdn.acceptrics.com?n=mq9bsn98"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;1,700&family=Barlow+Condensed:ital,wght@0,600;1,700&family=Kaushan+Script&family=Russo+One&display=swap">
-<script src="i18n.js"></script>
+<script src="/i18n.js"></script>
 <style>
 :root{color-scheme:dark;--blue:#012169;--red:#c8102e;--yel:#ffd400;--ink:#fff;--soft:#c9d4ff;--panel:#060b22e6;--edge:#2f6bff}
 *,:before,:after{box-sizing:border-box;min-width:0}
@@ -129,23 +145,23 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--yel);outline-off
 @media(max-width:640px){.form fieldset{grid-template-columns:minmax(0,1fr)}}
 .small{font-size:14px;color:var(--soft)}
 .skip{position:absolute;left:-9999px;top:8px;z-index:10000;background:#ffd400;color:#03103f;font:700 16px "Barlow",sans-serif;padding:10px 16px;border-radius:6px;text-decoration:none}.skip:focus{left:8px}main:focus{outline:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer nav.foot{margin-left:0;gap:6px 18px}footer nav.foot a{min-height:32px;padding:0;background:none;border:0;border-radius:0;color:var(--yel);text-decoration:underline;font:600 16px Barlow,sans-serif}footer nav.foot a:hover{background:none;color:#fff}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="112 34 804 304"><g fill="none" stroke="currentColor" stroke-width="13.5" stroke-miterlimit="8"><circle cx="292.5" cy="60" r="16.3"/><path d="M275 72 127.500 314H566"/><circle cx="577.7" cy="317" r="11.8" stroke-width="10.5"/><path d="M856 143H826L796 290 775 309Q769 314 759 313"/><circle cx="743" cy="311.5" r="16.3"/><path d="M727 312H710L694 297Q690 293 682 293H662Q653 293 648 284L615 222H566L554 283H503L490 245H414L393 283H345L332.500 245H249L224 283H185L292 108H320L372.500 252 453 108H480L518 224"/><path d="M508 283 544 108H675C717 112 722 208 655 221L677 259H757Q768 259 771 246L790 143H728L735 108H897L904 70H480"/><circle cx="465" cy="62.800" r="16.300"/><path d="M449 64H441Q438 64 436 66L373 127Q368.500 131 368.500 138V180Q368.500 188 365 193L358 205"/><path d="M300.600 163 268 212.500H319ZM462.500 166.500 435 212.500H478ZM579 143H650Q671 143 667 162 663 188 642 188H571Z"/></g></symbol></svg>
-<aside class="note" aria-label="About this draft">Design draft for review. The form is a preview: it checks your answers but sends nothing yet.</aside>
 <div class="chq" aria-hidden="true"></div>
 <div class="w">
 <header>
-<a href="./" aria-label="AART home"><svg viewBox="112 34 804 304" aria-hidden="true"><use href="#logo" x="112" y="34" width="804" height="304"/></svg></a>
-<nav aria-label="Main"><a class="shop" href="/shop/">Shop</a><a href="./">AART home</a><a href="./#race">Races</a><span data-lang-switch></span></nav>
+<a href="/" aria-label="AART home"><svg viewBox="112 34 804 304" aria-hidden="true"><use href="#logo" x="112" y="34" width="804" height="304"/></svg></a>
+<nav aria-label="Main"><a class="shop" href="/shop/">Shop</a><a href="/">AART home</a><a href="/#race">Races</a><span data-lang-switch></span></nav>
 </header>
 <main id="main" tabindex="-1">
 <div class="hero2" style="padding-block:10px 26px"><span class="script">Race with us</span><h1>Apply for sponsorship</h1>
 <p style="font-size:19px;color:#e8edff;max-width:60ch;margin-top:18px">Win with us, or run an event, and we may put boards in your car or on your prize table. In return: test new boards honestly, share your settings and lap times, send photos we can publish, and say we sponsor you.</p></div>
 
-<form class="panel form" id="sponsor" novalidate>
+<form class="panel form" id="sponsor" data-mail data-subject="Sponsorship application" novalidate>
 <fieldset><legend>About you</legend>
 <label for="s-name">Name <span class="req">*</span><input id="s-name" name="name" autocomplete="name" required></label>
 <label for="s-email">Email <span class="req">*</span><input id="s-email" name="email" type="email" autocomplete="email" required></label>
@@ -193,20 +209,26 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--yel);outline-off
 <label class="agree"><input type="checkbox" name="agree" required><span>If you sponsor me, I'll test boards honestly, share my settings and lap times, send photos you can publish, and say AART sponsors me. <span class="req">*</span></span></label>
 <p class="small" style="margin:0">We only use your answers to consider your application. We never sell your details.</p>
 <p class="err" id="sponsor-err" role="alert"></p>
-<div class="row"><button class="btn" type="submit">Send my application</button></div>
-<div class="sent" id="sponsor-sent" hidden role="status"><b>Thanks, your application is ready.</b> This page is a preview, so nothing was sent. In the live site, it goes to the AART team and we reply within two weeks.</div>
+<div class="row"><button class="btn" type="submit">Write the email</button></div>
+<p class="small" style="margin:0">Your email app opens with your answers filled in. Nothing reaches us until you press Send there.</p>
+<div class="sent" hidden role="status"><p><b>Your email is ready.</b> <span>Press Send in your email app.</span></p><p>Did nothing open? Copy the text and send it to sales@aart.dev.</p><button class="btn" type="button" data-copy>Copy the text</button></div>
 </form>
 </main>
 </div>
-<footer><div class="chq" aria-hidden="true"></div><div class="w"><svg viewBox="112 34 804 304" role="img" aria-label="AART"><use href="#logo" x="112" y="34" width="804" height="304"/></svg><p>Boards for brushless slot cars, wherever you race them.<br>sales@aart.dev</p><span class="script" style="font-size:30px">See you at Corby!</span></div></footer>
+<footer><div class="chq" aria-hidden="true"></div><div class="w"><svg viewBox="112 34 804 304" role="img" aria-label="AART"><use href="#logo" x="112" y="34" width="804" height="304"/></svg><p>Boards for brushless slot cars, wherever you race them.</p><nav class="foot" aria-label="More links"><a href="mailto:sales@aart.dev">sales@aart.dev</a><a href="https://discord.com/channels/1103745257046278144/1151565789984469144" translate="no">ESCape32 Discord</a><a href="https://github.com/aartech-dev/slot-car-ecom" translate="no">GitHub</a><a href="https://github.com/aartech-dev/slot-car-ecom/wiki" translate="no">Wiki</a><a href="https://slotcarracing.org.uk/" translate="no">BSCRA</a></nav><span class="script" style="font-size:30px">See you at Corby!</span></div></footer>
 <script>{
-// Both AART forms: check the answers, then show the confirmation. Nothing is sent until a delivery address is set up.
+// Both AART forms: check the answers, then write an email in the visitor's own mail app. Nothing is sent from here.
 const T=(s,...a)=>window.aartT?window.aartT(s,...a):s;
-document.querySelectorAll('form[data-demo], #sponsor').forEach(f=>f.addEventListener('submit',e=>{
+document.querySelectorAll('form[data-mail]').forEach(f=>f.addEventListener('submit',e=>{
  e.preventDefault();const err=f.querySelector('.err');
  const bad=[...f.querySelectorAll('[required]')].find(i=>!i.checkValidity());
  if(bad){err.textContent=bad.type==='email'&&bad.value?T('Please check your email address.'):bad.type==='checkbox'?T('Please tick the box to agree.'):T('Please fill in the fields marked *.');bad.focus();return}
- err.textContent='';const out=f.querySelector('.sent');out.hidden=false;out.scrollIntoView({block:'nearest'});
+ err.textContent='';
+ const rows=[...new Set([...f.elements].map(i=>i.name).filter(Boolean))].map(k=>{const v=new FormData(f).getAll(k).map(x=>String(x).trim()).filter(Boolean);return v.length?k.replace(/_/g,' ')+': '+(k==='agree'?'yes':v.join(', ')):null}).filter(Boolean);
+ const text=rows.join('\n'),subject=f.dataset.subject;
+ f.querySelector('[data-copy]').onclick=async e=>{try{await navigator.clipboard.writeText(subject+'\n\n'+text);e.target.textContent=T('Copied')}catch{}};
+ location.href='mailto:sales@aart.dev?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
+ const out=f.querySelector('.sent');out.hidden=false;out.scrollIntoView({block:'nearest'});
 }));
 }</script>
 
