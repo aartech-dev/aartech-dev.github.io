@@ -22,6 +22,7 @@
     <script> window.acceptrics = {}; localStorage.setItem("__acceptrics_conf", JSON.stringify({"gcmAdvanced":false,"backgroundColor":"#333","fontColor":"#ffffff","geoArea":"worldwide","accountNum":"mq9bsn98","useTranslation":true,"bannerStyle":"","ec":false,"autoIncludeAllCookies":true})); document.addEventListener("__acceptrics_loaded", () =>{window.acceptrics.initializeSettings();}); </script> <script src="https://cdn.acceptrics.com?n=mq9bsn98"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;1,700&family=Barlow+Condensed:ital,wght@0,600;1,700&family=Kaushan+Script&family=Russo+One&display=swap">
 <script src="/i18n.js"></script>
+<script src="/forms.js"></script>
 <script src="/shop.js"></script>
 <style>
 :root{color-scheme:dark;--blue:#012169;--red:#c8102e;--yel:#ffd400;--ink:#fff;--soft:#c9d4ff;--panel:#060b22e6;--edge:#2f6bff}
@@ -128,6 +129,7 @@ footer svg{width:180px;color:#fff}footer p{margin:0}
 .skip{position:absolute;left:-9999px;top:8px;z-index:10000;background:#ffd400;color:#03103f;font:700 16px "Barlow",sans-serif;padding:10px 16px;border-radius:6px;text-decoration:none}.skip:focus{left:8px}main:focus{outline:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 footer nav.foot{margin-left:0;gap:6px 18px}footer nav.foot a{min-height:32px;padding:0;background:none;border:0;border-radius:0;color:var(--yel);text-decoration:underline;font:600 16px Barlow,sans-serif}footer nav.foot a:hover{background:none;color:#fff}
 .small{font-size:14px;color:var(--soft)}
+.extra{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}.row[hidden]{display:none}.btn:disabled{opacity:.6;cursor:wait}
 </style>
 <script>// Places on the old one-page shop
 ({"#ordering":"#order","#remora-boards":"#boards","#comparison":"#compare","#motor":"#motor"})[location.hash]&&location.replace("/shop/"+({"#ordering":"#order","#remora-boards":"#boards","#comparison":"#compare","#motor":"#motor"})[location.hash]);</script>
@@ -202,13 +204,15 @@ footer nav.foot{margin-left:0;gap:6px 18px}footer nav.foot a{min-height:32px;pad
 <section class="touch">
 <div class="panel"><h2>We back racers who share</h2><p>Win with us, or run an event, and we may put boards in your car or on your prize table. In return: test new boards honestly, share your settings and lap times, send photos we can publish, and say we sponsor you.</p><a class="btn" href="/sponsor">Apply for sponsorship</a></div>
 <div class="panel" id="touch"><h2>Stay in touch</h2><p>News you ask for, nothing else. We never sell your details.</p>
-<form class="form" id="keep" data-mail data-subject="Keep me posted" novalidate>
-<fieldset><label for="n">Name<input id="n" name="name" autocomplete="name" placeholder="Your name"></label><label for="e">Email <span class="req">*</span><input id="e" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label><label for="c">Club or raceway<input id="c" name="club" placeholder="Or none yet"></label><label for="r">What do you race?<select id="r" name="scale"><option>1/24 scale</option><option>1/32 scale</option><option>Both</option><option>Not yet</option></select></label>
+<form class="form" id="keep" data-send="contact" data-subject="Keep me posted" novalidate>
+<fieldset><label for="n">Name<input id="n" name="name" maxlength="100" autocomplete="name" placeholder="Your name"></label><label for="e">Email <span class="req">*</span><input id="e" name="email" maxlength="200" type="email" autocomplete="email" placeholder="you@example.com" required></label><label for="c">Club or raceway<input id="c" name="club" maxlength="120" placeholder="Or none yet"></label><label for="r">What do you race?<select id="r" name="scale"><option value="1/24 scale">1/24 scale</option><option value="1/32 scale">1/32 scale</option><option value="Both">Both</option><option value="Not yet">Not yet</option></select></label>
 <fieldset class="checks"><span>Tell me about</span><label><input type="checkbox" name="topics" value="boards" checked>New boards</label><label><input type="checkbox" name="topics" value="races" checked>Races and results</label><label><input type="checkbox" name="topics" value="sponsorship">Sponsorship</label></fieldset></fieldset>
+<p class="small" style="margin:0">We keep your details until you ask us to stop. To stop, write to sales@aart.dev.</p>
 <p class="err" role="alert"></p>
-<div class="row"><button class="btn" type="submit">Write the email</button></div>
-<p class="small" style="margin:0">Your email app opens with your answers filled in. Nothing reaches us until you press Send there.</p>
-<div class="sent" hidden role="status"><p><b>Your email is ready.</b> <span>Press Send in your email app.</span></p><p>Did nothing open? Copy the text and send it to sales@aart.dev.</p><button class="btn" type="button" data-copy>Copy the text</button></div>
+<label class="extra" aria-hidden="true">Leave this empty<input name="extra" tabindex="-1" autocomplete="off"></label>
+<div class="row"><button class="btn" type="submit">Keep me posted</button></div>
+<div class="sent" hidden role="status" tabindex="-1"><p style="margin:0"><b>You're on the list.</b> <span>We'll write when there is news.</span></p></div>
+<div class="sent instead" hidden role="alert" tabindex="-1"><p><b>That didn't reach us.</b> <span>Press the button to try again, or send us your answers as an email.</span></p><div class="row"><a class="btn" data-email href="mailto:sales@aart.dev">Write the email</a><button class="btn ghost" type="button" data-copy>Copy the text</button></div></div>
 </form></div>
 </section>
 </div>
@@ -216,21 +220,6 @@ footer nav.foot{margin-left:0;gap:6px 18px}footer nav.foot a{min-height:32px;pad
 
 <footer><div class="chq" aria-hidden="true"></div><div class="w"><svg viewBox="112 34 804 304" role="img" aria-label="AART"><use href="#logo" x="112" y="34" width="804" height="304"/></svg><p>Boards for brushless slot cars, wherever you race them.</p><nav class="foot" aria-label="More links"><a href="mailto:sales@aart.dev">sales@aart.dev</a><a href="https://discord.com/channels/1103745257046278144/1151565789984469144" translate="no">ESCape32 Discord</a><a href="https://github.com/aartech-dev/slot-car-ecom" translate="no">GitHub</a><a href="https://github.com/aartech-dev/slot-car-ecom/wiki" translate="no">Wiki</a><a href="https://slotcarracing.org.uk/" translate="no">BSCRA</a></nav><span class="script" style="font-size:30px">See you at Corby!</span></div></footer>
 
-<script>{
-// Both AART forms: check the answers, then write an email in the visitor's own mail app. Nothing is sent from here.
-const T=(s,...a)=>window.aartT?window.aartT(s,...a):s;
-document.querySelectorAll('form[data-mail]').forEach(f=>f.addEventListener('submit',e=>{
- e.preventDefault();const err=f.querySelector('.err');
- const bad=[...f.querySelectorAll('[required]')].find(i=>!i.checkValidity());
- if(bad){err.textContent=bad.type==='email'&&bad.value?T('Please check your email address.'):bad.type==='checkbox'?T('Please tick the box to agree.'):T('Please fill in the fields marked *.');bad.focus();return}
- err.textContent='';
- const rows=[...new Set([...f.elements].map(i=>i.name).filter(Boolean))].map(k=>{const v=new FormData(f).getAll(k).map(x=>String(x).trim()).filter(Boolean);return v.length?k.replace(/_/g,' ')+': '+(k==='agree'?'yes':v.join(', ')):null}).filter(Boolean);
- const text=rows.join('\n'),subject=f.dataset.subject;
- f.querySelector('[data-copy]').onclick=async e=>{try{await navigator.clipboard.writeText(subject+'\n\n'+text);e.target.textContent=T('Copied')}catch{}};
- location.href='mailto:sales@aart.dev?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
- const out=f.querySelector('.sent');out.hidden=false;out.scrollIntoView({block:'nearest'});
-}));
-}</script>
 <script>{
 const $=i=>document.getElementById(i),N='http://www.w3.org/2000/svg';
 const ic={scale:'<path d="M6 20h22l-3-12H9zM17 8V4M12 4h10"/>',bolt:'<path d="M19 2 7 18h9l-2 14 12-17h-9z"/>',chip:'<rect x="9" y="9" width="16" height="16" rx="2"/><path d="M13 4v5M21 4v5M13 25v5M21 25v5M4 13h5M4 21h5M25 13h5M25 21h5"/>',wifi:'<path d="M4 13a19 19 0 0 1 26 0M8 18a13 13 0 0 1 18 0M12 23a7 7 0 0 1 10 0"/><circle cx="17" cy="28" r="1.5"/>',pin:'<path d="M17 31s-10-9-10-17a10 10 0 0 1 20 0c0 8-10 17-10 17z"/><circle cx="17" cy="14" r="3.5"/>',car:'<path d="M4 22h26l-3-7-8-3H11l-5 4zM9 22a3 3 0 1 0 6 0M21 22a3 3 0 1 0 6 0"/>',tag:'<path d="M4 4h12l14 14-12 12L4 16z"/><circle cx="10" cy="10" r="2"/>',cup:'<path d="M10 4h14v8a7 7 0 0 1-14 0zM10 7H5a5 5 0 0 0 5 6M24 7h5a5 5 0 0 1-5 6M17 19v6M11 30h12l-1-5H12z"/>'};
